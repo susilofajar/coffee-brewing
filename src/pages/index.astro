@@ -1,0 +1,209 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import RecipeCard from '../components/recipe/RecipeCard.astro';
+import Icon from '../components/common/Icon.astro';
+import { recipeService } from '../services/recipe.service';
+
+const allRecipes = recipeService.getAllRecipes();
+const featuredRecipes = recipeService.getFeaturedRecipes();
+
+const methodShortcuts = [
+  { label: 'Pour Over', category: 'pour-over', desc: 'V60, Kalita, Chemex, Flash Brew' },
+  { label: 'Immersion', category: 'immersion', desc: 'French Press & Cold Brew' },
+  { label: 'Pressure', category: 'pressure', desc: 'AeroPress & Moka Pot' },
+  { label: 'Traditional', category: 'traditional', desc: 'Kopi Tubruk Nusantara' },
+];
+---
+
+<AppLayout title="Home Dashboard">
+  <!-- Hero Section -->
+  <section class="mb-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <div class="lg:col-span-8 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        <span>Data-Driven Coffee Brewing • Offline Ready</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+        Seduh Kopi Lebih <span class="bg-gradient-to-r from-sky-400 to-indigo-500 bg-clip-text text-transparent">Terukur &amp; Presisi</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+        Pilih metode seduh favoritmu, sesuaikan dosis kopi dalam gram, dan dapatkan kalkulasi air panas, es batu, bahan tambahan, serta timer tahapan seduhan secara real-time.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href="/recipes"
+          class="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 transition-all"
+        >
+          <span>Jelajahi Resep</span>
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </a>
+        <a
+          href="/recipes/v60-classic"
+          class="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold border border-slate-200/70 dark:border-slate-700/70 transition-all"
+        >
+          <Icon name="scale" class="w-4 h-4 text-sky-500" />
+          <span>Buka Kalkulator V60</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Stats / Quick Tools Sidebar -->
+    <div class="lg:col-span-4 glass-card p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Akses Cepat</span>
+        </h2>
+        <span class="text-xs font-mono text-sky-500">{allRecipes.length} Resep</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="/recipes?mode=iced" class="touch-target p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/40 transition-all">
+          <Icon name="snowflake" class="w-4 h-4 text-sky-500 mb-1.5" />
+          <span class="block text-xs font-bold text-slate-800 dark:text-slate-100">Iced Coffee</span>
+          <span class="block text-[11px] text-slate-500 dark:text-slate-400">Flash &amp; Cold Brew</span>
+        </a>
+        <a href="/favorites" class="touch-target p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/40 transition-all">
+          <Icon name="heart" class="w-4 h-4 text-rose-500 mb-1.5" />
+          <span class="block text-xs font-bold text-slate-800 dark:text-slate-100">Favorit</span>
+          <span class="block text-[11px] text-slate-500 dark:text-slate-400" id="dash-fav-count">0 tersimpan</span>
+        </a>
+        <a href="/guides" class="touch-target p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/40 transition-all">
+          <Icon name="book-open" class="w-4 h-4 text-indigo-400 mb-1.5" />
+          <span class="block text-xs font-bold text-slate-800 dark:text-slate-100">Panduan</span>
+          <span class="block text-[11px] text-slate-500 dark:text-slate-400">Rasio &amp; Teknik</span>
+        </a>
+        <a href="/recipes/kopi-tubruk" class="touch-target p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/40 transition-all">
+          <Icon name="coffee" class="w-4 h-4 text-amber-400 mb-1.5" />
+          <span class="block text-xs font-bold text-slate-800 dark:text-slate-100">Kopi Tubruk</span>
+          <span class="block text-[11px] text-slate-500 dark:text-slate-400">Tradisional</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method Shortcuts -->
+  <section class="mb-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+        Kategori Metode Seduh
+      </h2>
+      <a href="/recipes" class="text-xs font-semibold text-sky-500 hover:text-sky-400 inline-flex items-center gap-1">
+        <span>Semua Resep</span>
+        <Icon name="arrow-right" class="w-3.5 h-3.5" />
+      </a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      {
+        methodShortcuts.map((item) => (
+          <a
+            href={`/recipes?category=${item.category}`}
+            class="glass-card glass-card-interactive p-4 block"
+          >
+            <span class="text-sm font-bold text-slate-900 dark:text-white block">{item.label}</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1 block">{item.desc}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Featured Recipes -->
+  <section class="mb-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+        Resep Unggulan
+      </h2>
+      <a href="/recipes" class="text-xs font-semibold text-sky-500 hover:text-sky-400 inline-flex items-center gap-1">
+        <span>Lihat Katalog</span>
+        <Icon name="arrow-right" class="w-3.5 h-3.5" />
+      </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {featuredRecipes.map((recipe) => <RecipeCard recipe={recipe} />)}
+    </div>
+  </section>
+
+  <!-- Recently Accessed Recipes (Client-hydrated from LocalStorage) -->
+  <section class="mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+        Terakhir Diakses
+      </h2>
+    </div>
+    <div
+      id="recent-recipes-container"
+      data-recipes={JSON.stringify(
+        allRecipes.map((r) => ({
+          slug: r.slug,
+          name: r.name,
+          method: r.method,
+          ratio: r.ratio,
+          defaultDose: r.defaultDose,
+        }))
+      )}
+      class="glass-card p-5"
+    >
+      <p id="recent-empty" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        Belum ada riwayat resep yang dibuka. Pilih salah satu resep di atas untuk mulai menyeduh.
+      </p>
+      <div id="recent-list" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+  </section>
+</AppLayout>
+
+<script>
+  import { initFavoriteButtons } from '../utils/favorite-ui';
+  import { favoriteService } from '../services/favorite.service';
+  import { historyService } from '../services/history.service';
+
+  function updateFavCount() {
+    const el = document.getElementById('dash-fav-count');
+    if (el) {
+      el.textContent = `${favoriteService.getAll().length} tersimpan`;
+    }
+  }
+
+  initFavoriteButtons(() => updateFavCount());
+  updateFavCount();
+
+  // Render recently viewed recipes
+  const container = document.getElementById('recent-recipes-container');
+  const emptyEl = document.getElementById('recent-empty');
+  const listEl = document.getElementById('recent-list');
+  if (container && emptyEl && listEl) {
+    const catalog = JSON.parse(container.dataset.recipes || '[]') as {
+      slug: string;
+      name: string;
+      method: string;
+      ratio: number;
+      defaultDose: number;
+    }[];
+    const recent = historyService.getRecentRecipes();
+    const matched = recent
+      .map((item) => catalog.find((r) => r.slug === item.slug))
+      .filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+    if (matched.length > 0) {
+      emptyEl.classList.add('hidden');
+      listEl.classList.remove('hidden');
+      listEl.innerHTML = matched
+        .slice(0, 3)
+        .map(
+          (r) => `
+          <a href="/recipes/${r.slug}" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/40 transition-all">
+            <div>
+              <span class="block text-sm font-bold text-slate-900 dark:text-white">${r.name}</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">${r.method} • 1:${r.ratio} • ${r.defaultDose} g</span>
+            </div>
+            <span class="text-xs font-semibold text-sky-500">Buka →</span>
+          </a>
+        `
+        )
+        .join('');
+    }
+  }
+</script>

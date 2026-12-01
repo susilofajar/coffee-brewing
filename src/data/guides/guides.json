@@ -1,0 +1,200 @@
+[
+  {
+    "id": "coffee-to-water-ratio",
+    "slug": "coffee-to-water-ratio",
+    "title": "Rasio Kopi dan Air (Coffee-to-Water Ratio)",
+    "category": "fundamentals",
+    "readTimeMin": 4,
+    "summary": "Memahami rasio standar seperti 1:15, 1:16, dan 1:8 untuk mengatur kekuatan, body, serta keseimbangan rasa kopi.",
+    "sections": [
+      {
+        "heading": "Apa itu Rasio Seduh?",
+        "body": [
+          "Rasio kopi dan air menyatakan perbandingan berat bubuk kopi (gram) terhadap total air seduhan (mililiter). Sebagai contoh, rasio 1:15 berarti setiap 1 gram kopi diseduh dengan 15 ml air.",
+          "Menggunakan timbangan digital membuat rasio lebih konsisten dibandingkan takaran sendok karena kepadatan biji kopi berbeda-beda."
+        ]
+      },
+      {
+        "heading": "Panduan Rasio Umum",
+        "body": [
+          "Setiap metode memiliki titik keseimbangan ideal:"
+        ],
+        "bullets": [
+          "1:14 – 1:16: Standar seduhan manual (V60, Kalita, French Press) untuk rasa seimbang.",
+          "1:10 – 1:12: Seduhan lebih pekat seperti Moka Pot atau basis kopi susu.",
+          "1:6 – 1:8: Konsentrat Cold Brew yang nantinya diencerkan dengan air dingin atau es."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["v60-classic", "kalita-wave", "cold-brew-concentrate"]
+  },
+  {
+    "id": "grind-size",
+    "slug": "grind-size",
+    "title": "Ukuran Gilingan (Grind Size)",
+    "category": "fundamentals",
+    "readTimeMin": 4,
+    "summary": "Bagaimana kehalusan gilingan memengaruhi kecepatan aliran air dan tingkat ekstraksi kopi.",
+    "sections": [
+      {
+        "heading": "Mengapa Ukuran Gilingan Penting?",
+        "body": [
+          "Semakin halus gilingan kopi, semakin luas permukaan yang bersentuhan dengan air sehingga ekstraksi berlangsung lebih cepat. Sebaliknya, gilingan kasar memperlambat ekstraksi."
+        ]
+      },
+      {
+        "heading": "Klasifikasi Umum",
+        "body": [
+          "Sesuaikan ukuran gilingan dengan metode dan waktu kontak air:"
+        ],
+        "bullets": [
+          "Fine–Medium: Moka Pot dan AeroPress durasi singkat.",
+          "Medium–Fine: V60, Japanese Iced Coffee (aliran lebih cepat, butuh ekstraksi efisien).",
+          "Medium: Kalita Wave, dripper flat-bottom.",
+          "Medium–Coarse: Chemex dan Kopi Tubruk.",
+          "Coarse: French Press dan Cold Brew."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["v60-classic", "french-press", "moka-pot"]
+  },
+  {
+    "id": "water-temperature",
+    "slug": "water-temperature",
+    "title": "Suhu Air Seduhan (Water Temperature)",
+    "category": "fundamentals",
+    "readTimeMin": 3,
+    "summary": "Menentukan suhu air ideal berdasarkan tingkat sangrai (roast level) biji kopi.",
+    "sections": [
+      {
+        "heading": "Pengaruh Suhu terhadap Ekstraksi",
+        "body": [
+          "Air yang terlalu panas dapat mengekstrak senyawa pahit secara berlebihan (over-extraction), sedangkan air yang terlalu dingin menghasilkan rasa asam tajam dan encer (under-extraction)."
+        ]
+      },
+      {
+        "heading": "Rekomendasi Suhu",
+        "body": [
+          "Gunakan acuan berikut sebagai titik awal:"
+        ],
+        "bullets": [
+          "Light Roast (93°C – 96°C): Membutuhkan energi panas lebih tinggi untuk mengekstrak rasa buah dan floral.",
+          "Medium Roast (90°C – 93°C): Titik aman untuk keseimbangan manis dan keasaman.",
+          "Dark Roast (85°C – 90°C): Lebih mudah terekstraksi; suhu lebih rendah mencegah rasa gosong.",
+          "Cold Brew (4°C – 22°C): Ekstraksi durasi panjang menghasilkan profil manis lembut."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["v60-classic", "aeropress-standard", "kopi-tubruk"]
+  },
+  {
+    "id": "blooming-technique",
+    "slug": "blooming-technique",
+    "title": "Teknik Blooming (Degassing)",
+    "category": "technique",
+    "readTimeMin": 3,
+    "summary": "Langkah awal menuang 2–3x berat kopi untuk melepaskan gas CO2 sebelum ekstraksi utama.",
+    "sections": [
+      {
+        "heading": "Fungsi Blooming",
+        "body": [
+          "Biji kopi yang baru disangrai menyimpan gas karbon dioksida (CO2). Jika langsung dituang air banyak, gelembung gas akan menolak air dan membuat ekstraksi tidak merata.",
+          "Menuang sekitar 2 hingga 3 kali berat kopi selama 30–45 detik membantu seluruh bubuk kopi basah merata sebelum tuangan berikutnya."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["v60-classic", "chemex-classic", "japanese-iced-coffee"]
+  },
+  {
+    "id": "pouring-technique",
+    "slug": "pouring-technique",
+    "title": "Teknik Pouring & Aliran Air",
+    "category": "technique",
+    "readTimeMin": 4,
+    "summary": "Mengontrol ketinggian, arah spiral, dan kecepatan tuangan agar ekstraksi pour-over tetap konsisten.",
+    "sections": [
+      {
+        "heading": "Stabilitas Aliran",
+        "body": [
+          "Gunakan gerakan melingkar perlahan dari tengah ke luar tanpa menyiram langsung ke dinding kertas filter. Menjaga jarak ceret dekat dengan permukaan air mengurangi gejolak berlebih (agitation) yang bisa menyumbat filter."
+        ]
+      },
+      {
+        "heading": "Pulse Pouring vs Single Pour",
+        "body": [
+          "Membagi air menjadi beberapa tuangan (pulse pouring) menjaga suhu slurry tetap tinggi dan memudahkan kontrol total waktu seduh."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["v60-classic", "kalita-wave"]
+  },
+  {
+    "id": "extraction-basics",
+    "slug": "extraction-basics",
+    "title": "Dasar Ekstraksi & Kalibrasi Rasa",
+    "category": "technique",
+    "readTimeMin": 5,
+    "summary": "Cara mendiagnosis rasa kopi (terlalu asam vs terlalu pahit) dan variabel mana yang harus diubah.",
+    "sections": [
+      {
+        "heading": "Mengatasi Under-Extraction (Asam Tajam / Encer)",
+        "body": [
+          "Jika kopi terasa asam menusuk, asin, atau hambar, ekstraksi belum cukup."
+        ],
+        "bullets": [
+          "Haluskan ukuran gilingan satu hingga dua tingkat.",
+          "Naikkan suhu air 1–2°C.",
+          "Perpanjang waktu kontak atau perlambat tuangan."
+        ]
+      },
+      {
+        "heading": "Mengatasi Over-Extraction (Pahit / Sepat / Kering)",
+        "body": [
+          "Jika kopi terasa pahit menempel, kering di lidah, atau terlalu berat:"
+        ],
+        "bullets": [
+          "Kasarkan ukuran gilingan.",
+          "Turunkan suhu air sedikit.",
+          "Kurangi agitasi atau percepat waktu seduh."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["v60-classic", "japanese-iced-coffee", "french-press"]
+  },
+  {
+    "id": "immersion-brewing",
+    "slug": "immersion-brewing",
+    "title": "Prinsip Seduh Immersion & Cold Brew",
+    "category": "technique",
+    "readTimeMin": 4,
+    "summary": "Memahami perbedaan ekstraksi perendaman penuh dibanding metode tetes (percolation).",
+    "sections": [
+      {
+        "heading": "Perendaman Penuh",
+        "body": [
+          "Pada metode immersion seperti French Press, Kopi Tubruk, dan Cold Brew, seluruh bubuk kopi terendam bersama air dalam satu wadah. Metode ini sangat pemaaf bagi pemula dan menonjolkan body yang tebal.",
+          "Khusus Cold Brew, air dingin mengekstrak senyawa manis lebih dominan sementara senyawa asam dan pahit terekstrak jauh lebih lambat."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["french-press", "kopi-tubruk", "cold-brew-concentrate"]
+  },
+  {
+    "id": "brewing-equipment",
+    "slug": "brewing-equipment",
+    "title": "Peralatan Dasar Coffee Brewing",
+    "category": "equipment",
+    "readTimeMin": 4,
+    "summary": "Mengenal peran timbangan, grinder, ketel leher angsa, dan filter dalam menjaga konsistensi seduhan.",
+    "sections": [
+      {
+        "heading": "Investasi Paling Berdampak",
+        "body": [
+          "Dari seluruh peralatan seduh, dua hal yang paling memengaruhi konsistensi adalah burr grinder (penggiling kopi yang merata) dan timbangan digital dengan timer.",
+          "Ketel gooseneck sangat membantu untuk metode pour-over, sementara French Press dan AeroPress dapat menggunakan ketel biasa."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["v60-classic", "aeropress-standard", "french-press"]
+  }
+]

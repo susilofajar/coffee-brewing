@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "japanese-iced-coffee",
+  "slug": "japanese-iced-coffee",
+  "name": "Japanese Iced Coffee",
+  "method": "Flash Brew",
+  "category": "pour-over",
+  "difficulty": "intermediate",
+  "featured": true,
+  "description": "Teknik flash-brew menyeduh kopi panas langsung di atas es batu untuk mengunci aroma floral dan keasaman yang segar.",
+  "defaultDose": 20,
+  "ratio": 15,
+  "temperature": 93,
+  "grindSize": "Medium Fine",
+  "equipment": ["V60 / Pour Over Dripper", "Paper Filter", "Gooseneck Kettle", "Server", "Timbangan Digital"],
+  "estimatedDuration": 165,
+  "tags": ["iced", "flash-brew", "refreshing", "pour-over", "bright"],
+  "notes": [
+    "Gunakan gilingan sedikit lebih halus dibanding V60 panas karena volume air seduh panas lebih sedikit.",
+    "Aduk atau swirl server setelah selesai agar suhu dingin merata."
+  ],
+  "defaultMode": "iced",
+  "brewingModes": {
+    "iced": {
+      "enabled": true,
+      "method": "hot-over-ice",
+      "targetWaterFactor": 15,
+      "hotWaterRatio": 0.6,
+      "iceRatio": 0.4,
+      "servingIceFactor": 2,
+      "temperature": 93,
+      "notes": "60% air panas untuk ekstraksi, 40% es batu di server untuk pendinginan cepat, ditambah es penyajian terpisah di gelas."
+    },
+    "hot": {
+      "enabled": true,
+      "targetWaterFactor": 15,
+      "temperature": 93
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Bubuk", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Panas (Ekstraksi)", "unit": "ml", "factor": 15, "role": "extractionWater" }
+  ],
+  "stages": [
+    {
+      "id": "prep-cooling-ice",
+      "name": "Siapkan Es Pendingin",
+      "type": "addIce",
+      "startTime": 0,
+      "duration": 15,
+      "waterRole": "coolingIce",
+      "modes": ["iced"],
+      "instruction": "Timbang es batu pendingin dan masukkan ke dalam server sebelum mulai menyeduh."
+    },
+    {
+      "id": "bloom",
+      "name": "Bloom",
+      "type": "bloom",
+      "startTime": 15,
+      "duration": 40,
+      "waterFactor": 3,
+      "waterRole": "extractionWater",
+      "instruction": "Basahi seluruh bubuk kopi dengan air panas untuk fase blooming."
+    },
+    {
+      "id": "pour-1",
+      "name": "Tuangan Ekstraksi 1",
+      "type": "pour",
+      "startTime": 55,
+      "duration": 40,
+      "waterFactor": 6,
+      "waterRole": "extractionWater",
+      "instruction": "Tuang air panas secara melingkar perlahan dari tengah."
+    },
+    {
+      "id": "pour-2",
+      "name": "Tuangan Ekstraksi 2",
+      "type": "pour",
+      "startTime": 95,
+      "duration": 40,
+      "waterFactor": 6,
+      "waterRole": "extractionWater",
+      "instruction": "Lanjutkan tuangan hingga seluruh target air panas tercapai."
+    },
+    {
+      "id": "chill-swirl",
+      "name": "Swirl & Pendinginan",
+      "type": "chill",
+      "startTime": 135,
+      "duration": 20,
+      "modes": ["iced"],
+      "instruction": "Putar server perlahan hingga sebagian besar es pendingin larut dan kopi dingin merata."
+    },
+    {
+      "id": "serve-ice",
+      "name": "Sajikan dengan Es",
+      "type": "addIce",
+      "startTime": 155,
+      "duration": 10,
+      "waterRole": "servingIce",
+      "modes": ["iced"],
+      "instruction": "Tuang kopi ke dalam gelas yang sudah diisi es batu penyajian."
+    }
+  ]
+}

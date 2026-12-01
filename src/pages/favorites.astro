@@ -1,0 +1,65 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import RecipeCard from '../components/recipe/RecipeCard.astro';
+import EmptyState from '../components/common/EmptyState.astro';
+import { recipeService } from '../services/recipe.service';
+
+const recipes = recipeService.getAllRecipes();
+---
+
+<AppLayout
+  title="Favorites"
+  description="Daftar resep kopi favorit yang tersimpan secara lokal di browser Anda."
+>
+  <div class="mb-6 sm:mb-8">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      Resep Favorit
+    </h1>
+    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+      Resep yang Anda simpan tersimpan langsung di penyimpanan lokal browser tanpa memerlukan akun.
+    </p>
+  </div>
+
+  <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {
+      recipes.map((recipe) => (
+        <div class="fav-item hidden" data-fav-card-slug={recipe.slug}>
+          <RecipeCard recipe={recipe} />
+        </div>
+      ))
+    }
+  </div>
+
+  <div id="favorites-empty" class="hidden py-6">
+    <EmptyState
+      title="Belum Ada Resep Favorit"
+      description="Tandai resep dengan ikon hati pada katalog resep agar muncul di sini untuk akses cepat."
+      ctaLabel="Jelajahi Resep"
+      ctaHref="/recipes"
+    />
+  </div>
+</AppLayout>
+
+<script>
+  import { initFavoriteButtons } from '../utils/favorite-ui';
+  import { favoriteService } from '../services/favorite.service';
+
+  function renderFavorites() {
+    const saved = new Set(favoriteService.getAll().map((f) => f.slug));
+    const cards = document.querySelectorAll<HTMLElement>('[data-fav-card-slug]');
+    let count = 0;
+
+    cards.forEach((card) => {
+      const slug = card.dataset.favCardSlug || '';
+      const show = saved.has(slug);
+      card.classList.toggle('hidden', !show);
+      if (show) count++;
+    });
+
+    const emptyEl = document.getElementById('favorites-empty');
+    emptyEl?.classList.toggle('hidden', count > 0);
+  }
+
+  initFavoriteButtons(() => renderFavorites());
+  renderFavorites();
+</script>

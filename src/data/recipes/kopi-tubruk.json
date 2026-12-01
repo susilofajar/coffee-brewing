@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "kopi-tubruk",
+  "slug": "kopi-tubruk",
+  "name": "Kopi Tubruk",
+  "method": "Tubruk",
+  "category": "traditional",
+  "difficulty": "beginner",
+  "featured": true,
+  "description": "Metode seduh tradisional khas Indonesia yang praktis, menghasilkan body tebal, aroma kuat, dan karakter autentik.",
+  "defaultDose": 15,
+  "ratio": 15,
+  "temperature": 95,
+  "grindSize": "Medium Coarse",
+  "equipment": ["Gelas / Cangkir", "Ketel", "Sendok Aduk"],
+  "estimatedDuration": 240,
+  "tags": ["traditional", "indonesia", "immersion", "bold", "sweet"],
+  "notes": [
+    "Gunakan air mendidih yang didiamkan sekitar 30 detik (~95°C) agar kopi tidak terasa gosong.",
+    "Jangan langsung diminum; tunggu ampas turun ke dasar gelas selama 3-4 menit."
+  ],
+  "defaultMode": "hot",
+  "brewingModes": {
+    "hot": {
+      "enabled": true,
+      "targetWaterFactor": 15,
+      "temperature": 95
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Bubuk", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Panas", "unit": "ml", "factor": 15, "role": "extractionWater" },
+    { "id": "sugar", "name": "Gula Pasir / Aren", "unit": "g", "factor": 0.5, "role": "additive", "optional": true, "defaultEnabled": false }
+  ],
+  "stages": [
+    {
+      "id": "add-water",
+      "name": "Tuang Air Panas",
+      "type": "pour",
+      "startTime": 0,
+      "duration": 30,
+      "waterFactor": 15,
+      "waterRole": "extractionWater",
+      "instruction": "Masukkan bubuk kopi (dan gula jika suka) ke gelas, lalu tuang air panas secara langsung dan aduk merata."
+    },
+    {
+      "id": "immersion",
+      "name": "Ekstraksi & Perendaman",
+      "type": "immersion",
+      "startTime": 30,
+      "duration": 180,
+      "instruction": "Diamkan kopi agar terekstraksi sempurna dan ampas mulai mengendap ke dasar."
+    },
+    {
+      "id": "finish",
+      "name": "Siap Disajikan",
+      "type": "finish",
+      "startTime": 210,
+      "duration": 30,
+      "instruction": "Singkirkan kerak busa tipis di permukaan jika diinginkan, lalu nikmati selagi hangat."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "v60-classic",
+  "slug": "v60-classic",
+  "name": "V60 Classic",
+  "method": "V60",
+  "category": "pour-over",
+  "difficulty": "intermediate",
+  "featured": true,
+  "description": "Metode pour-over ikonik dengan karakter seduhan bersih, cerah, dan menonjolkan kompleksitas rasa kopi single-origin.",
+  "defaultDose": 15,
+  "ratio": 15,
+  "temperature": 93,
+  "grindSize": "Medium Fine",
+  "equipment": ["Hario V60 Dripper", "Paper Filter", "Gooseneck Kettle", "Server", "Timbangan Digital"],
+  "estimatedDuration": 150,
+  "tags": ["pour-over", "clean", "fruity", "floral", "v60"],
+  "notes": [
+    "Bilas paper filter dengan air panas sebelum memasukkan bubuk kopi untuk menghilangkan rasa kertas dan memanaskan server.",
+    "Tuang air secara melingkar dari tengah ke luar dengan aliran stabil."
+  ],
+  "defaultMode": "hot",
+  "brewingModes": {
+    "hot": {
+      "enabled": true,
+      "targetWaterFactor": 15,
+      "temperature": 93
+    },
+    "iced": {
+      "enabled": true,
+      "method": "hot-over-ice",
+      "targetWaterFactor": 15,
+      "hotWaterRatio": 0.6,
+      "iceRatio": 0.4,
+      "temperature": 93,
+      "notes": "Masukkan es batu ke dalam server sebelum mulai menuang air panas agar kopi langsung dingin."
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Bubuk", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Seduh", "unit": "ml", "factor": 15, "role": "extractionWater" }
+  ],
+  "stages": [
+    {
+      "id": "prep-ice",
+      "name": "Siapkan Es di Server",
+      "type": "addIce",
+      "startTime": 0,
+      "duration": 15,
+      "waterRole": "coolingIce",
+      "modes": ["iced"],
+      "instruction": "Masukkan es batu pendingin ke dalam server atau carafe sebelum meletakkan dripper V60 di atasnya."
+    },
+    {
+      "id": "bloom",
+      "name": "Bloom",
+      "type": "bloom",
+      "startTime": 0,
+      "duration": 45,
+      "waterFactor": 3,
+      "waterRole": "extractionWater",
+      "instruction": "Tuang air panas merata ke seluruh permukaan bubuk kopi untuk melepaskan gas CO2 (blooming)."
+    },
+    {
+      "id": "first-pour",
+      "name": "Tuangan Pertama",
+      "type": "pour",
+      "startTime": 45,
+      "duration": 45,
+      "waterFactor": 6,
+      "waterRole": "extractionWater",
+      "instruction": "Tuang air secara perlahan dengan gerakan spiral dari tengah ke luar."
+    },
+    {
+      "id": "second-pour",
+      "name": "Tuangan Kedua",
+      "type": "pour",
+      "startTime": 90,
+      "duration": 45,
+      "waterFactor": 6,
+      "waterRole": "extractionWater",
+      "instruction": "Selesaikan sisa air seduhan dan jaga ketinggian air tetap stabil."
+    },
+    {
+      "id": "drawdown",
+      "name": "Drawdown & Finish",
+      "type": "finish",
+      "startTime": 135,
+      "duration": 15,
+      "instruction": "Tunggu hingga seluruh air turun sempurna, putar server perlahan lalu sajikan."
+    }
+  ]
+}

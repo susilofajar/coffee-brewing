@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "moka-pot",
+  "slug": "moka-pot",
+  "name": "Moka Pot",
+  "method": "Moka Pot",
+  "category": "pressure",
+  "difficulty": "intermediate",
+  "featured": false,
+  "description": "Ekstraksi kopi bertekanan uap ala Italia yang pekat, intens, dan cocok dinikmati langsung maupun sebagai basis kopi susu.",
+  "defaultDose": 18,
+  "ratio": 10,
+  "temperature": 90,
+  "grindSize": "Fine-Medium",
+  "equipment": ["Moka Pot", "Kompor", "Kain Lap"],
+  "estimatedDuration": 240,
+  "tags": ["pressure", "espresso-style", "bold", "milk-base"],
+  "notes": [
+    "Isi chamber bawah dengan air panas sebelum dipanaskan agar kopi tidak terlalu lama terpapar panas logam."
+  ],
+  "defaultMode": "hot",
+  "brewingModes": {
+    "hot": {
+      "enabled": true,
+      "targetWaterFactor": 10,
+      "temperature": 90
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Bubuk", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Panas (Chamber)", "unit": "ml", "factor": 10, "role": "extractionWater" }
+  ],
+  "stages": [
+    {
+      "id": "fill-assemble",
+      "name": "Isi Chamber & Rakit",
+      "type": "pour",
+      "startTime": 0,
+      "duration": 45,
+      "waterFactor": 10,
+      "waterRole": "extractionWater",
+      "instruction": "Isi chamber bawah dengan air panas di bawah katup pengaman, isi keranjang kopi tanpa dipadatkan, lalu kencangkan."
+    },
+    {
+      "id": "heat-extract",
+      "name": "Pemanasan & Ekstraksi",
+      "type": "action",
+      "startTime": 45,
+      "duration": 165,
+      "instruction": "Panaskan dengan api kecil-sedang hingga kopi mengalir stabil ke chamber atas."
+    },
+    {
+      "id": "stop-cool",
+      "name": "Hentikan Ekstraksi",
+      "type": "finish",
+      "startTime": 210,
+      "duration": 30,
+      "instruction": "Angkat dari kompor segera saat aliran mulai berbuih pucat dan dinginkan bagian bawah dengan air mengalir."
+    }
+  ]
+}

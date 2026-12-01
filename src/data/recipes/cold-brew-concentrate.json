@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "cold-brew-concentrate",
+  "slug": "cold-brew-concentrate",
+  "name": "Cold Brew Concentrate",
+  "method": "Cold Brew",
+  "category": "immersion",
+  "difficulty": "beginner",
+  "featured": true,
+  "description": "Ekstraksi kopi menggunakan air dingin selama 12–16 jam menghasilkan konsentrat lembut, manis alami, dan rendah keasaman.",
+  "defaultDose": 50,
+  "ratio": 8,
+  "temperature": 20,
+  "grindSize": "Coarse",
+  "equipment": ["Botol Kaca / French Press", "Filter Kertas / Kain", "Kulkas"],
+  "estimatedDuration": 180,
+  "tags": ["cold-brew", "iced", "smooth", "sweet", "concentrate"],
+  "notes": [
+    "Durasi perendaman ideal di kulkas adalah 12–16 jam sebelum disaring.",
+    "Konsentrat dapat disimpan di kulkas hingga 7 hari dalam wadah tertutup."
+  ],
+  "defaultMode": "coldBrew",
+  "brewingModes": {
+    "coldBrew": {
+      "enabled": true,
+      "extractionWaterFactor": 8,
+      "dilutionWaterFactor": 4,
+      "servingIceFactor": 3,
+      "temperature": 20,
+      "steepHours": 14,
+      "notes": "Rasio ekstraksi konsentrat 1:8, lalu diencerkan 1:4 dengan air dingin dan disajikan di atas es batu terpisah."
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Giling Kasar", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Dingin (Ekstraksi)", "unit": "ml", "factor": 8, "role": "extractionWater" }
+  ],
+  "stages": [
+    {
+      "id": "combine",
+      "name": "Campur Kopi & Air Dingin",
+      "type": "pour",
+      "startTime": 0,
+      "duration": 60,
+      "waterFactor": 8,
+      "waterRole": "extractionWater",
+      "instruction": "Masukkan kopi giling kasar ke wadah, tuang air suhu ruang/dingin hingga seluruh bubuk terbasahi, lalu aduk perlahan."
+    },
+    {
+      "id": "steep",
+      "name": "Perendaman (12-16 Jam)",
+      "type": "immersion",
+      "startTime": 60,
+      "duration": 60,
+      "instruction": "Tutup rapat wadah dan simpan di kulkas selama 12–16 jam untuk ekstraksi perlahan."
+    },
+    {
+      "id": "filter",
+      "name": "Penyaringan Konsentrat",
+      "type": "action",
+      "startTime": 120,
+      "duration": 30,
+      "instruction": "Saring konsentrat cold brew menggunakan filter kertas atau kain halus hingga bersih dari ampas."
+    },
+    {
+      "id": "dilute-serve",
+      "name": "Encerkan & Sajikan dengan Es",
+      "type": "dilute",
+      "startTime": 150,
+      "duration": 30,
+      "waterRole": "dilutionWater",
+      "instruction": "Tambahkan air dingin pengencer ke konsentrat sesuai takaran, lalu tuang ke gelas berisi es batu penyajian."
+    }
+  ]
+}

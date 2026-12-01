@@ -1,0 +1,106 @@
+---
+import type { RecipeConfig } from '../../types/recipe';
+import { formatDurationHuman } from '../../utils/formatting';
+import { resolveSupportedModes } from '../../utils/calculations';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  recipe: RecipeConfig;
+}
+
+const { recipe } = Astro.props;
+const supportedModes = resolveSupportedModes(recipe);
+
+const categoryLabels: Record<string, string> = {
+  'pour-over': 'Pour Over',
+  immersion: 'Immersion',
+  pressure: 'Pressure',
+  traditional: 'Traditional',
+};
+---
+
+<article
+  class="recipe-card glass-card glass-card-interactive flex flex-col justify-between overflow-hidden"
+  data-slug={recipe.slug}
+  data-name={recipe.name.toLowerCase()}
+  data-method={recipe.method.toLowerCase()}
+  data-category={recipe.category}
+  data-tags={recipe.tags.join(',').toLowerCase()}
+  data-modes={supportedModes.join(',')}
+>
+  <div class="p-5 sm:p-6 space-y-4">
+    <!-- Top badges -->
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+          {categoryLabels[recipe.category] ?? recipe.category}
+        </span>
+        <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/60">
+          1:{recipe.ratio}
+        </span>
+        {supportedModes.includes('iced') && (
+          <span class="px-2 py-1 rounded-lg text-[11px] font-medium bg-indigo-500/15 text-indigo-400 border border-indigo-500/20">
+            Iced
+          </span>
+        )}
+        {supportedModes.includes('coldBrew') && (
+          <span class="px-2 py-1 rounded-lg text-[11px] font-medium bg-indigo-500/15 text-indigo-400 border border-indigo-500/20">
+            Cold Brew
+          </span>
+        )}
+      </div>
+
+      <button
+        type="button"
+        class="fav-toggle-btn touch-target -m-2 inline-flex items-center justify-center rounded-xl text-slate-400 hover:text-rose-500 transition-colors"
+        data-fav-slug={recipe.slug}
+        aria-label={`Simpan ${recipe.name} ke favorit`}
+        aria-pressed="false"
+      >
+        <Icon name="heart" class="w-4 h-4 fav-heart-icon" />
+      </button>
+    </div>
+
+    <!-- Title & Description -->
+    <div>
+      <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+        {recipe.method} • {recipe.difficulty}
+      </p>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+        <a href={`/recipes/${recipe.slug}`} class="hover:text-sky-500 transition-colors">
+          {recipe.name}
+        </a>
+      </h3>
+      <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
+        {recipe.description}
+      </p>
+    </div>
+
+    <!-- Key Parameters -->
+    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/80 text-xs">
+      <div>
+        <span class="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Dosis</span>
+        <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">{recipe.defaultDose} g</span>
+      </div>
+      <div>
+        <span class="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Suhu</span>
+        <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">{recipe.temperature}°C</span>
+      </div>
+      <div>
+        <span class="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Durasi</span>
+        <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">{formatDurationHuman(recipe.estimatedDuration)}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer CTA -->
+  <div class="px-5 py-3.5 bg-slate-50/70 dark:bg-slate-950/50 border-t border-slate-200/60 dark:border-slate-800/80">
+    <a
+      href={`/recipes/${recipe.slug}`}
+      class="touch-target w-full inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-slate-100 hover:bg-sky-500/15 dark:bg-slate-800/80 dark:hover:bg-sky-500/20 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 text-xs font-semibold border border-slate-200/70 dark:border-slate-700/70 transition-all"
+    >
+      <span>Buka Kalkulator &amp; Timer</span>
+      <Icon name="arrow-right" class="w-3.5 h-3.5" />
+    </a>
+  </div>
+</article>

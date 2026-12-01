@@ -1,0 +1,843 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import Icon from '../../components/common/Icon.astro';
+import { recipeService } from '../../services/recipe.service';
+import { calculateBrew } from '../../engine/calculator';
+import { formatAmount, formatDuration, formatDurationHuman } from '../../utils/formatting';
+import { resolveSupportedModes } from '../../utils/calculations';
+import type { RecipeConfig } from '../../types/recipe';
+
+export function getStaticPaths() {
+  const recipes = recipeService.getAllRecipes();
+  return recipes.map((recipe) => ({
+    params: { slug: recipe.slug },
+    props: { recipe },
+  }));
+}
+
+interface Props {
+  recipe: RecipeConfig;
+}
+
+const { recipe } = Astro.props;
+const supportedModes = resolveSupportedModes(recipe);
+const initialCalc = calculateBrew({
+  recipe,
+  coffeeDoseG: recipe.defaultDose,
+});
+
+const modeLabels: Record<string, string> = {
+  hot: 'Hot Brew',
+  iced: 'Iced Brew',
+  coldBrew: 'Cold Brew',
+};
+
+const quickDoses = Array.from(
+  new Set([
+    Math.max(10, Math.round(recipe.defaultDose * 0.75)),
+    recipe.defaultDose,
+    Math.round(recipe.defaultDose * 1.5),
+    Math.round(recipe.defaultDose * 2),
+  ])
+).slice(0, 4);
+---
+
+<AppLayout title={recipe.name} description={recipe.description}>
+  <!-- Breadcrumb & Actions -->
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <a
+      href="/recipes"
+      class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70 transition-all"
+    >
+      <Icon name="arrow-left" class="w-3.5 h-3.5" />
+      <span>Kembali ke Katalog</span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="detail-fav-btn"
+        data-fav-slug={recipe.slug}
+        aria-pressed="false"
+        aria-label={`Simpan ${recipe.name} ke favorit`}
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-500 transition-all"
+      >
+        <Icon name="heart" class="w-4 h-4 fav-heart-icon" />
+        <span id="detail-fav-label">Favorit</span>
+      </button>
+
+      <button
+        type="button"
+        id="share-recipe-btn"
+        data-share-title={recipe.name}
+        data-share-text={recipe.description}
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-500/40 transition-all"
+      >
+        <Icon name="share-2" class="w-4 h-4 text-sky-500" />
+        <span>Bagikan</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Recipe Header Card -->
+  <section class="glass-card p-6 sm:p-7 mb-7">
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+        {recipe.method}
+      </span>
+      <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+        {recipe.difficulty}
+      </span>
+      <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+        Gilingan: {recipe.grindSize}
+      </span>
+    </div>
+
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      {recipe.name}
+    </h1>
+    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+      {recipe.description}
+    </p>
+
+    <!-- Quick Spec Strip -->
+    <div class="mt-5 pt-5 border-t border-slate-200/60 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+      <div>
+        <span class="block text-slate-500 dark:text-slate-400">Rasio Default</span>
+        <span class="font-mono font-bold text-sm text-slate-900 dark:text-white" id="spec-ratio">
+          1:{initialCalc.effectiveRatio}
+        </span>
+      </div>
+      <div>
+        <span class="block text-slate-500 dark:text-slate-400">Suhu Air</span>
+        <span class="font-mono font-bold text-sm text-slate-900 dark:text-white" id="spec-temp">
+          {initialCalc.waterTemperatureC}°C
+        </span>
+      </div>
+      <div>
+        <span class="block text-slate-500 dark:text-slate-400">Estimasi Durasi</span>
+        <span class="font-mono font-bold text-sm text-slate-900 dark:text-white" id="spec-duration">
+          {formatDurationHuman(initialCalc.totalDurationSec)}
+        </span>
+      </div>
+      <div>
+        <span class="block text-slate-500 dark:text-slate-400">Peralatan</span>
+        <span class="font-medium text-slate-800 dark:text-slate-200 block truncate" title={recipe.equipment.join(', ')}>
+          {recipe.equipment.slice(0, 3).join(', ')}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace: Calculator + Timeline (Left 8 cols) & Sticky Timer (Right 4 cols) -->
+  <div
+    id="brewing-workspace"
+    data-recipe={JSON.stringify(recipe)}
+    class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start"
+  >
+    <!-- LEFT COLUMN: Calculator + Timeline -->
+    <div class="lg:col-span-8 space-y-7">
+      <!-- SMART BREWING CALCULATOR -->
+      <section class="glass-card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xs font-mono">01</span>
+            <span>Smart Brewing Calculator</span>
+          </h2>
+
+          {supportedModes.length > 1 && (
+            <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-950/70 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800" role="group" aria-label="Pilih mode penyeduhan">
+              {supportedModes.map((m) => (
+                <button
+                  type="button"
+                  data-mode-btn={m}
+                  class={`mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    m === initialCalc.mode
+                      ? 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-sky-500'
+                  }`}
+                >
+                  {modeLabels[m] ?? m}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Input Panel -->
+          <div class="md:col-span-5 space-y-4">
+            <div>
+              <label for="coffee-dose-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Dosis Kopi (gram) <span aria-label="required" class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  id="coffee-dose-input"
+                  type="number"
+                  inputmode="decimal"
+                  min="1"
+                  max="1000"
+                  step="0.5"
+                  value={recipe.defaultDose}
+                  aria-describedby="dose-error dose-help"
+                  class="w-full pr-12 pl-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-lg font-mono font-bold text-slate-900 dark:text-white"
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-slate-400">
+                  g
+                </span>
+              </div>
+              <p id="dose-help" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                Rentang 1–1000 g. Perubahan langsung memperbarui takaran.
+              </p>
+              <p id="dose-error" class="hidden mt-1.5 text-xs font-semibold text-rose-500" role="alert"></p>
+            </div>
+
+            <!-- Quick Dose Presets -->
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Preset Dosis Cepat</span>
+              <div class="flex flex-wrap gap-2">
+                {quickDoses.map((d) => (
+                  <button
+                    type="button"
+                    data-quick-dose={d}
+                    class="quick-dose-btn touch-target px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800/80 hover:bg-sky-500/15 text-slate-700 dark:text-slate-200 hover:text-sky-500 border border-slate-200/70 dark:border-slate-700/70 transition-all"
+                  >
+                    {d} g
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Optional Ingredients -->
+            {recipe.ingredients.some((i) => i.optional) && (
+              <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800/80 space-y-2">
+                <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Bahan Opsional</span>
+                {recipe.ingredients
+                  .filter((i) => i.optional)
+                  .map((ing) => (
+                    <label class="touch-target flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+                      <span class="text-xs font-medium text-slate-700 dark:text-slate-200">
+                        {ing.name} ({ing.factor} {ing.unit}/g)
+                      </span>
+                      <input
+                        type="checkbox"
+                        class="optional-ing-checkbox w-4 h-4 rounded border-slate-300 text-sky-500 focus:ring-sky-500"
+                        data-optional-id={ing.id}
+                        checked={Boolean(ing.defaultEnabled)}
+                      />
+                    </label>
+                  ))}
+              </div>
+            )}
+          </div>
+
+          <!-- Output / Breakdown Panel -->
+          <div class="md:col-span-7 space-y-4">
+            <div class="grid grid-cols-2 gap-3" id="water-breakdown-grid">
+              <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800">
+                <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Air Ekstraksi</span>
+                <span id="out-extraction-water" class="font-mono text-xl font-extrabold text-sky-500">
+                  {formatAmount(initialCalc.water.extractionWaterMl)} ml
+                </span>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800">
+                <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Target Total</span>
+                <span id="out-target-total" class="font-mono text-xl font-extrabold text-slate-900 dark:text-white">
+                  {formatAmount(initialCalc.water.targetTotalMl)} ml
+                </span>
+              </div>
+
+              <div
+                id="card-cooling-ice"
+                class={`p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 ${initialCalc.water.coolingIceG > 0 ? '' : 'hidden'}`}
+              >
+                <span class="block text-[11px] uppercase tracking-wider text-indigo-400">Es Pendingin</span>
+                <span id="out-cooling-ice" class="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
+                  {formatAmount(initialCalc.water.coolingIceG)} g
+                </span>
+              </div>
+
+              <div
+                id="card-dilution-water"
+                class={`p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 ${initialCalc.water.dilutionWaterMl > 0 ? '' : 'hidden'}`}
+              >
+                <span class="block text-[11px] uppercase tracking-wider text-sky-400">Air Pengencer</span>
+                <span id="out-dilution-water" class="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
+                  {formatAmount(initialCalc.water.dilutionWaterMl)} ml
+                </span>
+              </div>
+
+              <div
+                id="card-serving-ice"
+                class={`p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 ${initialCalc.water.servingIceG > 0 ? '' : 'hidden'}`}
+              >
+                <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Es Penyajian</span>
+                <span id="out-serving-ice" class="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
+                  {formatAmount(initialCalc.water.servingIceG)} g
+                </span>
+              </div>
+            </div>
+
+            <p id="ice-melt-note" class={`text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed ${initialCalc.water.iceMeltNote ? '' : 'hidden'}`}>
+              {initialCalc.water.iceMeltNote ?? ''}
+            </p>
+
+            <!-- Calculated Ingredients List -->
+            <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800/80">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2.5">
+                Daftar Bahan Terhitung
+              </h3>
+              <ul id="calculated-ingredients-list" class="space-y-2 text-xs sm:text-sm">
+                {initialCalc.ingredients.map((ing) => (
+                  <li class="flex items-center justify-between py-1.5 px-3 rounded-lg bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/70">
+                    <span class={ing.enabled ? 'font-medium text-slate-800 dark:text-slate-200' : 'text-slate-400 line-through'}>
+                      {ing.name} {ing.optional ? '(Opsional)' : ''}
+                    </span>
+                    <span class="font-mono font-bold text-slate-900 dark:text-white">
+                      {ing.enabled ? `${formatAmount(ing.amount)} ${ing.unit}` : 'Nonaktif'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BREWING TIMELINE -->
+      <section class="glass-card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xs font-mono">02</span>
+            <span>Timeline Tahapan Seduh</span>
+          </h2>
+          <span id="timeline-total-label" class="text-xs font-mono text-slate-500 dark:text-slate-400">
+            Total: {formatDuration(initialCalc.totalDurationSec)}
+          </span>
+        </div>
+
+        <ol id="brewing-timeline-list" class="p-5 sm:p-6 space-y-4">
+          {initialCalc.stages.map((st) => (
+            <li
+              data-stage-id={st.id}
+              class="timeline-step relative pl-10 pb-4 border-l-2 border-slate-200 dark:border-slate-800 last:border-l-transparent last:pb-0 transition-all"
+            >
+              <span class="step-badge absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center border-2 border-white dark:border-slate-950">
+                {st.stepNumber}
+              </span>
+              <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-slate-900 dark:text-white">{st.name}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-sky-500/10 text-sky-500">
+                      {st.type}
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+                    <span>{formatDuration(st.startTime)} – {formatDuration(st.endTime)}</span>
+                    {st.waterAmountMl > 0 && (
+                      <span class="font-bold text-sky-500">+{formatAmount(st.waterAmountMl)} ml</span>
+                    )}
+                    {st.iceAmountG > 0 && (
+                      <span class="font-bold text-indigo-400">+{formatAmount(st.iceAmountG)} g es</span>
+                    )}
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {st.instruction}
+                </p>
+                {st.cumulativeWaterMl > 0 && (
+                  <p class="mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    Kumulatif air: {formatAmount(st.cumulativeWaterMl)} ml
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- Brewing Notes -->
+      {recipe.notes && recipe.notes.length > 0 && (
+        <section class="glass-card p-5 sm:p-6">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3">
+            Catatan Tambahan
+          </h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            {recipe.notes.map((n) => <li>{n}</li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+
+    <!-- RIGHT COLUMN: Sticky Brewing Timer -->
+    <aside class="lg:col-span-4 lg:sticky lg:top-24">
+      <section class="glass-card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Brewing Timer</span>
+          </h2>
+          <button
+            type="button"
+            id="timer-sound-toggle"
+            aria-pressed="true"
+            aria-label="Toggle suara notifikasi timer"
+            class="touch-target -m-2 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-sky-500"
+          >
+            <Icon name="volume-2" class="w-4 h-4" />
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5 text-center">
+          <!-- Time Display -->
+          <div>
+            <p id="timer-status-badge" class="text-[11px] font-mono uppercase tracking-wider text-sky-500 mb-1">
+              Siap Mulai
+            </p>
+            <div
+              id="timer-display"
+              class="font-mono text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+              aria-live="off"
+            >
+              00:00
+            </div>
+            <p id="timer-total-target" class="mt-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+              Target: {formatDuration(initialCalc.totalDurationSec)}
+            </p>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div
+              id="timer-progress-bar"
+              class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-200"
+              style="width: 0%"
+            ></div>
+          </div>
+
+          <!-- Active & Next Stage Info -->
+          <div class="text-left p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 space-y-2">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-500">Tahap Saat Ini</span>
+              <p id="timer-current-stage" class="text-sm font-bold text-slate-900 dark:text-white">
+                {initialCalc.stages[0]?.name ?? '-'}
+              </p>
+              <p id="timer-current-instruction" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                {initialCalc.stages[0]?.instruction ?? ''}
+              </p>
+            </div>
+            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/80">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Berikutnya</span>
+              <p id="timer-next-stage" class="text-xs font-medium text-slate-600 dark:text-slate-300">
+                {initialCalc.stages[1]?.name ?? 'Selesai'}
+              </p>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="timer-primary-btn"
+              class="touch-target col-span-2 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition-all"
+            >
+              <Icon name="play" class="w-4 h-4" />
+              <span id="timer-primary-label">Mulai Timer</span>
+            </button>
+
+            <button
+              type="button"
+              id="timer-reset-btn"
+              class="touch-target py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center gap-1.5 transition-all"
+            >
+              <Icon name="rotate-ccw" class="w-3.5 h-3.5" />
+              <span>Reset</span>
+            </button>
+
+            <button
+              type="button"
+              id="timer-finish-btn"
+              class="touch-target py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center gap-1.5 transition-all"
+            >
+              <Icon name="check" class="w-3.5 h-3.5" />
+              <span>Selesai</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</AppLayout>
+
+<script>
+  import { calculateBrew, RecipeCalculationError } from '../../engine/calculator';
+  import { BrewTimerEngine } from '../../engine/timer-engine';
+  import { formatAmount, formatDuration, formatDurationHuman } from '../../utils/formatting';
+  import { initFavoriteButtons } from '../../utils/favorite-ui';
+  import { historyService } from '../../services/history.service';
+  import type { BrewingMode, RecipeConfig } from '../../types/recipe';
+  import type { CalculationResult } from '../../types/brewing';
+
+  const workspace = document.getElementById('brewing-workspace');
+  if (workspace) {
+    const recipe = JSON.parse(workspace.dataset.recipe || '{}') as RecipeConfig;
+
+    // Record view in history
+    historyService.recordRecipeView(recipe.slug);
+
+    // Initialize Favorite Button
+    initFavoriteButtons((_, isFav) => {
+      const label = document.getElementById('detail-fav-label');
+      if (label) label.textContent = isFav ? 'Tersimpan' : 'Favorit';
+    });
+
+    // Share Button
+    const shareBtn = document.getElementById('share-recipe-btn') as HTMLButtonElement | null;
+    shareBtn?.addEventListener('click', async () => {
+      const title = shareBtn.dataset.shareTitle || recipe.name;
+      const text = shareBtn.dataset.shareText || recipe.description;
+      const url = window.location.href;
+      const toast = (window as unknown as { showKopiToast?: (m: string) => void }).showKopiToast;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch {
+          // Fallback to clipboard
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        toast?.('Tautan resep disalin ke clipboard');
+      } catch {
+        toast?.('Salin URL dari address bar browser Anda');
+      }
+    });
+
+    // Calculator State
+    const savedConfig = historyService.getSavedConfig(recipe.slug);
+    let currentDose = savedConfig?.doseG ?? recipe.defaultDose;
+    let currentMode: BrewingMode = savedConfig?.mode ?? recipe.defaultMode ?? 'hot';
+    let enabledOptionalIds: string[] = savedConfig?.enabledOptionalIds ?? [];
+
+    const doseInput = document.getElementById('coffee-dose-input') as HTMLInputElement | null;
+    const doseError = document.getElementById('dose-error');
+    const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]');
+    const optionalCheckboxes = document.querySelectorAll<HTMLInputElement>('[data-optional-id]');
+
+    if (doseInput) doseInput.value = String(currentDose);
+    optionalCheckboxes.forEach((cb) => {
+      const id = cb.dataset.optionalId!;
+      if (savedConfig) {
+        cb.checked = enabledOptionalIds.includes(id);
+      } else if (cb.checked) {
+        enabledOptionalIds.push(id);
+      }
+    });
+
+    let currentResult: CalculationResult = calculateBrew({
+      recipe,
+      coffeeDoseG: currentDose,
+      mode: currentMode,
+      enabledOptionalIds,
+    });
+
+    const timerEngine = new BrewTimerEngine(currentResult.stages, currentResult.totalDurationSec);
+
+    function renderCalculation(res: CalculationResult) {
+      currentResult = res;
+
+      const setText = (id: string, text: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('spec-ratio', `1:${res.effectiveRatio}`);
+      setText('spec-temp', `${res.waterTemperatureC}°C`);
+      setText('spec-duration', formatDurationHuman(res.totalDurationSec));
+      setText('out-extraction-water', `${formatAmount(res.water.extractionWaterMl)} ml`);
+      setText('out-target-total', `${formatAmount(res.water.targetTotalMl)} ml`);
+      setText('out-cooling-ice', `${formatAmount(res.water.coolingIceG)} g`);
+      setText('out-dilution-water', `${formatAmount(res.water.dilutionWaterMl)} ml`);
+      setText('out-serving-ice', `${formatAmount(res.water.servingIceG)} g`);
+      setText('timeline-total-label', `Total: ${formatDuration(res.totalDurationSec)}`);
+      setText('timer-total-target', `Target: ${formatDuration(res.totalDurationSec)}`);
+
+      document.getElementById('card-cooling-ice')?.classList.toggle('hidden', res.water.coolingIceG <= 0);
+      document.getElementById('card-dilution-water')?.classList.toggle('hidden', res.water.dilutionWaterMl <= 0);
+      document.getElementById('card-serving-ice')?.classList.toggle('hidden', res.water.servingIceG <= 0);
+
+      const meltNote = document.getElementById('ice-melt-note');
+      if (meltNote) {
+        meltNote.textContent = res.water.iceMeltNote ?? '';
+        meltNote.classList.toggle('hidden', !res.water.iceMeltNote);
+      }
+
+      // Render ingredients
+      const ingList = document.getElementById('calculated-ingredients-list');
+      if (ingList) {
+        ingList.innerHTML = res.ingredients
+          .map(
+            (ing) => `
+            <li class="flex items-center justify-between py-1.5 px-3 rounded-lg bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/70">
+              <span class="${ing.enabled ? 'font-medium text-slate-800 dark:text-slate-200' : 'text-slate-400 line-through'}">
+                ${ing.name} ${ing.optional ? '(Opsional)' : ''}
+              </span>
+              <span class="font-mono font-bold text-slate-900 dark:text-white">
+                ${ing.enabled ? `${formatAmount(ing.amount)} ${ing.unit}` : 'Nonaktif'}
+              </span>
+            </li>
+          `
+          )
+          .join('');
+      }
+
+      // Render timeline
+      const timelineList = document.getElementById('brewing-timeline-list');
+      if (timelineList) {
+        timelineList.innerHTML = res.stages
+          .map(
+            (st) => `
+            <li data-stage-id="${st.id}" class="timeline-step relative pl-10 pb-4 border-l-2 border-slate-200 dark:border-slate-800 last:border-l-transparent last:pb-0 transition-all">
+              <span class="step-badge absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center border-2 border-white dark:border-slate-950">
+                ${st.stepNumber}
+              </span>
+              <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-slate-900 dark:text-white">${st.name}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-sky-500/10 text-sky-500">${st.type}</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+                    <span>${formatDuration(st.startTime)} – ${formatDuration(st.endTime)}</span>
+                    ${st.waterAmountMl > 0 ? `<span class="font-bold text-sky-500">+${formatAmount(st.waterAmountMl)} ml</span>` : ''}
+                    ${st.iceAmountG > 0 ? `<span class="font-bold text-indigo-400">+${formatAmount(st.iceAmountG)} g es</span>` : ''}
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${st.instruction}</p>
+                ${st.cumulativeWaterMl > 0 ? `<p class="mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">Kumulatif air: ${formatAmount(st.cumulativeWaterMl)} ml</p>` : ''}
+              </div>
+            </li>
+          `
+          )
+          .join('');
+      }
+
+      timerEngine.updateStages(res.stages, res.totalDurationSec);
+      syncTimerUI();
+    }
+
+    function recalculate() {
+      try {
+        const res = calculateBrew({
+          recipe,
+          coffeeDoseG: currentDose,
+          mode: currentMode,
+          enabledOptionalIds,
+        });
+        doseError?.classList.add('hidden');
+        if (doseError) doseError.textContent = '';
+        historyService.saveConfig(recipe.slug, currentDose, currentMode, enabledOptionalIds);
+        renderCalculation(res);
+      } catch (err) {
+        if (err instanceof RecipeCalculationError && doseError) {
+          doseError.textContent = err.message;
+          doseError.classList.remove('hidden');
+        }
+      }
+    }
+
+    function syncModeButtons() {
+      modeButtons.forEach((btn) => {
+        const active = btn.dataset.modeBtn === currentMode;
+        btn.classList.toggle('bg-gradient-to-r', active);
+        btn.classList.toggle('from-sky-500', active);
+        btn.classList.toggle('to-indigo-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+    }
+
+    syncModeButtons();
+    renderCalculation(currentResult);
+
+    doseInput?.addEventListener('input', () => {
+      const val = Number(doseInput.value);
+      currentDose = Number.isFinite(val) ? val : 0;
+      recalculate();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-quick-dose]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = Number(btn.dataset.quickDose);
+        if (Number.isFinite(d) && doseInput) {
+          currentDose = d;
+          doseInput.value = String(d);
+          recalculate();
+        }
+      });
+    });
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.modeBtn as BrewingMode;
+        currentMode = mode;
+        syncModeButtons();
+        recalculate();
+      });
+    });
+
+    optionalCheckboxes.forEach((cb) => {
+      cb.addEventListener('change', () => {
+        enabledOptionalIds = Array.from(optionalCheckboxes)
+          .filter((c) => c.checked)
+          .map((c) => c.dataset.optionalId!)
+          .filter(Boolean);
+        recalculate();
+      });
+    });
+
+    // Timer UI & Audio Chime
+    let soundEnabled = true;
+    let lastStageId: string | null = null;
+    let rafHandle: number | null = null;
+
+    function playChime(freq = 660) {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch {
+        // Audio blocked by browser policy
+      }
+    }
+
+    function syncTimerUI() {
+      const snap = timerEngine.getSnapshot();
+      const display = document.getElementById('timer-display');
+      const statusBadge = document.getElementById('timer-status-badge');
+      const progress = document.getElementById('timer-progress-bar');
+      const currName = document.getElementById('timer-current-stage');
+      const currInst = document.getElementById('timer-current-instruction');
+      const nextName = document.getElementById('timer-next-stage');
+      const primaryLabel = document.getElementById('timer-primary-label');
+
+      if (display) display.textContent = formatDuration(Math.floor(snap.elapsedSec));
+      if (progress) progress.style.width = `${snap.progressPercent.toFixed(1)}%`;
+
+      const statusLabels: Record<string, string> = {
+        idle: 'Siap Mulai',
+        running: 'Sedang Menyeduh',
+        paused: 'Dijeda',
+        completed: 'Seduhan Selesai!',
+      };
+      if (statusBadge) statusBadge.textContent = statusLabels[snap.status] ?? snap.status;
+
+      if (primaryLabel) {
+        primaryLabel.textContent =
+          snap.status === 'running'
+            ? 'Jeda Timer'
+            : snap.status === 'paused'
+              ? 'Lanjutkan'
+              : snap.status === 'completed'
+                ? 'Ulangi Timer'
+                : 'Mulai Timer';
+      }
+
+      if (currName) currName.textContent = snap.currentStage?.name ?? '-';
+      if (currInst) currInst.textContent = snap.currentStage?.instruction ?? '';
+      if (nextName) nextName.textContent = snap.nextStage ? `${snap.nextStage.name} (${formatDuration(snap.nextStage.startTime)})` : 'Selesai';
+
+      // Highlight active stage in timeline
+      document.querySelectorAll<HTMLElement>('.timeline-step').forEach((el) => {
+        const isCurrent = snap.status !== 'idle' && el.dataset.stageId === snap.currentStage?.id;
+        const badge = el.querySelector('.step-badge');
+        badge?.classList.toggle('bg-sky-500', isCurrent);
+        badge?.classList.toggle('text-white', isCurrent);
+      });
+
+      if (snap.status === 'running' && snap.currentStage && snap.currentStage.id !== lastStageId) {
+        if (lastStageId !== null) playChime(587);
+        lastStageId = snap.currentStage.id;
+      }
+
+      if (snap.status === 'completed') {
+        if (rafHandle) {
+          cancelAnimationFrame(rafHandle);
+          rafHandle = null;
+        }
+        if (lastStageId !== '__completed__') {
+          lastStageId = '__completed__';
+          playChime(880);
+          historyService.recordBrewSession({
+            slug: recipe.slug,
+            recipeName: recipe.name,
+            mode: currentResult.mode,
+            doseG: currentResult.coffeeDoseG,
+            totalWaterMl: currentResult.water.targetTotalMl,
+            durationSec: Math.round(snap.elapsedSec),
+          });
+        }
+      }
+    }
+
+    function tickLoop() {
+      syncTimerUI();
+      if (timerEngine.getSnapshot().status === 'running') {
+        rafHandle = requestAnimationFrame(tickLoop);
+      }
+    }
+
+    document.getElementById('timer-primary-btn')?.addEventListener('click', () => {
+      const status = timerEngine.getSnapshot().status;
+      if (status === 'running') {
+        timerEngine.pause();
+        if (rafHandle) cancelAnimationFrame(rafHandle);
+      } else if (status === 'paused') {
+        timerEngine.resume();
+        tickLoop();
+      } else {
+        lastStageId = null;
+        timerEngine.start();
+        tickLoop();
+      }
+      syncTimerUI();
+    });
+
+    document.getElementById('timer-reset-btn')?.addEventListener('click', () => {
+      if (rafHandle) cancelAnimationFrame(rafHandle);
+      lastStageId = null;
+      timerEngine.reset();
+      syncTimerUI();
+    });
+
+    document.getElementById('timer-finish-btn')?.addEventListener('click', () => {
+      if (rafHandle) cancelAnimationFrame(rafHandle);
+      timerEngine.finishEarly();
+      syncTimerUI();
+    });
+
+    const soundBtn = document.getElementById('timer-sound-toggle');
+    soundBtn?.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+      soundBtn.classList.toggle('opacity-50', !soundEnabled);
+    });
+  }
+</script>

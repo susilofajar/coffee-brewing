@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "french-press",
+  "slug": "french-press",
+  "name": "French Press",
+  "method": "French Press",
+  "category": "immersion",
+  "difficulty": "beginner",
+  "featured": false,
+  "description": "Metode perendaman penuh dengan filter logam yang mempertahankan minyak alami kopi, menghasilkan body kaya dan tekstur creamy.",
+  "defaultDose": 20,
+  "ratio": 15,
+  "temperature": 94,
+  "grindSize": "Coarse",
+  "equipment": ["French Press", "Ketel", "Sendok"],
+  "estimatedDuration": 270,
+  "tags": ["immersion", "full-body", "rich", "beginner"],
+  "notes": [
+    "Jangan menekan plunger terlalu keras agar sedimen halus tidak naik kembali."
+  ],
+  "defaultMode": "hot",
+  "brewingModes": {
+    "hot": {
+      "enabled": true,
+      "targetWaterFactor": 15,
+      "temperature": 94
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Giling Kasar", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Panas", "unit": "ml", "factor": 15, "role": "extractionWater" }
+  ],
+  "stages": [
+    {
+      "id": "pour-all",
+      "name": "Tuang Seluruh Air",
+      "type": "pour",
+      "startTime": 0,
+      "duration": 30,
+      "waterFactor": 15,
+      "waterRole": "extractionWater",
+      "instruction": "Tuang seluruh air panas ke dalam French Press hingga semua kopi terendam."
+    },
+    {
+      "id": "steep",
+      "name": "Perendaman",
+      "type": "immersion",
+      "startTime": 30,
+      "duration": 210,
+      "instruction": "Pasang tutup tanpa menekan plunger dan biarkan terekstraksi selama 3.5 menit."
+    },
+    {
+      "id": "press",
+      "name": "Tekan Plunger & Tuang",
+      "type": "press",
+      "startTime": 240,
+      "duration": 30,
+      "instruction": "Tekan plunger perlahan hingga dasar, lalu segera tuang kopi ke cangkir."
+    }
+  ]
+}

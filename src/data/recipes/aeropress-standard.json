@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "aeropress-standard",
+  "slug": "aeropress-standard",
+  "name": "AeroPress Standard",
+  "method": "AeroPress",
+  "category": "pressure",
+  "difficulty": "beginner",
+  "featured": true,
+  "description": "Metode seduh cepat dan fleksibel menggunakan tekanan udara untuk menghasilkan kopi bersih dengan body seimbang.",
+  "defaultDose": 15,
+  "ratio": 14,
+  "temperature": 90,
+  "grindSize": "Medium Fine",
+  "equipment": ["AeroPress", "Paper Filter", "Ketel", "Pengaduk", "Gelas Kokoh"],
+  "estimatedDuration": 120,
+  "tags": ["pressure", "versatile", "travel", "clean"],
+  "notes": [
+    "Gunakan gelas atau server yang kuat menahan tekanan tangan saat pressing."
+  ],
+  "defaultMode": "hot",
+  "brewingModes": {
+    "hot": {
+      "enabled": true,
+      "targetWaterFactor": 14,
+      "temperature": 90
+    },
+    "iced": {
+      "enabled": true,
+      "method": "hot-over-ice",
+      "targetWaterFactor": 14,
+      "hotWaterRatio": 0.65,
+      "iceRatio": 0.35,
+      "temperature": 90,
+      "notes": "Tekan kopi panas langsung ke atas es batu di dalam gelas tahan panas."
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Bubuk", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Seduh", "unit": "ml", "factor": 14, "role": "extractionWater" }
+  ],
+  "stages": [
+    {
+      "id": "prep-ice",
+      "name": "Siapkan Es di Gelas",
+      "type": "addIce",
+      "startTime": 0,
+      "duration": 10,
+      "waterRole": "coolingIce",
+      "modes": ["iced"],
+      "instruction": "Masukkan es batu pendingin ke gelas sebelum meletakkan AeroPress di atasnya."
+    },
+    {
+      "id": "pour-stir",
+      "name": "Tuang & Aduk",
+      "type": "pour",
+      "startTime": 0,
+      "duration": 25,
+      "waterFactor": 14,
+      "waterRole": "extractionWater",
+      "instruction": "Tuang air panas hingga penuh, aduk perlahan 10 kali lalu pasang plunger di bagian atas."
+    },
+    {
+      "id": "steep",
+      "name": "Steep",
+      "type": "immersion",
+      "startTime": 25,
+      "duration": 65,
+      "instruction": "Biarkan kopi terekstraksi dengan posisi plunger menahan vakum."
+    },
+    {
+      "id": "press",
+      "name": "Press Perlahan",
+      "type": "press",
+      "startTime": 90,
+      "duration": 30,
+      "instruction": "Tekan plunger dengan tekanan stabil dan lembut selama ~30 detik hingga terdengar desisan."
+    }
+  ]
+}

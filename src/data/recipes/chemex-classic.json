@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "chemex-classic",
+  "slug": "chemex-classic",
+  "name": "Chemex Classic",
+  "method": "Chemex",
+  "category": "pour-over",
+  "difficulty": "intermediate",
+  "featured": false,
+  "description": "Seduhan pour-over berfilter tebal khas Chemex untuk menghasilkan cangkir kopi yang sangat bersih, jernih, dan elegan.",
+  "defaultDose": 30,
+  "ratio": 16,
+  "temperature": 94,
+  "grindSize": "Medium Coarse",
+  "equipment": ["Chemex Carafe", "Chemex Bonded Filter", "Gooseneck Kettle", "Timbangan"],
+  "estimatedDuration": 240,
+  "tags": ["pour-over", "clean", "tea-like", "sharing"],
+  "notes": [
+    "Filter Chemex lebih tebal dari V60, jadi gunakan gilingan sedikit lebih kasar agar tidak over-extracted."
+  ],
+  "defaultMode": "hot",
+  "brewingModes": {
+    "hot": {
+      "enabled": true,
+      "targetWaterFactor": 16,
+      "temperature": 94
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Bubuk", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Seduh", "unit": "ml", "factor": 16, "role": "extractionWater" }
+  ],
+  "stages": [
+    {
+      "id": "bloom",
+      "name": "Bloom",
+      "type": "bloom",
+      "startTime": 0,
+      "duration": 45,
+      "waterFactor": 2.5,
+      "waterRole": "extractionWater",
+      "instruction": "Tuang air panas merata dan aduk perlahan jika ada gumpalan kering."
+    },
+    {
+      "id": "pour-1",
+      "name": "Main Pour",
+      "type": "pour",
+      "startTime": 45,
+      "duration": 75,
+      "waterFactor": 7.5,
+      "waterRole": "extractionWater",
+      "instruction": "Tuang air secara konstan menjaga tinggi air di tengah kerucut filter."
+    },
+    {
+      "id": "pour-2",
+      "name": "Final Pour",
+      "type": "pour",
+      "startTime": 120,
+      "duration": 60,
+      "waterFactor": 6,
+      "waterRole": "extractionWater",
+      "instruction": "Selesaikan sisa air seduhan tanpa menyentuh dinding filter."
+    },
+    {
+      "id": "drawdown",
+      "name": "Drawdown",
+      "type": "finish",
+      "startTime": 180,
+      "duration": 60,
+      "instruction": "Tunggu hingga tetesan melambat, buang filter, dan putar carafe sebelum dituang."
+    }
+  ]
+}

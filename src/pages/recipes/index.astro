@@ -1,0 +1,280 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import RecipeCard from '../../components/recipe/RecipeCard.astro';
+import EmptyState from '../../components/common/EmptyState.astro';
+import Icon from '../../components/common/Icon.astro';
+import { recipeService } from '../../services/recipe.service';
+
+const recipes = recipeService.getAllRecipes();
+const methods = recipeService.getAllMethods();
+---
+
+<AppLayout
+  title="Recipe Explorer"
+  description="Jelajahi katalog resep seduh kopi: V60, Japanese Iced Coffee, Kalita Wave, Chemex, French Press, AeroPress, Moka Pot, Kopi Tubruk, dan Cold Brew."
+>
+  <div class="mb-6 sm:mb-8">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      Katalog Resep Kopi
+    </h1>
+    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+      Cari dan filter resep berdasarkan metode, kategori, atau mode penyajian panas maupun es.
+    </p>
+  </div>
+
+  <!-- Mobile Filter Toggle + Search Bar -->
+  <div class="mb-6 flex flex-col sm:flex-row gap-3">
+    <div class="relative flex-grow">
+      <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+        <Icon name="search" class="w-4 h-4" />
+      </span>
+      <input
+        id="recipe-search"
+        type="search"
+        placeholder="Cari resep, metode, atau karakter rasa (mis. V60, iced, tubruk)..."
+        aria-label="Cari resep kopi"
+        class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
+      />
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="toggle-filter-btn"
+        class="md:hidden touch-target inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200"
+        aria-expanded="false"
+        aria-controls="filter-sidebar"
+      >
+        <Icon name="filter" class="w-4 h-4 text-sky-500" />
+        <span>Filter</span>
+      </button>
+
+      <select
+        id="recipe-sort"
+        aria-label="Urutkan resep"
+        class="touch-target px-3.5 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200"
+      >
+        <option value="default">Urutan Default</option>
+        <option value="name-asc">Nama (A–Z)</option>
+        <option value="ratio-asc">Rasio Terpekat</option>
+        <option value="duration-asc">Durasi Tercepat</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+    <!-- Filter Sidebar -->
+    <aside
+      id="filter-sidebar"
+      class="hidden md:block md:col-span-4 lg:col-span-3 glass-card p-5 space-y-5 lg:sticky lg:top-24"
+      aria-label="Filter resep"
+    >
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Filter Resep</h2>
+        <button type="button" id="reset-filters-btn" class="text-xs font-semibold text-sky-500 hover:text-sky-400">
+          Reset
+        </button>
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label for="filter-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+          Kategori
+        </label>
+        <select
+          id="filter-category"
+          class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+        >
+          <option value="all">Semua Kategori</option>
+          <option value="pour-over">Pour Over</option>
+          <option value="immersion">Immersion</option>
+          <option value="pressure">Pressure</option>
+          <option value="traditional">Traditional</option>
+        </select>
+      </div>
+
+      <!-- Method -->
+      <div>
+        <label for="filter-method" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+          Metode
+        </label>
+        <select
+          id="filter-method"
+          class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+        >
+          <option value="all">Semua Metode</option>
+          {methods.map((m) => <option value={m.toLowerCase()}>{m}</option>)}
+        </select>
+      </div>
+
+      <!-- Mode -->
+      <div>
+        <label for="filter-mode" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+          Mode Penyajian
+        </label>
+        <select
+          id="filter-mode"
+          class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+        >
+          <option value="all">Semua Mode</option>
+          <option value="hot">Hot Brew</option>
+          <option value="iced">Iced / Flash Brew</option>
+          <option value="coldBrew">Cold Brew</option>
+        </select>
+      </div>
+
+      <!-- Favorites toggle -->
+      <label class="touch-target flex items-center gap-2.5 cursor-pointer pt-1">
+        <input
+          id="filter-favorites"
+          type="checkbox"
+          class="w-4 h-4 rounded border-slate-300 text-sky-500 focus:ring-sky-500"
+        />
+        <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Hanya Favorit Saya</span>
+      </label>
+    </aside>
+
+    <!-- Recipe Grid -->
+    <div class="md:col-span-8 lg:col-span-9 space-y-4">
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span id="recipe-count-label">Menampilkan {recipes.length} resep</span>
+      </div>
+
+      <div id="recipe-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {
+          recipes.map((recipe) => (
+            <div
+              class="recipe-grid-item"
+              data-slug={recipe.slug}
+              data-name={recipe.name.toLowerCase()}
+              data-method={recipe.method.toLowerCase()}
+              data-category={recipe.category}
+              data-tags={recipe.tags.join(',').toLowerCase()}
+              data-modes={(recipe.brewingModes ? Object.entries(recipe.brewingModes).filter(([, v]) => v?.enabled).map(([k]) => k) : ['hot']).join(',')}
+              data-ratio={recipe.ratio}
+              data-duration={recipe.estimatedDuration}
+            >
+              <RecipeCard recipe={recipe} />
+            </div>
+          ))
+        }
+      </div>
+
+      <div id="explorer-empty" class="hidden pt-4">
+        <EmptyState
+          title="Tidak ada resep yang cocok"
+          description="Coba ubah kata kunci pencarian atau reset filter kategori dan metode."
+        />
+      </div>
+    </div>
+  </div>
+</AppLayout>
+
+<script>
+  import { initFavoriteButtons } from '../../utils/favorite-ui';
+  import { favoriteService } from '../../services/favorite.service';
+
+  const searchInput = document.getElementById('recipe-search') as HTMLInputElement | null;
+  const categorySelect = document.getElementById('filter-category') as HTMLSelectElement | null;
+  const methodSelect = document.getElementById('filter-method') as HTMLSelectElement | null;
+  const modeSelect = document.getElementById('filter-mode') as HTMLSelectElement | null;
+  const favCheckbox = document.getElementById('filter-favorites') as HTMLInputElement | null;
+  const sortSelect = document.getElementById('recipe-sort') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('reset-filters-btn');
+  const toggleFilterBtn = document.getElementById('toggle-filter-btn');
+  const filterSidebar = document.getElementById('filter-sidebar');
+  const grid = document.getElementById('recipe-grid');
+  const emptyState = document.getElementById('explorer-empty');
+  const countLabel = document.getElementById('recipe-count-label');
+
+  // Pre-fill from URL query parameters
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('category') && categorySelect) categorySelect.value = params.get('category')!;
+  if (params.get('mode') && modeSelect) modeSelect.value = params.get('mode')!;
+
+  function applyFilters() {
+    if (!grid) return;
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const cat = categorySelect?.value || 'all';
+    const method = methodSelect?.value || 'all';
+    const mode = modeSelect?.value || 'all';
+    const favOnly = Boolean(favCheckbox?.checked);
+    const sortBy = sortSelect?.value || 'default';
+    const favSlugs = new Set(favoriteService.getAll().map((f) => f.slug));
+
+    const items = Array.from(grid.querySelectorAll<HTMLElement>('.recipe-grid-item'));
+
+    // Sort
+    if (sortBy !== 'default') {
+      items.sort((a, b) => {
+        if (sortBy === 'name-asc') return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        if (sortBy === 'ratio-asc') return Number(a.dataset.ratio || 0) - Number(b.dataset.ratio || 0);
+        if (sortBy === 'duration-asc') return Number(a.dataset.duration || 0) - Number(b.dataset.duration || 0);
+        return 0;
+      });
+      items.forEach((el) => grid.appendChild(el));
+    }
+
+    let visibleCount = 0;
+    items.forEach((el) => {
+      const name = el.dataset.name || '';
+      const itemMethod = el.dataset.method || '';
+      const itemCat = el.dataset.category || '';
+      const tags = el.dataset.tags || '';
+      const modes = (el.dataset.modes || '').split(',');
+      const slug = el.dataset.slug || '';
+
+      const matchesQuery =
+        !query ||
+        name.includes(query) ||
+        itemMethod.includes(query) ||
+        itemCat.includes(query) ||
+        tags.includes(query);
+      const matchesCat = cat === 'all' || itemCat === cat;
+      const matchesMethod = method === 'all' || itemMethod === method;
+      const matchesMode = mode === 'all' || modes.includes(mode);
+      const matchesFav = !favOnly || favSlugs.has(slug);
+
+      const visible = matchesQuery && matchesCat && matchesMethod && matchesMode && matchesFav;
+      el.classList.toggle('hidden', !visible);
+      if (visible) visibleCount++;
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `Menampilkan ${visibleCount} resep`;
+    }
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+  }
+
+  let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  searchInput?.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(applyFilters, 300);
+  });
+
+  [categorySelect, methodSelect, modeSelect, favCheckbox, sortSelect].forEach((el) => {
+    el?.addEventListener('change', applyFilters);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    if (categorySelect) categorySelect.value = 'all';
+    if (methodSelect) methodSelect.value = 'all';
+    if (modeSelect) modeSelect.value = 'all';
+    if (favCheckbox) favCheckbox.checked = false;
+    if (sortSelect) sortSelect.value = 'default';
+    applyFilters();
+  });
+
+  toggleFilterBtn?.addEventListener('click', () => {
+    const isHidden = filterSidebar?.classList.contains('hidden');
+    filterSidebar?.classList.toggle('hidden', !isHidden);
+    toggleFilterBtn.setAttribute('aria-expanded', String(isHidden));
+  });
+
+  initFavoriteButtons(() => {
+    if (favCheckbox?.checked) applyFilters();
+  });
+
+  applyFilters();
+</script>

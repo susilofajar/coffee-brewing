@@ -1,0 +1,265 @@
+---
+import '../styles/global.css';
+import { APP_CONFIG } from '../config/app.config';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import FeedbackModal from '../components/layout/FeedbackModal.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = APP_CONFIG.name,
+  description = 'Platform eksplorasi metode penyeduhan kopi, kalkulator resep panas & es, timeline seduhan, dan timer interaktif.',
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle = title === APP_CONFIG.name ? title : `${title} • ${APP_CONFIG.name}`;
+const canonicalUrl = new URL(canonicalPath, APP_CONFIG.url).toString();
+---
+
+<!doctype html>
+<html lang="id" data-theme="dark" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090711" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${APP_CONFIG.url}/images/brand/logo-putih.png`} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>{fullTitle}</title>
+
+    <!-- Prevent theme flicker before hydration -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sf-kopi-theme') || 'dark';
+          var valid = ['dark', 'light', 'ocean', 'sunset', 'forest'];
+          var theme = valid.indexOf(saved) !== -1 ? saved : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.toggle('dark', theme !== 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body class="font-sans antialiased min-h-screen flex flex-col relative">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-sky-500 focus:text-white focus:font-semibold focus:text-sm"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <!-- Ambient Glow matching susilofajar.my.id & qr.susilofajar.my.id -->
+    <div class="ambient-glow" aria-hidden="true">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <Navbar currentPath={Astro.url.pathname} />
+
+    <!-- Offline Mode Banner -->
+    <div
+      id="offline-banner"
+      class="hidden bg-amber-500/15 border-b border-amber-500/30 text-amber-300 text-xs py-2 px-4 text-center"
+      role="status"
+      aria-live="polite"
+    >
+      Mode Offline: Resep terbatas pada yang sudah diakses sebelumnya.
+    </div>
+
+    <main id="main-content" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <slot />
+    </main>
+
+    <Footer />
+    <FeedbackModal />
+
+    <!-- Toast Container -->
+    <div
+      id="toast-container"
+      class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
+      aria-live="polite"
+      aria-atomic="false"
+    ></div>
+
+    <script>
+      const THEME_META_COLORS: Record<string, string> = {
+        dark: '#090711',
+        light: '#faf5f5',
+        ocean: '#050d18',
+        sunset: '#100b05',
+        forest: '#05100c',
+      };
+
+      const THEME_LOGOS: Record<string, string> = {
+        dark: '/images/brand/logo-putih.png',
+        light: '/images/brand/logo-hitam.png',
+        ocean: '/images/brand/logo-putih.png',
+        sunset: '/images/brand/logo-putih.png',
+        forest: '/images/brand/logo-putih.png',
+      };
+
+      function applyTheme(theme: string) {
+        const safeTheme = THEME_META_COLORS[theme] ? theme : 'dark';
+        document.documentElement.dataset.theme = safeTheme;
+        document.documentElement.classList.toggle('dark', safeTheme !== 'light');
+        try {
+          localStorage.setItem('sf-kopi-theme', safeTheme);
+        } catch {}
+
+        document.querySelectorAll<HTMLButtonElement>('.theme-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.theme === safeTheme);
+        });
+
+        const logo = document.getElementById('brand-logo') as HTMLImageElement | null;
+        if (logo) logo.src = THEME_LOGOS[safeTheme];
+
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', THEME_META_COLORS[safeTheme]);
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.theme) applyTheme(btn.dataset.theme);
+        });
+      });
+
+      const initialTheme = document.documentElement.dataset.theme || 'dark';
+      applyTheme(initialTheme);
+
+      // Mobile drawer
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+
+      function setDrawerOpen(open: boolean) {
+        if (!drawer || !menuBtn) return;
+        drawer.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      menuBtn?.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        setDrawerOpen(!isOpen);
+      });
+
+      drawer?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setDrawerOpen(false);
+          closeFeedbackModal();
+        }
+      });
+
+      // Offline indicator
+      const offlineIndicator = document.getElementById('offline-indicator');
+      const offlineBanner = document.getElementById('offline-banner');
+      const fbOfflineNote = document.getElementById('fb-offline-note');
+
+      function syncOnlineStatus() {
+        const offline = !navigator.onLine;
+        offlineIndicator?.classList.toggle('hidden', !offline);
+        offlineIndicator?.classList.toggle('inline-flex', offline);
+        offlineBanner?.classList.toggle('hidden', !offline);
+        fbOfflineNote?.classList.toggle('hidden', !offline);
+      }
+
+      window.addEventListener('online', syncOnlineStatus);
+      window.addEventListener('offline', syncOnlineStatus);
+      syncOnlineStatus();
+
+      // Feedback Modal
+      const feedbackModal = document.getElementById('feedback-modal');
+      const openFeedbackBtn = document.getElementById('open-feedback-btn');
+      const closeFeedbackBtn = document.getElementById('close-feedback-btn');
+      const cancelFeedbackBtn = document.getElementById('cancel-feedback-btn');
+      const feedbackForm = document.getElementById('feedback-form') as HTMLFormElement | null;
+
+      function openFeedbackModal() {
+        feedbackModal?.classList.remove('hidden');
+        feedbackModal?.classList.add('flex');
+        (document.getElementById('fb-title') as HTMLInputElement | null)?.focus();
+      }
+
+      function closeFeedbackModal() {
+        feedbackModal?.classList.add('hidden');
+        feedbackModal?.classList.remove('flex');
+      }
+
+      openFeedbackBtn?.addEventListener('click', openFeedbackModal);
+      closeFeedbackBtn?.addEventListener('click', closeFeedbackModal);
+      cancelFeedbackBtn?.addEventListener('click', closeFeedbackModal);
+      feedbackModal?.addEventListener('click', (e) => {
+        if (e.target === feedbackModal) closeFeedbackModal();
+      });
+
+      feedbackForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const typeEl = document.getElementById('fb-type') as HTMLSelectElement | null;
+        const titleEl = document.getElementById('fb-title') as HTMLInputElement | null;
+        const descEl = document.getElementById('fb-desc') as HTMLTextAreaElement | null;
+        const emailEl = document.getElementById('fb-email') as HTMLInputElement | null;
+        const submitBtn = feedbackForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+        const baseUrl = submitBtn?.dataset.githubUrl || 'https://github.com/susilofajar/coffee-brewing-lab/issues/new';
+
+        const issueTitle = `[${typeEl?.value || 'Feedback'}] ${titleEl?.value.trim() || ''}`;
+        const bodyLines = [
+          descEl?.value.trim() || '',
+          '',
+          '---',
+          `Browser: ${navigator.userAgent}`,
+          `Resolution: ${window.innerWidth}x${window.innerHeight}`,
+          `Timestamp: ${new Date().toISOString()}`,
+          emailEl?.value.trim() ? `Contact: ${emailEl.value.trim()}` : '',
+        ].filter(Boolean);
+
+        const targetUrl = `${baseUrl}?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        showToast('Terima kasih atas feedback Anda! Membuka GitHub Issues...');
+        feedbackForm.reset();
+        closeFeedbackModal();
+      });
+
+      // Global toast helper
+      function showToast(message: string) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className =
+          'px-4 py-2.5 rounded-xl bg-slate-900/95 text-white text-xs font-medium border border-sky-500/30 shadow-lg backdrop-blur-md';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3200);
+      }
+
+      (window as unknown as Record<string, unknown>).showKopiToast = showToast;
+
+      // Register Service Worker for PWA offline support
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

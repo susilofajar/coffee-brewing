@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "createdAt": "2026-01-15T00:00:00Z",
+  "updatedAt": "2026-01-15T00:00:00Z",
+  "id": "kalita-wave",
+  "slug": "kalita-wave",
+  "name": "Kalita Wave 185",
+  "method": "Kalita Wave",
+  "category": "pour-over",
+  "difficulty": "beginner",
+  "featured": false,
+  "description": "Flat-bottom dripper yang menghasilkan ekstraksi lebih merata, manis, dan konsisten dibanding dripper kerucut.",
+  "defaultDose": 18,
+  "ratio": 16,
+  "temperature": 93,
+  "grindSize": "Medium",
+  "equipment": ["Kalita Wave 185", "Kalita Wave Filter", "Gooseneck Kettle", "Server"],
+  "estimatedDuration": 180,
+  "tags": ["pour-over", "sweet", "balanced", "flat-bottom"],
+  "notes": [
+    "Pastikan filter menempel rata pada dinding gelombang dripper agar tidak kolaps saat dibasahi."
+  ],
+  "defaultMode": "hot",
+  "brewingModes": {
+    "hot": {
+      "enabled": true,
+      "targetWaterFactor": 16,
+      "temperature": 93
+    }
+  },
+  "ingredients": [
+    { "id": "coffee", "name": "Kopi Bubuk", "unit": "g", "factor": 1, "role": "coffee" },
+    { "id": "water", "name": "Air Seduh", "unit": "ml", "factor": 16, "role": "extractionWater" }
+  ],
+  "stages": [
+    {
+      "id": "bloom",
+      "name": "Bloom",
+      "type": "bloom",
+      "startTime": 0,
+      "duration": 40,
+      "waterFactor": 3,
+      "waterRole": "extractionWater",
+      "instruction": "Basahi seluruh bubuk kopi dengan air panas untuk fase blooming."
+    },
+    {
+      "id": "pour-1",
+      "name": "Pulse Pour 1",
+      "type": "pour",
+      "startTime": 40,
+      "duration": 45,
+      "waterFactor": 5,
+      "waterRole": "extractionWater",
+      "instruction": "Tuang air perlahan di bagian tengah secara melingkar."
+    },
+    {
+      "id": "pour-2",
+      "name": "Pulse Pour 2",
+      "type": "pour",
+      "startTime": 85,
+      "duration": 45,
+      "waterFactor": 4,
+      "waterRole": "extractionWater",
+      "instruction": "Tambahkan tuangan kedua ketika ketinggian air mulai turun."
+    },
+    {
+      "id": "pour-3",
+      "name": "Final Pour",
+      "type": "pour",
+      "startTime": 130,
+      "duration": 35,
+      "waterFactor": 4,
+      "waterRole": "extractionWater",
+      "instruction": "Selesaikan sisa air dan tunggu hingga drawdown selesai."
+    },
+    {
+      "id": "finish",
+      "name": "Drawdown & Finish",
+      "type": "finish",
+      "startTime": 165,
+      "duration": 15,
+      "instruction": "Angkat dripper dan sajikan kopi."
+    }
+  ]
+}
