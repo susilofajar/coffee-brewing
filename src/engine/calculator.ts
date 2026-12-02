@@ -13,7 +13,14 @@ export class RecipeCalculationError extends Error {
 }
 
 export function calculateBrew(input: CalculationInput): CalculationResult {
-  const { recipe, coffeeDoseG, mode: requestedMode, enabledOptionalIds = [] } = input;
+  const {
+    recipe,
+    coffeeDoseG,
+    mode: requestedMode,
+    enabledOptionalIds = [],
+    ratioOverride,
+    temperatureOverride,
+  } = input;
 
   const recipeValidation = validateRecipeConfig(recipe);
   if (!recipeValidation.valid) {
@@ -26,7 +33,9 @@ export function calculateBrew(input: CalculationInput): CalculationResult {
   const { effectiveRatio, temperatureC } = computeWaterBreakdown(
     recipe,
     coffeeDoseG,
-    activeMode
+    activeMode,
+    ratioOverride,
+    temperatureOverride
   );
 
   const doseValidation = validateCoffeeDose(coffeeDoseG, effectiveRatio, recipe.defaultDose);
@@ -35,7 +44,7 @@ export function calculateBrew(input: CalculationInput): CalculationResult {
   }
 
   const normalizedDose = doseValidation.normalizedDose;
-  const finalWater = computeWaterBreakdown(recipe, normalizedDose, activeMode);
+  const finalWater = computeWaterBreakdown(recipe, normalizedDose, activeMode, ratioOverride, temperatureOverride);
   const ingredients = calculateIngredients(
     recipe,
     normalizedDose,

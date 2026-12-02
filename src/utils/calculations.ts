@@ -33,13 +33,18 @@ export function resolveActiveMode(recipe: RecipeConfig, requestedMode?: BrewingM
 export function computeWaterBreakdown(
   recipe: RecipeConfig,
   coffeeDoseG: number,
-  mode: BrewingMode
+  mode: BrewingMode,
+  ratioOverride?: number,
+  temperatureOverride?: number
 ): { breakdown: WaterBreakdown; effectiveRatio: number; temperatureC: number } {
   const modes = recipe.brewingModes;
+  const safeRatioOverride = ratioOverride && ratioOverride > 0 ? ratioOverride : undefined;
+  const safeTempOverride = temperatureOverride && Number.isFinite(temperatureOverride) ? temperatureOverride : undefined;
 
   if (mode === 'iced' && modes?.iced?.enabled) {
     const iced = modes.iced;
-    const targetTotalMl = roundToPrecision(coffeeDoseG * iced.targetWaterFactor, 1);
+    const targetFactor = safeRatioOverride ?? iced.targetWaterFactor;
+    const targetTotalMl = roundToPrecision(coffeeDoseG * targetFactor, 1);
 
     if (iced.method === 'hot-over-ice') {
       const extractionWaterMl = roundToPrecision(targetTotalMl * iced.hotWaterRatio, 1);
@@ -64,15 +69,15 @@ export function computeWaterBreakdown(
           iceMeltNote:
             'Estimasi volume akhir menggunakan faktor leleh es ~0.92 ml/g; hasil aktual bergantung ukuran es, suhu, dan durasi leleh.',
         },
-        effectiveRatio: iced.targetWaterFactor,
-        temperatureC: iced.temperature ?? recipe.temperature,
+        effectiveRatio: targetFactor,
+        temperatureC: safeTempOverride ?? iced.temperature ?? recipe.temperature,
       };
     }
 
     // iced-serving: full extraction water, plus separate serving ice
     const extractionWaterMl = targetTotalMl;
     const servingIceG = roundToPrecision(
-      coffeeDoseG * (iced.servingIceFactor ?? Math.max(1, iced.targetWaterFactor * iced.iceRatio)),
+      coffeeDoseG * (iced.servingIceFactor ?? Math.max(1, targetFactor * iced.iceRatio)),
       1
     );
 
@@ -87,8 +92,8 @@ export function computeWaterBreakdown(
         iceMeltNote:
           'Es penyajian dihitung terpisah dan tidak mengubah rasio air ekstraksi.',
       },
-      effectiveRatio: iced.targetWaterFactor,
-      temperatureC: iced.temperature ?? recipe.temperature,
+      effectiveRatio: targetFactor,
+      temperatureC: safeTempOverride ?? iced.temperature ?? recipe.temperature,
     };
   }
 
@@ -124,7 +129,7 @@ export function computeWaterBreakdown(
   }
 
   // Default: hot mode
-  const hotFactor = modes?.hot?.enabled ? modes.hot.targetWaterFactor : recipe.ratio;
+  const hotFactor = safeRatioOverride ?? (modes?.hot?.enabled ? modes.hot.targetWaterFactor : recipe.ratio);
   const extractionWaterMl = roundToPrecision(coffeeDoseG * hotFactor, 1);
 
   return {
@@ -137,6 +142,6 @@ export function computeWaterBreakdown(
       estimatedYieldMl: extractionWaterMl,
     },
     effectiveRatio: hotFactor,
-    temperatureC: modes?.hot?.temperature ?? recipe.temperature,
+    temperatureC: safeTempOverride ?? modes?.hot?.temperature ?? recipe.temperature,
   };
 }

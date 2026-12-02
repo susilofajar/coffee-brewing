@@ -15,11 +15,27 @@ const categoryLabels: Record<string, string> = {
   technique: 'Teknik Ekstraksi',
   equipment: 'Peralatan',
 };
+
+const guidesStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Panduan Penyeduhan Kopi',
+  description:
+    'Panduan edukatif teknik penyeduhan kopi: rasio kopi dan air, ukuran gilingan, suhu air, blooming, dan dasar ekstraksi.',
+  inLanguage: 'id-ID',
+  hasPart: guides.map((g) => ({
+    '@type': 'Article',
+    headline: g.title,
+    description: g.summary,
+  })),
+};
 ---
 
 <AppLayout
   title="Brewing Guides"
   description="Panduan edukatif teknik penyeduhan kopi: rasio kopi dan air, ukuran gilingan, suhu air, blooming, dan dasar ekstraksi."
+  ogType="article"
+  structuredData={guidesStructuredData}
 >
   <div class="mb-6 sm:mb-8">
     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">

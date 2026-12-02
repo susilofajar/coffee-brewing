@@ -1,0 +1,191 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import Icon from '../components/common/Icon.astro';
+
+const sections = [
+  {
+    id: 'mulai-cepat',
+    icon: 'sparkles' as const,
+    title: 'Mulai Cepat',
+    desc: 'Alur paling singkat untuk menyeduh dengan resep yang sudah tersedia.',
+    steps: [
+      'Buka menu Recipes lalu pilih metode seduh, misalnya V60 Classic atau Kalita Wave.',
+      'Atur dosis kopi dalam gram. Sistem langsung menghitung air, es, dan bahan lainnya.',
+      'Untuk resep pour-over, pilih dripper dan rasio jika ingin menyesuaikan preset.',
+      'Tekan Mulai Timer saat seduhan dimulai, lalu ikuti tahap yang aktif.',
+    ],
+  },
+  {
+    id: 'kalkulator',
+    icon: 'scale' as const,
+    title: 'Kalkulator Resep',
+    desc: 'Semua input di panel Smart Brewing Calculator memengaruhi hasil secara real-time.',
+    steps: [
+      'Dosis Kopi: masukkan gram kopi. Preset cepat tersedia di bawahnya.',
+      'Mode: Hot Brew, Iced Brew, atau Cold Brew bila resep mendukung.',
+      'Bahan Opsional: aktifkan bahan tambahan seperti gula atau susu sesuai resep.',
+      'Output menampilkan air ekstraksi, target total, es pendingin, air pengencer, dan es penyajian.',
+      'Daftar Bahan Terhitung memperlihatkan takaran tiap bahan setelah pembulatan.',
+    ],
+  },
+  {
+    id: 'dripper-rasio',
+    icon: 'droplet' as const,
+    title: 'Dripper & Rasio',
+    desc: 'Khusus resep pour-over: sesuaikan karakter seduh tanpa mengubah resep dasar.',
+    steps: [
+      'Pilih Ikuti Resep untuk memakai konfigurasi bawaan resep.',
+      'Pilih dripper seperti V60, Kalita Wave, Cafec Deep 27, Flat Bottom, atau Chemex untuk menerapkan rekomendasi gilingan, suhu, dan rasio awal.',
+      'Ubah Rasio Kopi : Air dari 1:14 sampai 1:18 sesuai preferensi kekuatan.',
+      'Perubahan langsung memperbarui total air dan pembagian tiap tahap tuang.',
+      'Pilihan dripper dan rasio tersimpan per resep di browser.',
+    ],
+  },
+  {
+    id: 'timeline',
+    icon: 'clock' as const,
+    title: 'Timeline Tahapan Seduh',
+    desc: 'Setiap tahap menampilkan waktu, jenis aksi, volume air, dan instruksi.',
+    steps: [
+      'Langkah bernomor mengikuti urutan seduhan dari awal sampai selesai.',
+      'Badge tahap aktif menyala saat timer berjalan.',
+      'Angka +ml menunjukkan air yang ditambahkan pada tahap tersebut.',
+      'Kumulatif air membantu memastikan total volume sesuai target.',
+    ],
+  },
+  {
+    id: 'timer-audio',
+    icon: 'volume-2' as const,
+    title: 'Timer & Audio',
+    desc: 'Timer berbasis timestamp agar tetap akurat walau tab di-throttle browser.',
+    steps: [
+      'Mulai Timer untuk mulai, Jeda untuk berhenti sementara, Lanjutkan untuk resume.',
+      'Reset mengembalikan timer ke awal; Selesai menandai seduhan selesai lebih awal.',
+      'Ada chime lembut saat berpindah tahap dan countdown beep pada 10 detik terakhir.',
+      'Saat selesai, terdengar suara completion lalu sesi seduh tercatat di riwayat.',
+      'Gunakan ikon speaker di header timer untuk membisukan semua suara notifikasi.',
+    ],
+  },
+  {
+    id: 'favorit-riwayat',
+    icon: 'heart' as const,
+    title: 'Favorit & Riwayat',
+    desc: 'Semua data preferensi disimpan lokal di browser tanpa akun.',
+    steps: [
+      'Tekan ikon hati pada kartu resep atau halaman detail untuk menyimpan favorit.',
+      'Halaman Favorites menampilkan semua resep tersimpan.',
+      'Resep yang baru dibuka muncul di bagian riwayat pada Home.',
+      'Dosis, mode, dripper, rasio, dan bahan opsional terakhir akan dipulihkan saat resep dibuka lagi.',
+    ],
+  },
+  {
+    id: 'mode-es',
+    icon: 'snowflake' as const,
+    title: 'Mode Panas, Es, & Cold Brew',
+    desc: 'Kalkulator memisahkan air ekstraksi, air dingin, dan es secara eksplisit.',
+    steps: [
+      'Hot Brew memakai seluruh target air untuk ekstraksi panas.',
+      'Iced Brew hot-over-ice membagi target air menjadi air panas dan es pendingin sesuai konfigurasi resep.',
+      'Cold Brew menghitung air ekstraksi dan air pengencer terpisah dari es penyajian.',
+      'Catatan leleh es ditampilkan ketika estimasi volume akhir dipengaruhi ukuran dan waktu leleh es.',
+    ],
+  },
+  {
+    id: 'offline-tema',
+    icon: 'wifi' as const,
+    title: 'Offline, PWA & Tema',
+    desc: 'Aplikasi dapat dipasang dan digunakan tanpa koneksi setelah aset tersimpan.',
+    steps: [
+      'Install aplikasi melalui menu browser agar muncul seperti aplikasi native.',
+      'Setelah halaman dibuka, fitur inti tetap bisa dipakai saat offline.',
+      'Banner Offline Mode muncul otomatis ketika koneksi terputus.',
+      'Ganti tema dari ikon di navbar: Neon Violet, Rose Gold, Aurora Borealis, Amber Blaze, atau Emerald Dusk.',
+    ],
+  },
+  {
+    id: 'troubleshooting',
+    icon: 'message-square' as const,
+    title: 'Tips & Troubleshooting',
+    desc: 'Hal yang perlu dicek bila hasil terasa kurang pas atau fitur tidak berjalan.',
+    steps: [
+      'Audio browser baru aktif setelah interaksi pertama, misalnya menekan Mulai Timer.',
+      'Pastikan dosis lebih dari 0 gram dan total air tidak melebihi batas maksimum.',
+      'Selector dripper dan rasio hanya tampil pada resep pour-over.',
+      'Jika konfigurasi tampak aneh, hapus data situs lokal lalu muat ulang halaman.',
+      'Masukan bug atau usul resep bisa dikirim lewat tombol feedback di footer.',
+    ],
+  },
+];
+---
+
+<AppLayout
+  title="Panduan Pengguna"
+  description="Panduan penggunaan Coffee Brewing Lab: kalkulator resep, pilihan dripper dan rasio, timeline seduh, timer audio, favorit, offline, dan tema."
+>
+  <div class="mb-6 sm:mb-8 max-w-3xl">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      Panduan Pengguna
+    </h1>
+    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+      Cara memakai kalkulator, timer, dan fitur pendukung di Coffee Brewing Lab.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+    <aside class="lg:col-span-4 glass-card p-5 lg:sticky lg:top-24">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3">
+        Daftar Isi
+      </h2>
+      <nav class="space-y-1.5" aria-label="Daftar isi panduan pengguna">
+        {sections.map((s, idx) => (
+          <a
+            href={`#${s.id}`}
+            class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+          >
+            <span class="font-mono text-sky-500 mr-1.5">{String(idx + 1).padStart(2, '0')}.</span>
+            <span>{s.title}</span>
+          </a>
+        ))}
+      </nav>
+    </aside>
+
+    <div class="lg:col-span-8 space-y-5 max-w-[760px]">
+      {sections.map((s) => (
+        <article id={s.id} class="glass-card p-6 sm:p-7 space-y-4 scroll-mt-24">
+          <div class="flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <Icon name={s.icon} class="w-4 h-4" />
+            </span>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">{s.title}</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mt-1">{s.desc}</p>
+            </div>
+          </div>
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            {s.steps.map((step) => <li class="leading-relaxed">{step}</li>)}
+          </ol>
+        </article>
+      ))}
+
+      <div class="glass-card p-6 sm:p-7">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3">
+          Lanjutkan ke Fitur Lain
+        </h2>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="/recipes" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-sky-500/15 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-sky-500 border border-slate-200/70 dark:border-slate-700/70 transition-all">
+            <Icon name="coffee" class="w-3.5 h-3.5" />
+            <span>Recipe Explorer</span>
+          </a>
+          <a href="/guides" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-sky-500/15 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-sky-500 border border-slate-200/70 dark:border-slate-700/70 transition-all">
+            <Icon name="book-open" class="w-3.5 h-3.5" />
+            <span>Panduan Seduh</span>
+          </a>
+          <a href="/favorites" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-sky-500/15 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-sky-500 border border-slate-200/70 dark:border-slate-700/70 transition-all">
+            <Icon name="heart" class="w-3.5 h-3.5" />
+            <span>Favorites</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</AppLayout>

@@ -164,4 +164,35 @@ describe('Calculation Engine', () => {
     expect(res.water.targetTotalMl).toBe(240);
     expect(res.stages[0].waterAmountMl).toBe(240);
   });
+
+  it('applies ratio and temperature overrides for hot pour-over', () => {
+    const result = calculateBrew({
+      recipe: v60,
+      coffeeDoseG: 15,
+      mode: 'hot',
+      ratioOverride: 17,
+      temperatureOverride: 95,
+    });
+
+    expect(result.effectiveRatio).toBe(17);
+    expect(result.waterTemperatureC).toBe(95);
+    expect(result.water.targetTotalMl).toBe(255);
+
+    const totalStageWater = result.stages.reduce((sum, st) => sum + st.waterAmountMl, 0);
+    expect(totalStageWater).toBeCloseTo(255, 1);
+  });
+
+  it('applies ratio override to iced mode target water', () => {
+    const result = calculateBrew({
+      recipe: japaneseIced,
+      coffeeDoseG: 20,
+      mode: 'iced',
+      ratioOverride: 16,
+    });
+
+    expect(result.effectiveRatio).toBe(16);
+    expect(result.water.targetTotalMl).toBe(320);
+    expect(result.water.extractionWaterMl).toBe(192);
+    expect(result.water.coolingIceG).toBe(128);
+  });
 });

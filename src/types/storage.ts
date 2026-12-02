@@ -16,6 +16,9 @@ export interface CustomBrewConfig {
   doseG: number;
   mode: BrewingMode;
   enabledOptionalIds: string[];
+  ratioOverride?: number;
+  dripperId?: string | null;
+  temperatureOverride?: number;
   updatedAt: string;
 }
 

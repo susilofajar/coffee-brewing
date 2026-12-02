@@ -5,6 +5,7 @@ import { recipeService } from '../../services/recipe.service';
 import { calculateBrew } from '../../engine/calculator';
 import { formatAmount, formatDuration, formatDurationHuman } from '../../utils/formatting';
 import { resolveSupportedModes } from '../../utils/calculations';
+import { DRIPPER_PRESETS } from '../../config/drippers';
 import type { RecipeConfig } from '../../types/recipe';
 
 export function getStaticPaths() {
@@ -40,9 +41,54 @@ const quickDoses = Array.from(
     Math.round(recipe.defaultDose * 2),
   ])
 ).slice(0, 4);
+
+const isPourOver = recipe.category === 'pour-over';
+const ratioOptions = [14, 15, 16, 17, 18];
+const defaultRatio =
+  recipe.brewingModes?.hot?.targetWaterFactor ??
+  recipe.brewingModes?.iced?.targetWaterFactor ??
+  recipe.ratio;
+
+function toIsoDuration(seconds: number): string {
+  const safe = Math.max(0, Math.round(seconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `PT${mins > 0 ? `${mins}M` : ''}${secs > 0 || mins === 0 ? `${secs}S` : ''}`;
+}
+
+const recipeStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: recipe.name,
+  description: recipe.description,
+  recipeCategory: recipe.method,
+  recipeCuisine: 'Coffee',
+  inLanguage: 'id-ID',
+  totalTime: toIsoDuration(initialCalc.totalDurationSec),
+  recipeYield: `${Math.round(initialCalc.water.targetTotalMl)} ml`,
+  keywords: `${recipe.name}, ${recipe.method}, ${recipe.category}, resep kopi, kalkulator kopi`,
+  recipeIngredient: [
+    `${formatAmount(initialCalc.coffeeDoseG)} g biji kopi (${recipe.grindSize})`,
+    ...initialCalc.ingredients.map(
+      (ing) => `${formatAmount(ing.amount)} ${ing.unit} ${ing.name}`
+    ),
+  ],
+  recipeInstructions: initialCalc.stages.map((stage, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: stage.name,
+    text: stage.instruction,
+  })),
+};
 ---
 
-<AppLayout title={recipe.name} description={recipe.description}>
+<AppLayout
+  title={recipe.name}
+  description={recipe.description}
+  ogType="article"
+  keywords={`${recipe.name}, ${recipe.method}, resep ${recipe.name}, kalkulator ${recipe.method}, rasio kopi`}
+  structuredData={recipeStructuredData}
+>
   <!-- Breadcrumb & Actions -->
   <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
     <a
@@ -88,7 +134,7 @@ const quickDoses = Array.from(
       <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
         {recipe.difficulty}
       </span>
-      <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+      <span id="spec-grind" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
         Gilingan: {recipe.grindSize}
       </span>
     </div>
@@ -208,6 +254,45 @@ const quickDoses = Array.from(
                 ))}
               </div>
             </div>
+
+            {/* Dripper & Ratio Selector (pour-over only) */}
+            {isPourOver && (
+              <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800/80 space-y-3">
+                <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Dripper &amp; Rasio</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="dripper-select" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                      Dripper
+                    </label>
+                    <select
+                      id="dripper-select"
+                      class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                    >
+                      <option value="">Ikuti Resep ({recipe.method})</option>
+                      {DRIPPER_PRESETS.map((d) => (
+                        <option value={d.id}>{d.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label for="ratio-select" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                      Rasio Kopi : Air
+                    </label>
+                    <select
+                      id="ratio-select"
+                      class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-slate-100"
+                    >
+                      {ratioOptions.map((r) => (
+                        <option value={r} selected={r === defaultRatio}>
+                          1:{r}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <p id="dripper-note" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+              </div>
+            )}
 
             <!-- Optional Ingredients -->
             {recipe.ingredients.some((i) => i.optional) && (
@@ -478,6 +563,7 @@ const quickDoses = Array.from(
   import { formatAmount, formatDuration, formatDurationHuman } from '../../utils/formatting';
   import { initFavoriteButtons } from '../../utils/favorite-ui';
   import { historyService } from '../../services/history.service';
+  import { getDripperPreset } from '../../config/drippers';
   import type { BrewingMode, RecipeConfig } from '../../types/recipe';
   import type { CalculationResult } from '../../types/brewing';
 
@@ -524,12 +610,27 @@ const quickDoses = Array.from(
     let currentMode: BrewingMode = savedConfig?.mode ?? recipe.defaultMode ?? 'hot';
     let enabledOptionalIds: string[] = savedConfig?.enabledOptionalIds ?? [];
 
+    const RATIO_OPTIONS = [14, 15, 16, 17, 18];
+    const defaultRatio =
+      recipe.brewingModes?.hot?.targetWaterFactor ??
+      recipe.brewingModes?.iced?.targetWaterFactor ??
+      recipe.ratio;
+    let currentRatio: number | undefined = savedConfig?.ratioOverride;
+    let currentDripperId: string | null = savedConfig?.dripperId ?? null;
+    let currentTemperatureOverride: number | undefined = savedConfig?.temperatureOverride;
+
     const doseInput = document.getElementById('coffee-dose-input') as HTMLInputElement | null;
     const doseError = document.getElementById('dose-error');
     const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]');
     const optionalCheckboxes = document.querySelectorAll<HTMLInputElement>('[data-optional-id]');
+    const dripperSelect = document.getElementById('dripper-select') as HTMLSelectElement | null;
+    const ratioSelect = document.getElementById('ratio-select') as HTMLSelectElement | null;
+    const dripperNote = document.getElementById('dripper-note');
+    const grindBadge = document.getElementById('spec-grind');
 
     if (doseInput) doseInput.value = String(currentDose);
+    if (ratioSelect) ratioSelect.value = String(currentRatio ?? defaultRatio);
+    if (dripperSelect) dripperSelect.value = currentDripperId ?? '';
     optionalCheckboxes.forEach((cb) => {
       const id = cb.dataset.optionalId!;
       if (savedConfig) {
@@ -544,6 +645,8 @@ const quickDoses = Array.from(
       coffeeDoseG: currentDose,
       mode: currentMode,
       enabledOptionalIds,
+      ratioOverride: currentRatio,
+      temperatureOverride: currentTemperatureOverride,
     });
 
     const timerEngine = new BrewTimerEngine(currentResult.stages, currentResult.totalDurationSec);
@@ -631,6 +734,35 @@ const quickDoses = Array.from(
       syncTimerUI();
     }
 
+    function updateDripperNote() {
+      const preset = getDripperPreset(currentDripperId);
+      if (preset) {
+        if (grindBadge) grindBadge.textContent = `Gilingan: ${preset.grindSize}`;
+        if (dripperNote) {
+          dripperNote.textContent = `${preset.name}: ${preset.pourStyle} Rekomendasi gilingan ${preset.grindSize}, suhu ${preset.temperatureC}°C.`;
+        }
+      } else {
+        if (grindBadge) grindBadge.textContent = `Gilingan: ${recipe.grindSize}`;
+        if (dripperNote) dripperNote.textContent = 'Menggunakan konfigurasi resep.';
+      }
+    }
+
+    function applyDripperPreset(dripperId: string | null) {
+      const preset = getDripperPreset(dripperId);
+      currentDripperId = preset?.id ?? null;
+      currentTemperatureOverride = preset?.temperatureC;
+
+      if (!preset) {
+        currentRatio = undefined;
+        if (ratioSelect) ratioSelect.value = String(defaultRatio);
+      } else if (RATIO_OPTIONS.includes(preset.defaultRatio)) {
+        currentRatio = preset.defaultRatio;
+        if (ratioSelect) ratioSelect.value = String(preset.defaultRatio);
+      }
+
+      updateDripperNote();
+    }
+
     function recalculate() {
       try {
         const res = calculateBrew({
@@ -638,10 +770,20 @@ const quickDoses = Array.from(
           coffeeDoseG: currentDose,
           mode: currentMode,
           enabledOptionalIds,
+          ratioOverride: currentRatio,
+          temperatureOverride: currentTemperatureOverride,
         });
         doseError?.classList.add('hidden');
         if (doseError) doseError.textContent = '';
-        historyService.saveConfig(recipe.slug, currentDose, currentMode, enabledOptionalIds);
+        historyService.saveConfig(
+          recipe.slug,
+          currentDose,
+          currentMode,
+          enabledOptionalIds,
+          currentRatio,
+          currentDripperId,
+          currentTemperatureOverride
+        );
         renderCalculation(res);
       } catch (err) {
         if (err instanceof RecipeCalculationError && doseError) {
@@ -665,6 +807,7 @@ const quickDoses = Array.from(
     }
 
     syncModeButtons();
+    updateDripperNote();
     renderCalculation(currentResult);
 
     doseInput?.addEventListener('input', () => {
@@ -703,29 +846,71 @@ const quickDoses = Array.from(
       });
     });
 
-    // Timer UI & Audio Chime
+    dripperSelect?.addEventListener('change', () => {
+      applyDripperPreset(dripperSelect.value || null);
+      recalculate();
+    });
+
+    ratioSelect?.addEventListener('change', () => {
+      currentRatio = Number(ratioSelect.value);
+      recalculate();
+    });
+
+    // Timer UI & Audio
     let soundEnabled = true;
     let lastStageId: string | null = null;
+    let lastCountdownSecond: number | null = null;
     let rafHandle: number | null = null;
+    let audioCtx: AudioContext | null = null;
+
+    function getAudioContext(): AudioContext | null {
+      if (!soundEnabled) return null;
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') void audioCtx.resume();
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function playTone(
+      freq: number,
+      startOffset: number,
+      duration: number,
+      volume = 0.08,
+      type: OscillatorType = 'sine'
+    ) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      const start = ctx.currentTime + startOffset;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.05);
+    }
 
     function playChime(freq = 660) {
-      if (!soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
-      } catch {
-        // Audio blocked by browser policy
-      }
+      playTone(freq, 0, 0.35, 0.08);
+    }
+
+    function playCountdownBeep() {
+      playTone(880, 0, 0.12, 0.06, 'square');
+    }
+
+    function playCompletionSound() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => playTone(freq, i * 0.18, 0.22, 0.09));
     }
 
     function syncTimerUI() {
@@ -740,6 +925,16 @@ const quickDoses = Array.from(
 
       if (display) display.textContent = formatDuration(Math.floor(snap.elapsedSec));
       if (progress) progress.style.width = `${snap.progressPercent.toFixed(1)}%`;
+
+      if (snap.status === 'running' && snap.remainingSec > 0 && snap.remainingSec <= 10) {
+        const countdownSecond = Math.ceil(snap.remainingSec);
+        if (countdownSecond !== lastCountdownSecond) {
+          lastCountdownSecond = countdownSecond;
+          playCountdownBeep();
+        }
+      } else {
+        lastCountdownSecond = null;
+      }
 
       const statusLabels: Record<string, string> = {
         idle: 'Siap Mulai',
@@ -782,9 +977,10 @@ const quickDoses = Array.from(
           cancelAnimationFrame(rafHandle);
           rafHandle = null;
         }
+        releaseWakeLock();
         if (lastStageId !== '__completed__') {
           lastStageId = '__completed__';
-          playChime(880);
+          playCompletionSound();
           historyService.recordBrewSession({
             slug: recipe.slug,
             recipeName: recipe.name,
@@ -796,6 +992,34 @@ const quickDoses = Array.from(
         }
       }
     }
+
+    let wakeLockSentinel: WakeLockSentinel | null = null;
+
+    async function acquireWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+          });
+        }
+      } catch {
+        // Ignore if Wake Lock is unsupported or blocked by battery saver
+      }
+    }
+
+    function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && timerEngine.getSnapshot().status === 'running') {
+        acquireWakeLock();
+      }
+    });
 
     function tickLoop() {
       syncTimerUI();
@@ -809,12 +1033,15 @@ const quickDoses = Array.from(
       if (status === 'running') {
         timerEngine.pause();
         if (rafHandle) cancelAnimationFrame(rafHandle);
+        releaseWakeLock();
       } else if (status === 'paused') {
         timerEngine.resume();
+        acquireWakeLock();
         tickLoop();
       } else {
         lastStageId = null;
         timerEngine.start();
+        acquireWakeLock();
         tickLoop();
       }
       syncTimerUI();
@@ -824,12 +1051,14 @@ const quickDoses = Array.from(
       if (rafHandle) cancelAnimationFrame(rafHandle);
       lastStageId = null;
       timerEngine.reset();
+      releaseWakeLock();
       syncTimerUI();
     });
 
     document.getElementById('timer-finish-btn')?.addEventListener('click', () => {
       if (rafHandle) cancelAnimationFrame(rafHandle);
       timerEngine.finishEarly();
+      releaseWakeLock();
       syncTimerUI();
     });
 

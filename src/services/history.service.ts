@@ -29,7 +29,10 @@ export const historyService = {
     slug: string,
     doseG: number,
     mode: BrewingMode,
-    enabledOptionalIds: string[]
+    enabledOptionalIds: string[],
+    ratioOverride?: number,
+    dripperId?: string | null,
+    temperatureOverride?: number
   ): void {
     const all = storageService.getItem<Record<string, CustomBrewConfig>>(CONFIG_KEY, {}).value;
     all[slug] = {
@@ -37,6 +40,9 @@ export const historyService = {
       doseG,
       mode,
       enabledOptionalIds,
+      ratioOverride,
+      dripperId,
+      temperatureOverride,
       updatedAt: new Date().toISOString(),
     };
     storageService.setItem(CONFIG_KEY, all);
@@ -54,5 +60,15 @@ export const historyService = {
       completedAt: new Date().toISOString(),
     };
     storageService.setItem(HISTORY_KEY, [newEntry, ...current].slice(0, 20));
+  },
+
+  removeBrewSession(id: string): BrewingHistoryEntry[] {
+    const next = this.getBrewingHistory().filter((item) => item.id !== id);
+    storageService.setItem(HISTORY_KEY, next);
+    return next;
+  },
+
+  clearBrewingHistory(): void {
+    storageService.setItem(HISTORY_KEY, []);
   },
 };

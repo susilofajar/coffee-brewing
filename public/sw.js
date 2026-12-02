@@ -1,8 +1,9 @@
-const CACHE_VERSION = 'cbl-cache-v1';
+const CACHE_VERSION = 'cbl-cache-v2';
 const STATIC_ASSETS = [
   '/',
   '/recipes',
   '/guides',
+  '/panduan',
   '/favorites',
   '/offline.html',
   '/favicon.png',

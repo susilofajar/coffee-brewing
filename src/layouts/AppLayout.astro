@@ -9,16 +9,29 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  robots?: string;
+  keywords?: string;
+  ogType?: 'website' | 'article';
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title = APP_CONFIG.name,
   description = 'Platform eksplorasi metode penyeduhan kopi, kalkulator resep panas & es, timeline seduhan, dan timer interaktif.',
   canonicalPath = Astro.url.pathname,
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  keywords = 'kalkulator kopi, resep kopi, v60, japanese iced coffee, cold brew, kopi tubruk, rasio kopi, timer seduh kopi, coffee brewing lab',
+  ogType = 'website',
+  structuredData,
 } = Astro.props;
 
 const fullTitle = title === APP_CONFIG.name ? title : `${title} • ${APP_CONFIG.name}`;
 const canonicalUrl = new URL(canonicalPath, APP_CONFIG.url).toString();
+const jsonLdPayloads = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
 ---
 
 <!doctype html>
@@ -27,22 +40,35 @@ const canonicalUrl = new URL(canonicalPath, APP_CONFIG.url).toString();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Susilo Fajar" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#090711" />
     <link rel="canonical" href={canonicalUrl} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={APP_CONFIG.name} />
+    <meta property="og:locale" content="id_ID" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${APP_CONFIG.url}/images/brand/logo-putih.png`} />
+    <meta property="og:image:alt" content={fullTitle} />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${APP_CONFIG.url}/images/brand/logo-putih.png`} />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>{fullTitle}</title>
+
+    {
+      jsonLdPayloads.map((payload) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(payload)} />
+      ))
+    }
 
     <!-- Prevent theme flicker before hydration -->
     <script is:inline>

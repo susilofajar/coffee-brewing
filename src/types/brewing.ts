@@ -55,6 +55,10 @@ export interface CalculationInput {
   coffeeDoseG: number;
   mode?: BrewingMode;
   enabledOptionalIds?: string[];
+  /** Optional coffee-to-water ratio override (e.g. 1:15). Applies to hot and iced modes. */
+  ratioOverride?: number;
+  /** Optional water temperature override in Celsius. */
+  temperatureOverride?: number;
 }
 
 export interface DoseValidationResult {

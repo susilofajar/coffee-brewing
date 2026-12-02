@@ -3,6 +3,7 @@ import AppLayout from '../layouts/AppLayout.astro';
 import RecipeCard from '../components/recipe/RecipeCard.astro';
 import Icon from '../components/common/Icon.astro';
 import { recipeService } from '../services/recipe.service';
+import { APP_CONFIG } from '../config/app.config';
 
 const allRecipes = recipeService.getAllRecipes();
 const featuredRecipes = recipeService.getFeaturedRecipes();
@@ -13,9 +14,33 @@ const methodShortcuts = [
   { label: 'Pressure', category: 'pressure', desc: 'AeroPress & Moka Pot' },
   { label: 'Traditional', category: 'traditional', desc: 'Kopi Tubruk Nusantara' },
 ];
+
+const homeStructuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: APP_CONFIG.name,
+    url: APP_CONFIG.url,
+    description: APP_CONFIG.tagline,
+    inLanguage: 'id-ID',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: APP_CONFIG.name,
+    url: APP_CONFIG.url,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'IDR',
+    },
+  },
+];
 ---
 
-<AppLayout title="Home Dashboard">
+<AppLayout title="Home Dashboard" structuredData={homeStructuredData}>
   <!-- Hero Section -->
   <section class="mb-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
     <div class="lg:col-span-8 space-y-4">
