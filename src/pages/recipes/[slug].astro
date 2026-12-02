@@ -470,9 +470,10 @@ const recipeStructuredData = {
             id="timer-sound-toggle"
             aria-pressed="true"
             aria-label="Toggle suara notifikasi timer"
-            class="touch-target -m-2 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-sky-500"
+            class="touch-target -m-2 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-sky-500 transition-colors"
           >
-            <Icon name="volume-2" class="w-4 h-4" />
+            <span id="timer-sound-on"><Icon name="volume-2" class="w-4 h-4" /></span>
+            <span id="timer-sound-off" class="hidden"><Icon name="volume-x" class="w-4 h-4 text-rose-400" /></span>
           </button>
         </div>
 
@@ -529,7 +530,8 @@ const recipeStructuredData = {
               id="timer-primary-btn"
               class="touch-target col-span-2 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition-all"
             >
-              <Icon name="play" class="w-4 h-4" />
+              <span id="timer-icon-play"><Icon name="play" class="w-4 h-4" /></span>
+              <span id="timer-icon-pause" class="hidden"><Icon name="pause" class="w-4 h-4" /></span>
               <span id="timer-primary-label">Mulai Timer</span>
             </button>
 
@@ -555,13 +557,13 @@ const recipeStructuredData = {
       </section>
     </aside>
   </div>
-</AppLayout>
 
 <script>
   import { calculateBrew, RecipeCalculationError } from '../../engine/calculator';
   import { BrewTimerEngine } from '../../engine/timer-engine';
   import { formatAmount, formatDuration, formatDurationHuman } from '../../utils/formatting';
   import { initFavoriteButtons } from '../../utils/favorite-ui';
+  import { favoriteService } from '../../services/favorite.service';
   import { historyService } from '../../services/history.service';
   import { getDripperPreset } from '../../config/drippers';
   import type { BrewingMode, RecipeConfig } from '../../types/recipe';
@@ -575,9 +577,12 @@ const recipeStructuredData = {
     historyService.recordRecipeView(recipe.slug);
 
     // Initialize Favorite Button
+    const detailFavLabel = document.getElementById('detail-fav-label');
+    if (detailFavLabel) {
+      detailFavLabel.textContent = favoriteService.isFavorite(recipe.slug) ? 'Tersimpan' : 'Favorit';
+    }
     initFavoriteButtons((_, isFav) => {
-      const label = document.getElementById('detail-fav-label');
-      if (label) label.textContent = isFav ? 'Tersimpan' : 'Favorit';
+      if (detailFavLabel) detailFavLabel.textContent = isFav ? 'Tersimpan' : 'Favorit';
     });
 
     // Share Button
@@ -640,16 +645,42 @@ const recipeStructuredData = {
       }
     });
 
-    let currentResult: CalculationResult = calculateBrew({
-      recipe,
-      coffeeDoseG: currentDose,
-      mode: currentMode,
-      enabledOptionalIds,
-      ratioOverride: currentRatio,
-      temperatureOverride: currentTemperatureOverride,
-    });
+    let currentResult: CalculationResult;
+    try {
+      currentResult = calculateBrew({
+        recipe,
+        coffeeDoseG: currentDose,
+        mode: currentMode,
+        enabledOptionalIds,
+        ratioOverride: currentRatio,
+        temperatureOverride: currentTemperatureOverride,
+      });
+    } catch {
+      currentDose = recipe.defaultDose;
+      currentMode = recipe.defaultMode ?? 'hot';
+      enabledOptionalIds = [];
+      currentRatio = undefined;
+      currentDripperId = null;
+      currentTemperatureOverride = undefined;
+      if (doseInput) doseInput.value = String(currentDose);
+      if (ratioSelect) ratioSelect.value = String(defaultRatio);
+      if (dripperSelect) dripperSelect.value = '';
+      currentResult = calculateBrew({
+        recipe,
+        coffeeDoseG: currentDose,
+        mode: currentMode,
+      });
+    }
 
     const timerEngine = new BrewTimerEngine(currentResult.stages, currentResult.totalDurationSec);
+
+    // Timer UI, Audio & Wake Lock State (declared before renderCalculation/syncTimerUI)
+    let soundEnabled = true;
+    let lastStageId: string | null = null;
+    let lastCountdownSecond: number | null = null;
+    let rafHandle: number | null = null;
+    let audioCtx: AudioContext | null = null;
+    let wakeLockSentinel: WakeLockSentinel | null = null;
 
     function renderCalculation(res: CalculationResult) {
       currentResult = res;
@@ -856,13 +887,7 @@ const recipeStructuredData = {
       recalculate();
     });
 
-    // Timer UI & Audio
-    let soundEnabled = true;
-    let lastStageId: string | null = null;
-    let lastCountdownSecond: number | null = null;
-    let rafHandle: number | null = null;
-    let audioCtx: AudioContext | null = null;
-
+    // Timer Audio Helpers
     function getAudioContext(): AudioContext | null {
       if (!soundEnabled) return null;
       try {
@@ -955,6 +980,9 @@ const recipeStructuredData = {
                 : 'Mulai Timer';
       }
 
+      document.getElementById('timer-icon-play')?.classList.toggle('hidden', snap.status === 'running');
+      document.getElementById('timer-icon-pause')?.classList.toggle('hidden', snap.status !== 'running');
+
       if (currName) currName.textContent = snap.currentStage?.name ?? '-';
       if (currInst) currInst.textContent = snap.currentStage?.instruction ?? '';
       if (nextName) nextName.textContent = snap.nextStage ? `${snap.nextStage.name} (${formatDuration(snap.nextStage.startTime)})` : 'Selesai';
@@ -973,10 +1001,7 @@ const recipeStructuredData = {
       }
 
       if (snap.status === 'completed') {
-        if (rafHandle) {
-          cancelAnimationFrame(rafHandle);
-          rafHandle = null;
-        }
+        stopTicking();
         releaseWakeLock();
         if (lastStageId !== '__completed__') {
           lastStageId = '__completed__';
@@ -993,7 +1018,18 @@ const recipeStructuredData = {
       }
     }
 
-    let wakeLockSentinel: WakeLockSentinel | null = null;
+    let intervalHandle: ReturnType<typeof setInterval> | null = null;
+
+    function stopTicking() {
+      if (rafHandle !== null) {
+        cancelAnimationFrame(rafHandle);
+        rafHandle = null;
+      }
+      if (intervalHandle !== null) {
+        clearInterval(intervalHandle);
+        intervalHandle = null;
+      }
+    }
 
     async function acquireWakeLock() {
       try {
@@ -1018,6 +1054,7 @@ const recipeStructuredData = {
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && timerEngine.getSnapshot().status === 'running') {
         acquireWakeLock();
+        syncTimerUI();
       }
     });
 
@@ -1028,27 +1065,39 @@ const recipeStructuredData = {
       }
     }
 
+    function startTicking() {
+      stopTicking();
+      tickLoop();
+      intervalHandle = setInterval(() => {
+        if (timerEngine.getSnapshot().status === 'running') {
+          syncTimerUI();
+        } else {
+          stopTicking();
+        }
+      }, 250);
+    }
+
     document.getElementById('timer-primary-btn')?.addEventListener('click', () => {
       const status = timerEngine.getSnapshot().status;
       if (status === 'running') {
         timerEngine.pause();
-        if (rafHandle) cancelAnimationFrame(rafHandle);
+        stopTicking();
         releaseWakeLock();
       } else if (status === 'paused') {
         timerEngine.resume();
         acquireWakeLock();
-        tickLoop();
+        startTicking();
       } else {
         lastStageId = null;
         timerEngine.start();
         acquireWakeLock();
-        tickLoop();
+        startTicking();
       }
       syncTimerUI();
     });
 
     document.getElementById('timer-reset-btn')?.addEventListener('click', () => {
-      if (rafHandle) cancelAnimationFrame(rafHandle);
+      stopTicking();
       lastStageId = null;
       timerEngine.reset();
       releaseWakeLock();
@@ -1056,7 +1105,7 @@ const recipeStructuredData = {
     });
 
     document.getElementById('timer-finish-btn')?.addEventListener('click', () => {
-      if (rafHandle) cancelAnimationFrame(rafHandle);
+      stopTicking();
       timerEngine.finishEarly();
       releaseWakeLock();
       syncTimerUI();
@@ -1066,7 +1115,11 @@ const recipeStructuredData = {
     soundBtn?.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       soundBtn.setAttribute('aria-pressed', String(soundEnabled));
-      soundBtn.classList.toggle('opacity-50', !soundEnabled);
+      document.getElementById('timer-sound-on')?.classList.toggle('hidden', !soundEnabled);
+      document.getElementById('timer-sound-off')?.classList.toggle('hidden', soundEnabled);
+      const toast = (window as unknown as { showKopiToast?: (m: string) => void }).showKopiToast;
+      toast?.(soundEnabled ? 'Suara timer aktif' : 'Suara timer dibisukan');
     });
   }
 </script>
+</AppLayout>

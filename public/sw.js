@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'cbl-cache-v2';
+const CACHE_VERSION = 'cbl-cache-v3';
 const STATIC_ASSETS = [
   '/',
   '/recipes',
