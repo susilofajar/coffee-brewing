@@ -122,27 +122,28 @@ const sections = [
   title="Panduan Pengguna"
   description="Panduan penggunaan Coffee Brewing Lab: kalkulator resep, pilihan dripper dan rasio, timeline seduh, timer audio, favorit, offline, dan tema."
 >
-  <div class="mb-6 sm:mb-8 max-w-3xl">
-    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+  <div class="mb-8 max-w-3xl">
+    <p class="eyebrow mb-3">Bantuan</p>
+    <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#29251f] tracking-tight">
       Panduan Pengguna
     </h1>
-    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+    <p class="mt-2 text-sm text-[#766f66]">
       Cara memakai kalkulator, timer, dan fitur pendukung di Coffee Brewing Lab.
     </p>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-    <aside class="lg:col-span-4 glass-card p-5 lg:sticky lg:top-24">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <aside class="lg:col-span-4 card-surface p-5 lg:sticky lg:top-24">
+      <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] mb-3">
         Daftar Isi
       </h2>
-      <nav class="space-y-1.5" aria-label="Daftar isi panduan pengguna">
+      <nav class="space-y-1" aria-label="Daftar isi panduan pengguna">
         {sections.map((s, idx) => (
           <a
             href={`#${s.id}`}
-            class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+            class="flex items-baseline gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium text-[#766f66] hover:text-[#9a6132] hover:bg-[#faf7f1] transition-colors"
           >
-            <span class="font-mono text-sky-500 mr-1.5">{String(idx + 1).padStart(2, '0')}.</span>
+            <span class="font-mono text-[11px] text-[#b77945]">{String(idx + 1).padStart(2, '0')}</span>
             <span>{s.title}</span>
           </a>
         ))}
@@ -151,37 +152,37 @@ const sections = [
 
     <div class="lg:col-span-8 space-y-5 max-w-[760px]">
       {sections.map((s) => (
-        <article id={s.id} class="glass-card p-6 sm:p-7 space-y-4 scroll-mt-24">
-          <div class="flex items-start gap-3">
-            <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-              <Icon name={s.icon} class="w-4 h-4" />
+        <article id={s.id} class="card-surface p-6 sm:p-8 space-y-4 scroll-mt-24">
+          <div class="flex items-start gap-4">
+            <span class="w-10 h-10 rounded-lg bg-[#efe9de] text-[#765a43] flex items-center justify-center shrink-0">
+              <Icon name={s.icon} class="w-5 h-5" />
             </span>
             <div>
-              <h2 class="text-lg font-bold text-slate-900 dark:text-white">{s.title}</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mt-1">{s.desc}</p>
+              <h2 class="font-display text-xl font-semibold text-[#29251f]">{s.title}</h2>
+              <p class="text-sm text-[#766f66] leading-relaxed mt-1">{s.desc}</p>
             </div>
           </div>
-          <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-            {s.steps.map((step) => <li class="leading-relaxed">{step}</li>)}
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-[#766f66] marker:text-[#b77945] marker:font-semibold">
+            {s.steps.map((step) => <li class="leading-relaxed pl-1">{step}</li>)}
           </ol>
         </article>
       ))}
 
-      <div class="glass-card p-6 sm:p-7">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3">
+      <div class="card-surface p-6 sm:p-8">
+        <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] mb-4">
           Lanjutkan ke Fitur Lain
         </h2>
         <div class="flex flex-wrap gap-2.5">
-          <a href="/recipes" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-sky-500/15 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-sky-500 border border-slate-200/70 dark:border-slate-700/70 transition-all">
-            <Icon name="coffee" class="w-3.5 h-3.5" />
+          <a href="/recipes" class="btn-secondary !py-2 !px-3.5 text-xs">
+            <Icon name="coffee" class="w-3.5 h-3.5 text-[#b77945]" />
             <span>Recipe Explorer</span>
           </a>
-          <a href="/guides" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-sky-500/15 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-sky-500 border border-slate-200/70 dark:border-slate-700/70 transition-all">
-            <Icon name="book-open" class="w-3.5 h-3.5" />
+          <a href="/guides" class="btn-secondary !py-2 !px-3.5 text-xs">
+            <Icon name="book-open" class="w-3.5 h-3.5 text-[#b77945]" />
             <span>Panduan Seduh</span>
           </a>
-          <a href="/favorites" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-sky-500/15 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-sky-500 border border-slate-200/70 dark:border-slate-700/70 transition-all">
-            <Icon name="heart" class="w-3.5 h-3.5" />
+          <a href="/favorites" class="btn-secondary !py-2 !px-3.5 text-xs">
+            <Icon name="heart" class="w-3.5 h-3.5 text-[#b77945]" />
             <span>Favorites</span>
           </a>
         </div>

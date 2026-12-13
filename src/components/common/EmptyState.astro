@@ -11,16 +11,16 @@ interface Props {
 const { title, description, ctaLabel, ctaHref } = Astro.props;
 ---
 
-<div class="glass-card p-8 sm:p-10 text-center max-w-lg mx-auto">
-  <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-500">
+<div class="card-surface p-8 sm:p-12 text-center max-w-lg mx-auto">
+  <div class="w-14 h-14 mx-auto mb-5 rounded-xl bg-[#efe9de] border border-[#e5ded2] flex items-center justify-center text-[#b77945]">
     <Icon name="coffee" class="w-7 h-7" />
   </div>
-  <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{title}</h2>
-  <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">{description}</p>
+  <h2 class="font-display text-xl font-semibold text-[#29251f] mb-2">{title}</h2>
+  <p class="text-sm text-[#766f66] mb-7 leading-relaxed">{description}</p>
   {ctaLabel && ctaHref && (
     <a
       href={ctaHref}
-      class="touch-target inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-sky-500/20 transition-all"
+      class="btn-primary touch-target"
     >
       <span>{ctaLabel}</span>
       <Icon name="arrow-right" class="w-4 h-4" />

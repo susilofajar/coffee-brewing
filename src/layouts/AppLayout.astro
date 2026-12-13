@@ -35,7 +35,7 @@ const jsonLdPayloads = structuredData
 ---
 
 <!doctype html>
-<html lang="id" data-theme="dark" class="dark">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,8 +43,15 @@ const jsonLdPayloads = structuredData
     <meta name="keywords" content={keywords} />
     <meta name="author" content="Susilo Fajar" />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#090711" />
+    <meta name="theme-color" content="#f7f4ed" />
     <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={APP_CONFIG.name} />
@@ -52,13 +59,13 @@ const jsonLdPayloads = structuredData
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${APP_CONFIG.url}/images/brand/logo-putih.png`} />
+    <meta property="og:image" content={`${APP_CONFIG.url}/images/brand/logo-hitam.png`} />
     <meta property="og:image:alt" content={fullTitle} />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${APP_CONFIG.url}/images/brand/logo-putih.png`} />
+    <meta name="twitter:image" content={`${APP_CONFIG.url}/images/brand/logo-hitam.png`} />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -69,42 +76,22 @@ const jsonLdPayloads = structuredData
         <script is:inline type="application/ld+json" set:html={JSON.stringify(payload)} />
       ))
     }
-
-    <!-- Prevent theme flicker before hydration -->
-    <script is:inline>
-      (function () {
-        try {
-          var saved = localStorage.getItem('sf-kopi-theme') || 'dark';
-          var valid = ['dark', 'light', 'ocean', 'sunset', 'forest'];
-          var theme = valid.indexOf(saved) !== -1 ? saved : 'dark';
-          document.documentElement.dataset.theme = theme;
-          document.documentElement.classList.toggle('dark', theme !== 'light');
-        } catch (e) {}
-      })();
-    </script>
   </head>
 
   <body class="font-sans antialiased min-h-screen flex flex-col relative">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-sky-500 focus:text-white focus:font-semibold focus:text-sm"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#493426] focus:text-white focus:font-semibold focus:text-sm"
     >
       Lewati ke konten utama
     </a>
-
-    <!-- Ambient Glow matching susilofajar.my.id & qr.susilofajar.my.id -->
-    <div class="ambient-glow" aria-hidden="true">
-      <div class="ambient-orb orb-1"></div>
-      <div class="ambient-orb orb-2"></div>
-      <div class="ambient-orb orb-3"></div>
-    </div>
 
     <Navbar currentPath={Astro.url.pathname} />
 
     <!-- Offline Mode Banner -->
     <div
       id="offline-banner"
-      class="hidden bg-amber-500/15 border-b border-amber-500/30 text-amber-300 text-xs py-2 px-4 text-center"
+      class="hidden bg-[#b77945]/15 border-b border-[#b77945]/30 text-[#9a6132] text-xs py-2 px-4 text-center"
       role="status"
       aria-live="polite"
     >
@@ -127,50 +114,6 @@ const jsonLdPayloads = structuredData
     ></div>
 
     <script>
-      const THEME_META_COLORS: Record<string, string> = {
-        dark: '#090711',
-        light: '#faf5f5',
-        ocean: '#050d18',
-        sunset: '#100b05',
-        forest: '#05100c',
-      };
-
-      const THEME_LOGOS: Record<string, string> = {
-        dark: '/images/brand/logo-putih.png',
-        light: '/images/brand/logo-hitam.png',
-        ocean: '/images/brand/logo-putih.png',
-        sunset: '/images/brand/logo-putih.png',
-        forest: '/images/brand/logo-putih.png',
-      };
-
-      function applyTheme(theme: string) {
-        const safeTheme = THEME_META_COLORS[theme] ? theme : 'dark';
-        document.documentElement.dataset.theme = safeTheme;
-        document.documentElement.classList.toggle('dark', safeTheme !== 'light');
-        try {
-          localStorage.setItem('sf-kopi-theme', safeTheme);
-        } catch {}
-
-        document.querySelectorAll<HTMLButtonElement>('.theme-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.theme === safeTheme);
-        });
-
-        const logo = document.getElementById('brand-logo') as HTMLImageElement | null;
-        if (logo) logo.src = THEME_LOGOS[safeTheme];
-
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', THEME_META_COLORS[safeTheme]);
-      }
-
-      document.querySelectorAll<HTMLButtonElement>('.theme-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (btn.dataset.theme) applyTheme(btn.dataset.theme);
-        });
-      });
-
-      const initialTheme = document.documentElement.dataset.theme || 'dark';
-      applyTheme(initialTheme);
-
       // Mobile drawer
       const menuBtn = document.getElementById('mobile-menu-btn');
       const drawer = document.getElementById('mobile-drawer');
@@ -272,7 +215,7 @@ const jsonLdPayloads = structuredData
         if (!container) return;
         const toast = document.createElement('div');
         toast.className =
-          'px-4 py-2.5 rounded-xl bg-slate-900/95 text-white text-xs font-medium border border-sky-500/30 shadow-lg backdrop-blur-md';
+          'px-4 py-2.5 rounded-lg bg-[#29251f] text-[#f7f4ed] text-xs font-medium shadow-lg';
         toast.textContent = message;
         container.appendChild(toast);
         setTimeout(() => toast.remove(), 3200);

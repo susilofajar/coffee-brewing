@@ -90,12 +90,12 @@ const recipeStructuredData = {
   structuredData={recipeStructuredData}
 >
   <!-- Breadcrumb & Actions -->
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
     <a
       href="/recipes"
-      class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70 transition-all"
+      class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-xs font-semibold text-[#493426] border border-[#e5ded2] hover:border-[#cbb89e] transition-colors"
     >
-      <Icon name="arrow-left" class="w-3.5 h-3.5" />
+      <Icon name="arrow-left" class="w-3.5 h-3.5 text-[#b77945]" />
       <span>Kembali ke Katalog</span>
     </a>
 
@@ -106,7 +106,7 @@ const recipeStructuredData = {
         data-fav-slug={recipe.slug}
         aria-pressed="false"
         aria-label={`Simpan ${recipe.name} ke favorit`}
-        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-500 transition-all"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-xs font-semibold text-[#765a43] border border-[#e5ded2] hover:border-[#b77945]/50 hover:text-[#9a6132] transition-colors"
       >
         <Icon name="heart" class="w-4 h-4 fav-heart-icon" />
         <span id="detail-fav-label">Favorit</span>
@@ -117,58 +117,58 @@ const recipeStructuredData = {
         id="share-recipe-btn"
         data-share-title={recipe.name}
         data-share-text={recipe.description}
-        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-500/40 transition-all"
+        class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-xs font-semibold text-[#493426] border border-[#e5ded2] hover:border-[#b77945]/50 transition-colors"
       >
-        <Icon name="share-2" class="w-4 h-4 text-sky-500" />
+        <Icon name="share-2" class="w-4 h-4 text-[#b77945]" />
         <span>Bagikan</span>
       </button>
     </div>
   </div>
 
   <!-- Recipe Header Card -->
-  <section class="glass-card p-6 sm:p-7 mb-7">
-    <div class="flex flex-wrap items-center gap-2 mb-3">
-      <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+  <section class="card-surface p-6 sm:p-8 mb-8">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
+      <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9a6132]">
         {recipe.method}
       </span>
-      <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-        {recipe.difficulty}
-      </span>
-      <span id="spec-grind" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+      <span class="w-1 h-1 rounded-full bg-[#d6cbb8]" aria-hidden="true"></span>
+      <span class="font-mono text-[11px] text-[#9a9184]">{recipe.difficulty}</span>
+      <span class="w-1 h-1 rounded-full bg-[#d6cbb8]" aria-hidden="true"></span>
+      <span id="spec-grind" class="font-mono text-[11px] text-[#9a9184]">
         Gilingan: {recipe.grindSize}
       </span>
     </div>
 
-    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+    <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#29251f] tracking-tight">
       {recipe.name}
     </h1>
-    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+    <p class="mt-3 text-sm sm:text-[15px] text-[#766f66] max-w-3xl leading-relaxed">
       {recipe.description}
     </p>
 
     <!-- Quick Spec Strip -->
-    <div class="mt-5 pt-5 border-t border-slate-200/60 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+    <div class="mt-6 pt-6 border-t border-[#efe9de] grid grid-cols-2 sm:grid-cols-4 gap-5">
       <div>
-        <span class="block text-slate-500 dark:text-slate-400">Rasio Default</span>
-        <span class="font-mono font-bold text-sm text-slate-900 dark:text-white" id="spec-ratio">
+        <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#9a9184] mb-1">Rasio Default</span>
+        <span class="font-mono font-bold text-base text-[#493426]" id="spec-ratio">
           1:{initialCalc.effectiveRatio}
         </span>
       </div>
       <div>
-        <span class="block text-slate-500 dark:text-slate-400">Suhu Air</span>
-        <span class="font-mono font-bold text-sm text-slate-900 dark:text-white" id="spec-temp">
+        <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#9a9184] mb-1">Suhu Air</span>
+        <span class="font-mono font-bold text-base text-[#493426]" id="spec-temp">
           {initialCalc.waterTemperatureC}°C
         </span>
       </div>
       <div>
-        <span class="block text-slate-500 dark:text-slate-400">Estimasi Durasi</span>
-        <span class="font-mono font-bold text-sm text-slate-900 dark:text-white" id="spec-duration">
+        <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#9a9184] mb-1">Estimasi Durasi</span>
+        <span class="font-mono font-bold text-base text-[#493426]" id="spec-duration">
           {formatDurationHuman(initialCalc.totalDurationSec)}
         </span>
       </div>
       <div>
-        <span class="block text-slate-500 dark:text-slate-400">Peralatan</span>
-        <span class="font-medium text-slate-800 dark:text-slate-200 block truncate" title={recipe.equipment.join(', ')}>
+        <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#9a9184] mb-1">Peralatan</span>
+        <span class="font-medium text-sm text-[#493426] block truncate" title={recipe.equipment.join(', ')}>
           {recipe.equipment.slice(0, 3).join(', ')}
         </span>
       </div>
@@ -184,23 +184,23 @@ const recipeStructuredData = {
     <!-- LEFT COLUMN: Calculator + Timeline -->
     <div class="lg:col-span-8 space-y-7">
       <!-- SMART BREWING CALCULATOR -->
-      <section class="glass-card overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xs font-mono">01</span>
+      <section class="card-surface overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-[#efe9de] flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] flex items-center gap-2.5">
+            <span class="font-mono text-[#b77945]">01</span>
             <span>Smart Brewing Calculator</span>
           </h2>
 
           {supportedModes.length > 1 && (
-            <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-950/70 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800" role="group" aria-label="Pilih mode penyeduhan">
+            <div class="flex items-center gap-1 bg-[#faf7f1] p-1 rounded-lg border border-[#e5ded2]" role="group" aria-label="Pilih mode penyeduhan">
               {supportedModes.map((m) => (
                 <button
                   type="button"
                   data-mode-btn={m}
-                  class={`mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  class={`mode-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
                     m === initialCalc.mode
-                      ? 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-sky-500'
+                      ? 'bg-[#b77945] text-white shadow-sm'
+                      : 'text-[#766f66] hover:text-[#9a6132]'
                   }`}
                 >
                   {modeLabels[m] ?? m}
@@ -212,10 +212,10 @@ const recipeStructuredData = {
 
         <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
           <!-- Input Panel -->
-          <div class="md:col-span-5 space-y-4">
+          <div class="md:col-span-5 space-y-5">
             <div>
-              <label for="coffee-dose-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Dosis Kopi (gram) <span aria-label="required" class="text-rose-500">*</span>
+              <label for="coffee-dose-input" class="block text-xs font-bold text-[#493426] mb-1.5">
+                Dosis Kopi (gram) <span aria-label="required" class="text-[#b77945]">*</span>
               </label>
               <div class="relative">
                 <input
@@ -227,27 +227,27 @@ const recipeStructuredData = {
                   step="0.5"
                   value={recipe.defaultDose}
                   aria-describedby="dose-error dose-help"
-                  class="w-full pr-12 pl-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-lg font-mono font-bold text-slate-900 dark:text-white"
+                  class="w-full pr-14 pl-4 py-3.5 rounded-xl bg-[#faf7f1] border border-[#e5ded2] text-xl font-mono font-bold text-[#29251f] focus:border-[#b77945] focus:outline-none focus:ring-2 focus:ring-[#b77945]/20 transition-colors"
                 />
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-slate-400">
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[#9a9184]">
                   g
                 </span>
               </div>
-              <p id="dose-help" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+              <p id="dose-help" class="mt-1.5 text-[11px] text-[#766f66]">
                 Rentang 1–1000 g. Perubahan langsung memperbarui takaran.
               </p>
-              <p id="dose-error" class="hidden mt-1.5 text-xs font-semibold text-rose-500" role="alert"></p>
+              <p id="dose-error" class="hidden mt-1.5 text-xs font-semibold text-[#b77945]" role="alert"></p>
             </div>
 
             <!-- Quick Dose Presets -->
             <div>
-              <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Preset Dosis Cepat</span>
+              <span class="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#9a9184] mb-2">Preset Dosis Cepat</span>
               <div class="flex flex-wrap gap-2">
                 {quickDoses.map((d) => (
                   <button
                     type="button"
                     data-quick-dose={d}
-                    class="quick-dose-btn touch-target px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800/80 hover:bg-sky-500/15 text-slate-700 dark:text-slate-200 hover:text-sky-500 border border-slate-200/70 dark:border-slate-700/70 transition-all"
+                    class="quick-dose-btn touch-target px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white border border-[#e5ded2] text-[#493426] hover:border-[#b77945]/50 hover:text-[#9a6132] transition-colors"
                   >
                     {d} g
                   </button>
@@ -257,16 +257,16 @@ const recipeStructuredData = {
 
             {/* Dripper & Ratio Selector (pour-over only) */}
             {isPourOver && (
-              <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800/80 space-y-3">
-                <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Dripper &amp; Rasio</span>
+              <div class="pt-4 border-t border-[#efe9de] space-y-3">
+                <span class="block text-xs font-bold text-[#493426]">Dripper &amp; Rasio</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="dripper-select" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                    <label for="dripper-select" class="block text-[11px] font-semibold text-[#766f66] mb-1">
                       Dripper
                     </label>
                     <select
                       id="dripper-select"
-                      class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                      class="w-full px-3 py-2.5 rounded-lg bg-[#faf7f1] border border-[#e5ded2] text-xs sm:text-sm text-[#29251f]"
                     >
                       <option value="">Ikuti Resep ({recipe.method})</option>
                       {DRIPPER_PRESETS.map((d) => (
@@ -275,12 +275,12 @@ const recipeStructuredData = {
                     </select>
                   </div>
                   <div>
-                    <label for="ratio-select" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                    <label for="ratio-select" class="block text-[11px] font-semibold text-[#766f66] mb-1">
                       Rasio Kopi : Air
                     </label>
                     <select
                       id="ratio-select"
-                      class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-slate-100"
+                      class="w-full px-3 py-2.5 rounded-lg bg-[#faf7f1] border border-[#e5ded2] text-xs sm:text-sm font-mono font-semibold text-[#29251f]"
                     >
                       {ratioOptions.map((r) => (
                         <option value={r} selected={r === defaultRatio}>
@@ -290,24 +290,24 @@ const recipeStructuredData = {
                     </select>
                   </div>
                 </div>
-                <p id="dripper-note" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+                <p id="dripper-note" class="text-[11px] text-[#766f66] leading-relaxed"></p>
               </div>
             )}
 
             <!-- Optional Ingredients -->
             {recipe.ingredients.some((i) => i.optional) && (
-              <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800/80 space-y-2">
-                <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Bahan Opsional</span>
+              <div class="pt-4 border-t border-[#efe9de] space-y-2">
+                <span class="block text-xs font-bold text-[#493426]">Bahan Opsional</span>
                 {recipe.ingredients
                   .filter((i) => i.optional)
                   .map((ing) => (
-                    <label class="touch-target flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
-                      <span class="text-xs font-medium text-slate-700 dark:text-slate-200">
+                    <label class="touch-target flex items-center justify-between gap-3 p-3 rounded-lg bg-[#faf7f1] border border-[#e5ded2] cursor-pointer hover:border-[#cbb89e] transition-colors">
+                      <span class="text-xs font-medium text-[#493426]">
                         {ing.name} ({ing.factor} {ing.unit}/g)
                       </span>
                       <input
                         type="checkbox"
-                        class="optional-ing-checkbox w-4 h-4 rounded border-slate-300 text-sky-500 focus:ring-sky-500"
+                        class="optional-ing-checkbox w-4 h-4 rounded border-[#d6cbb8]"
                         data-optional-id={ing.id}
                         checked={Boolean(ing.defaultEnabled)}
                       />
@@ -318,69 +318,78 @@ const recipeStructuredData = {
           </div>
 
           <!-- Output / Breakdown Panel -->
-          <div class="md:col-span-7 space-y-4">
-            <div class="grid grid-cols-2 gap-3" id="water-breakdown-grid">
-              <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800">
-                <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Air Ekstraksi</span>
-                <span id="out-extraction-water" class="font-mono text-xl font-extrabold text-sky-500">
-                  {formatAmount(initialCalc.water.extractionWaterMl)} ml
-                </span>
+          <div class="md:col-span-7 space-y-5">
+            <div>
+              <div class="rounded-xl bg-[#493426] text-[#f7f4ed] p-5 sm:p-6 mb-3">
+                <div class="flex items-baseline justify-between gap-3 flex-wrap">
+                  <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#cbb89e] mb-1">Target Total Air</span>
+                    <span id="out-target-total" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight">
+                      {formatAmount(initialCalc.water.targetTotalMl)} <span class="text-base font-semibold text-[#cbb89e]">ml</span>
+                    </span>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#cbb89e] mb-1">Mode</span>
+                    <span id="hero-mode-label" class="font-mono text-sm font-semibold text-[#e8dfd0] capitalize">{initialCalc.mode}</span>
+                  </div>
+                </div>
               </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="water-breakdown-grid">
+                <div class="p-3.5 rounded-xl bg-[#faf7f1] border border-[#efe9de]">
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#9a9184] mb-1">Air Ekstraksi</span>
+                  <span id="out-extraction-water" class="font-mono text-lg font-bold text-[#493426]">
+                    {formatAmount(initialCalc.water.extractionWaterMl)} <span class="text-xs font-semibold text-[#9a9184]">ml</span>
+                  </span>
+                </div>
 
-              <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800">
-                <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Target Total</span>
-                <span id="out-target-total" class="font-mono text-xl font-extrabold text-slate-900 dark:text-white">
-                  {formatAmount(initialCalc.water.targetTotalMl)} ml
-                </span>
-              </div>
+                <div
+                  id="card-cooling-ice"
+                  class={`p-3.5 rounded-xl bg-[#b77945]/10 border border-[#b77945]/25 ${initialCalc.water.coolingIceG > 0 ? '' : 'hidden'}`}
+                >
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#9a6132] mb-1">Es Pendingin</span>
+                  <span id="out-cooling-ice" class="font-mono text-lg font-bold text-[#493426]">
+                    {formatAmount(initialCalc.water.coolingIceG)} <span class="text-xs font-semibold text-[#9a9184]">g</span>
+                  </span>
+                </div>
 
-              <div
-                id="card-cooling-ice"
-                class={`p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 ${initialCalc.water.coolingIceG > 0 ? '' : 'hidden'}`}
-              >
-                <span class="block text-[11px] uppercase tracking-wider text-indigo-400">Es Pendingin</span>
-                <span id="out-cooling-ice" class="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
-                  {formatAmount(initialCalc.water.coolingIceG)} g
-                </span>
-              </div>
+                <div
+                  id="card-dilution-water"
+                  class={`p-3.5 rounded-xl bg-[#765a43]/10 border border-[#765a43]/25 ${initialCalc.water.dilutionWaterMl > 0 ? '' : 'hidden'}`}
+                >
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#765a43] mb-1">Air Pengencer</span>
+                  <span id="out-dilution-water" class="font-mono text-lg font-bold text-[#493426]">
+                    {formatAmount(initialCalc.water.dilutionWaterMl)} <span class="text-xs font-semibold text-[#9a9184]">ml</span>
+                  </span>
+                </div>
 
-              <div
-                id="card-dilution-water"
-                class={`p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 ${initialCalc.water.dilutionWaterMl > 0 ? '' : 'hidden'}`}
-              >
-                <span class="block text-[11px] uppercase tracking-wider text-sky-400">Air Pengencer</span>
-                <span id="out-dilution-water" class="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
-                  {formatAmount(initialCalc.water.dilutionWaterMl)} ml
-                </span>
-              </div>
-
-              <div
-                id="card-serving-ice"
-                class={`p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 ${initialCalc.water.servingIceG > 0 ? '' : 'hidden'}`}
-              >
-                <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Es Penyajian</span>
-                <span id="out-serving-ice" class="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
-                  {formatAmount(initialCalc.water.servingIceG)} g
-                </span>
+                <div
+                  id="card-serving-ice"
+                  class={`p-3.5 rounded-xl bg-[#faf7f1] border border-[#efe9de] ${initialCalc.water.servingIceG > 0 ? '' : 'hidden'}`}
+                >
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#9a9184] mb-1">Es Penyajian</span>
+                  <span id="out-serving-ice" class="font-mono text-lg font-bold text-[#493426]">
+                    {formatAmount(initialCalc.water.servingIceG)} <span class="text-xs font-semibold text-[#9a9184]">g</span>
+                  </span>
+                </div>
               </div>
             </div>
 
-            <p id="ice-melt-note" class={`text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed ${initialCalc.water.iceMeltNote ? '' : 'hidden'}`}>
+            <p id="ice-melt-note" class={`text-[11px] text-[#766f66] leading-relaxed ${initialCalc.water.iceMeltNote ? '' : 'hidden'}`}>
               {initialCalc.water.iceMeltNote ?? ''}
             </p>
 
             <!-- Calculated Ingredients List -->
-            <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800/80">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2.5">
+            <div class="pt-4 border-t border-[#efe9de]">
+              <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] mb-3">
                 Daftar Bahan Terhitung
               </h3>
-              <ul id="calculated-ingredients-list" class="space-y-2 text-xs sm:text-sm">
+              <ul id="calculated-ingredients-list" class="space-y-1.5 text-xs sm:text-sm">
                 {initialCalc.ingredients.map((ing) => (
-                  <li class="flex items-center justify-between py-1.5 px-3 rounded-lg bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/70">
-                    <span class={ing.enabled ? 'font-medium text-slate-800 dark:text-slate-200' : 'text-slate-400 line-through'}>
+                  <li class="flex items-center justify-between py-2 px-3.5 rounded-lg bg-[#faf7f1] border border-[#efe9de]">
+                    <span class={ing.enabled ? 'font-medium text-[#493426]' : 'text-[#9a9184] line-through'}>
                       {ing.name} {ing.optional ? '(Opsional)' : ''}
                     </span>
-                    <span class="font-mono font-bold text-slate-900 dark:text-white">
+                    <span class="font-mono font-bold text-[#29251f]">
                       {ing.enabled ? `${formatAmount(ing.amount)} ${ing.unit}` : 'Nonaktif'}
                     </span>
                   </li>
@@ -392,13 +401,13 @@ const recipeStructuredData = {
       </section>
 
       <!-- BREWING TIMELINE -->
-      <section class="glass-card overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xs font-mono">02</span>
+      <section class="card-surface overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-[#efe9de] flex items-center justify-between">
+          <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] flex items-center gap-2.5">
+            <span class="font-mono text-[#b77945]">02</span>
             <span>Timeline Tahapan Seduh</span>
           </h2>
-          <span id="timeline-total-label" class="text-xs font-mono text-slate-500 dark:text-slate-400">
+          <span id="timeline-total-label" class="font-mono text-xs text-[#766f66]">
             Total: {formatDuration(initialCalc.totalDurationSec)}
           </span>
         </div>
@@ -407,34 +416,34 @@ const recipeStructuredData = {
           {initialCalc.stages.map((st) => (
             <li
               data-stage-id={st.id}
-              class="timeline-step relative pl-10 pb-4 border-l-2 border-slate-200 dark:border-slate-800 last:border-l-transparent last:pb-0 transition-all"
+              class="timeline-step relative pl-10 pb-4 border-l-2 border-[#e5ded2] last:border-l-transparent last:pb-0 transition-all"
             >
-              <span class="step-badge absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center border-2 border-white dark:border-slate-950">
+              <span class="step-badge absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-[#efe9de] text-[#765a43] font-mono text-xs font-bold flex items-center justify-center border-2 border-white">
                 {st.stepNumber}
               </span>
-              <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <div class="p-4 rounded-xl bg-[#faf7f1] border border-[#efe9de]">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <div class="flex items-center gap-2">
-                    <span class="font-bold text-sm text-slate-900 dark:text-white">{st.name}</span>
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-sky-500/10 text-sky-500">
+                    <span class="font-bold text-sm text-[#29251f]">{st.name}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-[#b77945]/10 text-[#9a6132]">
                       {st.type}
                     </span>
                   </div>
-                  <div class="flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+                  <div class="flex items-center gap-3 text-xs font-mono text-[#766f66]">
                     <span>{formatDuration(st.startTime)} – {formatDuration(st.endTime)}</span>
                     {st.waterAmountMl > 0 && (
-                      <span class="font-bold text-sky-500">+{formatAmount(st.waterAmountMl)} ml</span>
+                      <span class="font-bold text-[#9a6132]">+{formatAmount(st.waterAmountMl)} ml</span>
                     )}
                     {st.iceAmountG > 0 && (
-                      <span class="font-bold text-indigo-400">+{formatAmount(st.iceAmountG)} g es</span>
+                      <span class="font-bold text-[#765a43]">+{formatAmount(st.iceAmountG)} g es</span>
                     )}
                   </div>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p class="text-xs sm:text-sm text-[#766f66] leading-relaxed">
                   {st.instruction}
                 </p>
                 {st.cumulativeWaterMl > 0 && (
-                  <p class="mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <p class="mt-2 text-[11px] font-mono text-[#9a9184]">
                     Kumulatif air: {formatAmount(st.cumulativeWaterMl)} ml
                   </p>
                 )}
@@ -446,11 +455,11 @@ const recipeStructuredData = {
 
       <!-- Brewing Notes -->
       {recipe.notes && recipe.notes.length > 0 && (
-        <section class="glass-card p-5 sm:p-6">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3">
+        <section class="card-surface p-5 sm:p-6">
+          <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] mb-3">
             Catatan Tambahan
           </h2>
-          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#766f66]">
             {recipe.notes.map((n) => <li>{n}</li>)}
           </ul>
         </section>
@@ -459,10 +468,10 @@ const recipeStructuredData = {
 
     <!-- RIGHT COLUMN: Sticky Brewing Timer -->
     <aside class="lg:col-span-4 lg:sticky lg:top-24">
-      <section class="glass-card overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <section class="card-surface overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-[#efe9de] flex items-center justify-between">
+          <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#b77945]"></span>
             <span>Brewing Timer</span>
           </h2>
           <button
@@ -470,54 +479,54 @@ const recipeStructuredData = {
             id="timer-sound-toggle"
             aria-pressed="true"
             aria-label="Toggle suara notifikasi timer"
-            class="touch-target -m-2 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-sky-500 transition-colors"
+            class="touch-target -m-2 inline-flex items-center justify-center rounded-lg text-[#9a9184] hover:text-[#9a6132] transition-colors"
           >
             <span id="timer-sound-on"><Icon name="volume-2" class="w-4 h-4" /></span>
-            <span id="timer-sound-off" class="hidden"><Icon name="volume-x" class="w-4 h-4 text-rose-400" /></span>
+            <span id="timer-sound-off" class="hidden"><Icon name="volume-x" class="w-4 h-4 text-[#b77945]" /></span>
           </button>
         </div>
 
         <div class="p-5 sm:p-6 space-y-5 text-center">
           <!-- Time Display -->
           <div>
-            <p id="timer-status-badge" class="text-[11px] font-mono uppercase tracking-wider text-sky-500 mb-1">
+            <p id="timer-status-badge" class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#9a6132] mb-2">
               Siap Mulai
             </p>
             <div
               id="timer-display"
-              class="font-mono text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+              class="font-mono text-5xl sm:text-6xl font-bold tracking-tight text-[#29251f] tabular-nums"
               aria-live="off"
             >
               00:00
             </div>
-            <p id="timer-total-target" class="mt-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <p id="timer-total-target" class="mt-2 text-xs font-mono text-[#766f66]">
               Target: {formatDuration(initialCalc.totalDurationSec)}
             </p>
           </div>
 
           <!-- Progress Bar -->
-          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div class="w-full h-1.5 rounded-full bg-[#efe9de] overflow-hidden">
             <div
               id="timer-progress-bar"
-              class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-200"
+              class="h-full bg-[#b77945] transition-all duration-200"
               style="width: 0%"
             ></div>
           </div>
 
           <!-- Active & Next Stage Info -->
-          <div class="text-left p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 space-y-2">
+          <div class="text-left p-4 rounded-xl bg-[#faf7f1] border border-[#efe9de] space-y-3">
             <div>
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-500">Tahap Saat Ini</span>
-              <p id="timer-current-stage" class="text-sm font-bold text-slate-900 dark:text-white">
+              <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#9a6132] mb-1">Tahap Saat Ini</span>
+              <p id="timer-current-stage" class="text-sm font-bold text-[#29251f]">
                 {initialCalc.stages[0]?.name ?? '-'}
               </p>
-              <p id="timer-current-instruction" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+              <p id="timer-current-instruction" class="text-xs text-[#766f66] mt-1 leading-relaxed">
                 {initialCalc.stages[0]?.instruction ?? ''}
               </p>
             </div>
-            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/80">
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Berikutnya</span>
-              <p id="timer-next-stage" class="text-xs font-medium text-slate-600 dark:text-slate-300">
+            <div class="pt-3 border-t border-[#e5ded2]">
+              <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#9a9184] mb-1">Berikutnya</span>
+              <p id="timer-next-stage" class="text-xs font-medium text-[#493426]">
                 {initialCalc.stages[1]?.name ?? 'Selesai'}
               </p>
             </div>
@@ -528,7 +537,7 @@ const recipeStructuredData = {
             <button
               type="button"
               id="timer-primary-btn"
-              class="touch-target col-span-2 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition-all"
+              class="btn-primary touch-target col-span-2 py-3 px-4 text-sm"
             >
               <span id="timer-icon-play"><Icon name="play" class="w-4 h-4" /></span>
               <span id="timer-icon-pause" class="hidden"><Icon name="pause" class="w-4 h-4" /></span>
@@ -538,7 +547,7 @@ const recipeStructuredData = {
             <button
               type="button"
               id="timer-reset-btn"
-              class="touch-target py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center gap-1.5 transition-all"
+              class="btn-secondary touch-target py-2.5 px-3 text-xs"
             >
               <Icon name="rotate-ccw" class="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -547,7 +556,7 @@ const recipeStructuredData = {
             <button
               type="button"
               id="timer-finish-btn"
-              class="touch-target py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center gap-1.5 transition-all"
+              class="btn-secondary touch-target py-2.5 px-3 text-xs"
             >
               <Icon name="check" class="w-3.5 h-3.5" />
               <span>Selesai</span>
@@ -695,6 +704,11 @@ const recipeStructuredData = {
       setText('spec-duration', formatDurationHuman(res.totalDurationSec));
       setText('out-extraction-water', `${formatAmount(res.water.extractionWaterMl)} ml`);
       setText('out-target-total', `${formatAmount(res.water.targetTotalMl)} ml`);
+      const modeLabelEl = document.getElementById('hero-mode-label');
+      if (modeLabelEl) {
+        modeLabelEl.textContent =
+          res.mode === 'iced' ? 'Iced Brew' : res.mode === 'coldBrew' ? 'Cold Brew' : 'Hot Brew';
+      }
       setText('out-cooling-ice', `${formatAmount(res.water.coolingIceG)} g`);
       setText('out-dilution-water', `${formatAmount(res.water.dilutionWaterMl)} ml`);
       setText('out-serving-ice', `${formatAmount(res.water.servingIceG)} g`);
@@ -717,11 +731,11 @@ const recipeStructuredData = {
         ingList.innerHTML = res.ingredients
           .map(
             (ing) => `
-            <li class="flex items-center justify-between py-1.5 px-3 rounded-lg bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/70">
-              <span class="${ing.enabled ? 'font-medium text-slate-800 dark:text-slate-200' : 'text-slate-400 line-through'}">
+            <li class="flex items-center justify-between py-2 px-3.5 rounded-lg bg-[#faf7f1] border border-[#efe9de]">
+              <span class="${ing.enabled ? 'font-medium text-[#493426]' : 'text-[#9a9184] line-through'}">
                 ${ing.name} ${ing.optional ? '(Opsional)' : ''}
               </span>
-              <span class="font-mono font-bold text-slate-900 dark:text-white">
+              <span class="font-mono font-bold text-[#29251f]">
                 ${ing.enabled ? `${formatAmount(ing.amount)} ${ing.unit}` : 'Nonaktif'}
               </span>
             </li>
@@ -736,24 +750,24 @@ const recipeStructuredData = {
         timelineList.innerHTML = res.stages
           .map(
             (st) => `
-            <li data-stage-id="${st.id}" class="timeline-step relative pl-10 pb-4 border-l-2 border-slate-200 dark:border-slate-800 last:border-l-transparent last:pb-0 transition-all">
-              <span class="step-badge absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center border-2 border-white dark:border-slate-950">
+            <li data-stage-id="${st.id}" class="timeline-step relative pl-10 pb-4 border-l-2 border-[#e5ded2] last:border-l-transparent last:pb-0 transition-all">
+              <span class="step-badge absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-[#efe9de] text-[#765a43] font-mono text-xs font-bold flex items-center justify-center border-2 border-white">
                 ${st.stepNumber}
               </span>
-              <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <div class="p-4 rounded-xl bg-[#faf7f1] border border-[#efe9de]">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <div class="flex items-center gap-2">
-                    <span class="font-bold text-sm text-slate-900 dark:text-white">${st.name}</span>
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-sky-500/10 text-sky-500">${st.type}</span>
+                    <span class="font-bold text-sm text-[#29251f]">${st.name}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-[#b77945]/10 text-[#9a6132]">${st.type}</span>
                   </div>
-                  <div class="flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+                  <div class="flex items-center gap-3 text-xs font-mono text-[#766f66]">
                     <span>${formatDuration(st.startTime)} – ${formatDuration(st.endTime)}</span>
-                    ${st.waterAmountMl > 0 ? `<span class="font-bold text-sky-500">+${formatAmount(st.waterAmountMl)} ml</span>` : ''}
-                    ${st.iceAmountG > 0 ? `<span class="font-bold text-indigo-400">+${formatAmount(st.iceAmountG)} g es</span>` : ''}
+                    ${st.waterAmountMl > 0 ? `<span class="font-bold text-[#9a6132]">+${formatAmount(st.waterAmountMl)} ml</span>` : ''}
+                    ${st.iceAmountG > 0 ? `<span class="font-bold text-[#765a43]">+${formatAmount(st.iceAmountG)} g es</span>` : ''}
                   </div>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${st.instruction}</p>
-                ${st.cumulativeWaterMl > 0 ? `<p class="mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">Kumulatif air: ${formatAmount(st.cumulativeWaterMl)} ml</p>` : ''}
+                <p class="text-xs sm:text-sm text-[#766f66] leading-relaxed">${st.instruction}</p>
+                ${st.cumulativeWaterMl > 0 ? `<p class="mt-2 text-[11px] font-mono text-[#9a9184]">Kumulatif air: ${formatAmount(st.cumulativeWaterMl)} ml</p>` : ''}
               </div>
             </li>
           `
@@ -827,13 +841,11 @@ const recipeStructuredData = {
     function syncModeButtons() {
       modeButtons.forEach((btn) => {
         const active = btn.dataset.modeBtn === currentMode;
-        btn.classList.toggle('bg-gradient-to-r', active);
-        btn.classList.toggle('from-sky-500', active);
-        btn.classList.toggle('to-indigo-600', active);
+        btn.classList.toggle('bg-[#b77945]', active);
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('shadow-sm', active);
-        btn.classList.toggle('text-slate-600', !active);
-        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('text-[#766f66]', !active);
+        btn.classList.toggle('hover:text-[#9a6132]', !active);
       });
     }
 
@@ -990,8 +1002,11 @@ const recipeStructuredData = {
       // Highlight active stage in timeline
       document.querySelectorAll<HTMLElement>('.timeline-step').forEach((el) => {
         const isCurrent = snap.status !== 'idle' && el.dataset.stageId === snap.currentStage?.id;
+        el.classList.toggle('is-active', isCurrent);
         const badge = el.querySelector('.step-badge');
-        badge?.classList.toggle('bg-sky-500', isCurrent);
+        badge?.classList.toggle('bg-[#efe9de]', !isCurrent);
+        badge?.classList.toggle('text-[#765a43]', !isCurrent);
+        badge?.classList.toggle('bg-[#b77945]', isCurrent);
         badge?.classList.toggle('text-white', isCurrent);
       });
 

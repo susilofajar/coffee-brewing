@@ -4,8 +4,8 @@
   "description": "Personal Coffee Brewing Platform dengan kalkulator rasio panas & es, timeline seduhan, dan timer interaktif.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090711",
-  "theme_color": "#090711",
+  "background_color": "#f7f4ed",
+  "theme_color": "#f7f4ed",
   "lang": "id",
   "icons": [
     {

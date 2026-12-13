@@ -13,19 +13,20 @@ const methods = recipeService.getAllMethods();
   title="Recipe Explorer"
   description="Jelajahi katalog resep seduh kopi: V60, Japanese Iced Coffee, Kalita Wave, Chemex, French Press, AeroPress, Moka Pot, Kopi Tubruk, dan Cold Brew."
 >
-  <div class="mb-6 sm:mb-8">
-    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+  <div class="mb-8">
+    <p class="eyebrow mb-3">Katalog Resep</p>
+    <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#29251f] tracking-tight">
       Katalog Resep Kopi
     </h1>
-    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+    <p class="mt-2 text-sm text-[#766f66] max-w-2xl">
       Cari dan filter resep berdasarkan metode, kategori, atau mode penyajian panas maupun es.
     </p>
   </div>
 
-  <!-- Mobile Filter Toggle + Search Bar -->
+  <!-- Search Bar + Sort -->
   <div class="mb-6 flex flex-col sm:flex-row gap-3">
     <div class="relative flex-grow">
-      <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+      <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9a9184] pointer-events-none">
         <Icon name="search" class="w-4 h-4" />
       </span>
       <input
@@ -33,7 +34,7 @@ const methods = recipeService.getAllMethods();
         type="search"
         placeholder="Cari resep, metode, atau karakter rasa (mis. V60, iced, tubruk)..."
         aria-label="Cari resep kopi"
-        class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
+        class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-[#e5ded2] text-sm text-[#29251f] placeholder:text-[#9a9184] focus:border-[#b77945] focus:outline-none focus:ring-2 focus:ring-[#b77945]/20 transition-colors"
       />
     </div>
 
@@ -41,18 +42,18 @@ const methods = recipeService.getAllMethods();
       <button
         type="button"
         id="toggle-filter-btn"
-        class="md:hidden touch-target inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200"
+        class="md:hidden touch-target inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border border-[#e5ded2] text-xs font-semibold text-[#493426]"
         aria-expanded="false"
         aria-controls="filter-sidebar"
       >
-        <Icon name="filter" class="w-4 h-4 text-sky-500" />
+        <Icon name="filter" class="w-4 h-4 text-[#b77945]" />
         <span>Filter</span>
       </button>
 
       <select
         id="recipe-sort"
         aria-label="Urutkan resep"
-        class="touch-target px-3.5 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200"
+        class="touch-target px-3.5 py-3 rounded-xl bg-white border border-[#e5ded2] text-xs sm:text-sm font-medium text-[#493426]"
       >
         <option value="default">Urutan Default</option>
         <option value="name-asc">Nama (A–Z)</option>
@@ -66,24 +67,24 @@ const methods = recipeService.getAllMethods();
     <!-- Filter Sidebar -->
     <aside
       id="filter-sidebar"
-      class="hidden md:block md:col-span-4 lg:col-span-3 glass-card p-5 space-y-5 lg:sticky lg:top-24"
+      class="hidden md:block md:col-span-4 lg:col-span-3 card-surface p-5 space-y-5 lg:sticky lg:top-24"
       aria-label="Filter resep"
     >
-      <div class="flex items-center justify-between">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Filter Resep</h2>
-        <button type="button" id="reset-filters-btn" class="text-xs font-semibold text-sky-500 hover:text-sky-400">
+      <div class="flex items-center justify-between pb-3 border-b border-[#efe9de]">
+        <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426]">Filter Resep</h2>
+        <button type="button" id="reset-filters-btn" class="text-xs font-semibold text-[#9a6132] hover:text-[#b77945]">
           Reset
         </button>
       </div>
 
       <!-- Category -->
       <div>
-        <label for="filter-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+        <label for="filter-category" class="block text-xs font-semibold text-[#493426] mb-1.5">
           Kategori
         </label>
         <select
           id="filter-category"
-          class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+          class="w-full px-3 py-2.5 rounded-lg bg-[#faf7f1] border border-[#e5ded2] text-xs sm:text-sm text-[#29251f]"
         >
           <option value="all">Semua Kategori</option>
           <option value="pour-over">Pour Over</option>
@@ -95,12 +96,12 @@ const methods = recipeService.getAllMethods();
 
       <!-- Method -->
       <div>
-        <label for="filter-method" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+        <label for="filter-method" class="block text-xs font-semibold text-[#493426] mb-1.5">
           Metode
         </label>
         <select
           id="filter-method"
-          class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+          class="w-full px-3 py-2.5 rounded-lg bg-[#faf7f1] border border-[#e5ded2] text-xs sm:text-sm text-[#29251f]"
         >
           <option value="all">Semua Metode</option>
           {methods.map((m) => <option value={m.toLowerCase()}>{m}</option>)}
@@ -109,12 +110,12 @@ const methods = recipeService.getAllMethods();
 
       <!-- Mode -->
       <div>
-        <label for="filter-mode" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+        <label for="filter-mode" class="block text-xs font-semibold text-[#493426] mb-1.5">
           Mode Penyajian
         </label>
         <select
           id="filter-mode"
-          class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+          class="w-full px-3 py-2.5 rounded-lg bg-[#faf7f1] border border-[#e5ded2] text-xs sm:text-sm text-[#29251f]"
         >
           <option value="all">Semua Mode</option>
           <option value="hot">Hot Brew</option>
@@ -128,15 +129,15 @@ const methods = recipeService.getAllMethods();
         <input
           id="filter-favorites"
           type="checkbox"
-          class="w-4 h-4 rounded border-slate-300 text-sky-500 focus:ring-sky-500"
+          class="w-4 h-4 rounded border-[#d6cbb8]"
         />
-        <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Hanya Favorit Saya</span>
+        <span class="text-xs sm:text-sm font-medium text-[#493426]">Hanya Favorit Saya</span>
       </label>
     </aside>
 
     <!-- Recipe Grid -->
     <div class="md:col-span-8 lg:col-span-9 space-y-4">
-      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center justify-between text-xs text-[#766f66]">
         <span id="recipe-count-label">Menampilkan {recipes.length} resep</span>
       </div>
 

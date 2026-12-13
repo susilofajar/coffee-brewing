@@ -1,341 +1,100 @@
 /* ============================================================
-   COFFEE BREWING LAB - ECOSYSTEM DESIGN TOKENS
-   Shared design system with susilofajar.my.id & qr.susilofajar.my.id
+   KOPI.LAB - EDITORIAL SPECIALTY COFFEE DESIGN TOKENS
+   Modern Specialty Coffee Editorial Design
+   Palette: warm cream, coffee brown, muted caramel accent
    ============================================================ */
 
 :root {
   --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
 
-  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.16);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.28);
-  --shadow-glow: 0 0 35px rgba(var(--accent-rgb), 0.14);
-}
+  /* Core palette (per design brief) */
+  --bg-body: #f7f4ed;
+  --bg-secondary: #efe9de;
+  --surface: #ffffff;
+  --color-primary: #493426;
+  --color-secondary: #765a43;
+  --color-accent: #b77945;
+  --color-accent-hover: #9a6132;
+  --color-accent-soft: rgba(183, 121, 69, 0.12);
+  --color-text: #29251f;
+  --color-text-secondary: #766f66;
+  --color-text-muted: #9a9184;
+  --color-border: #e5ded2;
+  --color-border-strong: #d6cbb8;
 
-/* ----- THEME 1: DARK (Default) - "Neon Violet" ----- */
-[data-theme='dark'] {
-  --bg-body: #090711;
-  --bg-sidebar: rgba(15, 11, 26, 0.85);
-  --bg-card: #130f24;
-  --bg-card-rgb: 19, 15, 36;
-  --bg-card-hover: #191430;
-  --bg-input: #100d1e;
-  --bg-glass: rgba(19, 15, 36, 0.65);
-  --bg-badge: rgba(168, 85, 247, 0.12);
-
-  --text-primary: #f5f3ff;
-  --text-secondary: #bdb7e0;
-  --text-muted: #9a92c4;
-
-  --accent: #a855f7;
-  --accent-light: #c084fc;
-  --accent-rgb: 168, 85, 247;
-  --accent-hover: #9333ea;
-  --accent-soft: rgba(168, 85, 247, 0.15);
-  --accent-contrast: #ffffff;
-
-  --accent-2: #6366f1;
-  --accent-2-light: #818cf8;
-  --accent-2-rgb: 99, 102, 241;
-  --accent-2-hover: #4f46e5;
-
-  --border-color: rgba(168, 85, 247, 0.14);
-  --border-hover: rgba(168, 85, 247, 0.35);
-  --border-light: rgba(255, 255, 255, 0.07);
-
-  --nav-active-bg: rgba(168, 85, 247, 0.14);
-  --nav-active-text: #c084fc;
-  --scrollbar-thumb: #2f2756;
-  --shadow-card: 0 10px 30px -10px rgba(168, 85, 247, 0.2);
-
-  --orb-1: rgba(168, 85, 247, 0.18);
-  --orb-2: rgba(99, 102, 241, 0.14);
-  --orb-3: rgba(236, 72, 153, 0.12);
-
-  --slate-50-rgb: 245 243 255;
-  --slate-100-rgb: 224 218 255;
-  --slate-200-rgb: 245 243 255;
-  --slate-300-rgb: 189 183 224;
-  --slate-400-rgb: 154 146 196;
-  --slate-500-rgb: 120 110 160;
-  --slate-600-rgb: 90 80 130;
-  --slate-700-rgb: 70 60 105;
-  --slate-800-rgb: 34 29 61;
-  --slate-900-rgb: 19 15 36;
-  --slate-950-rgb: 9 7 17;
-
-  --sky-50-rgb: 240 233 255;
-  --sky-100-rgb: 221 214 254;
-  --sky-400-rgb: 192 132 252;
-  --sky-500-rgb: 168 85 247;
-  --sky-600-rgb: 147 51 234;
-
-  --indigo-400-rgb: 129 140 248;
-  --indigo-500-rgb: 99 102 241;
-  --indigo-600-rgb: 79 70 229;
-}
-
-/* ----- THEME 2: LIGHT - "Rose Gold" ----- */
-[data-theme='light'] {
-  --bg-body: #faf5f5;
-  --bg-sidebar: rgba(255, 255, 255, 0.85);
+  /* Semantic aliases used across components */
   --bg-card: #ffffff;
   --bg-card-rgb: 255, 255, 255;
-  --bg-card-hover: #fcf4f6;
-  --bg-input: #f5ecef;
-  --bg-glass: rgba(255, 255, 255, 0.75);
-  --bg-badge: rgba(225, 29, 72, 0.08);
+  --bg-card-hover: #faf7f1;
+  --bg-input: #fbf9f4;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-badge: rgba(183, 121, 69, 0.1);
+  --bg-sidebar: rgba(255, 255, 255, 0.9);
 
-  --text-primary: #241419;
-  --text-secondary: #5c4450;
-  --text-muted: #75626d;
+  --text-primary: #29251f;
+  --text-secondary: #766f66;
+  --text-muted: #9a9184;
 
-  --accent: #e11d48;
-  --accent-light: #fb7185;
-  --accent-rgb: 225, 29, 72;
-  --accent-hover: #be123c;
-  --accent-soft: rgba(225, 29, 72, 0.12);
+  --accent: #b77945;
+  --accent-light: #c98f5f;
+  --accent-rgb: 183, 121, 69;
+  --accent-hover: #9a6132;
+  --accent-soft: rgba(183, 121, 69, 0.12);
   --accent-contrast: #ffffff;
 
-  --accent-2: #f43f5e;
-  --accent-2-light: #fb7185;
-  --accent-2-rgb: 244, 63, 94;
-  --accent-2-hover: #e11d48;
+  --accent-2: #765a43;
+  --accent-2-light: #8a6f57;
+  --accent-2-rgb: 118, 90, 67;
+  --accent-2-hover: #5e4834;
 
-  --border-color: rgba(225, 29, 72, 0.12);
-  --border-hover: rgba(225, 29, 72, 0.3);
-  --border-light: rgba(0, 0, 0, 0.06);
+  --border-color: #e5ded2;
+  --border-hover: #cbb89e;
+  --border-light: #efe9de;
 
-  --nav-active-bg: rgba(225, 29, 72, 0.09);
-  --nav-active-text: #e11d48;
-  --scrollbar-thumb: #e5cbd2;
-  --shadow-card: 0 10px 30px -10px rgba(225, 29, 72, 0.12);
+  --nav-active-bg: rgba(183, 121, 69, 0.12);
+  --nav-active-text: #9a6132;
+  --scrollbar-thumb: #d6cbb8;
+  --shadow-card: 0 1px 2px rgba(41, 37, 31, 0.05), 0 8px 24px -12px rgba(41, 37, 31, 0.12);
+  --shadow-sm: 0 1px 2px rgba(41, 37, 31, 0.06);
+  --shadow-md: 0 8px 24px -12px rgba(41, 37, 31, 0.14);
+  --shadow-lg: 0 20px 50px -20px rgba(41, 37, 31, 0.22);
+  --shadow-glow: 0 0 0 rgba(183, 121, 69, 0);
 
-  --orb-1: rgba(225, 29, 72, 0.1);
-  --orb-2: rgba(251, 113, 133, 0.08);
-  --orb-3: rgba(244, 63, 94, 0.06);
+  /* Tailwind slate scale -> warm coffee neutrals */
+  --slate-50-rgb: 251 249 244;
+  --slate-100-rgb: 245 241 232;
+  --slate-200-rgb: 233 225 210;
+  --slate-300-rgb: 217 205 187;
+  --slate-400-rgb: 191 169 143;
+  --slate-500-rgb: 156 132 104;
+  --slate-600-rgb: 122 101 80;
+  --slate-700-rgb: 94 76 59;
+  --slate-800-rgb: 70 54 38;
+  --slate-900-rgb: 41 37 31;
+  --slate-950-rgb: 29 25 19;
 
-  --slate-50-rgb: 250 245 245;
-  --slate-100-rgb: 245 236 239;
-  --slate-200-rgb: 232 216 220;
-  --slate-300-rgb: 216 195 203;
-  --slate-400-rgb: 184 154 168;
-  --slate-500-rgb: 143 114 128;
-  --slate-600-rgb: 109 82 96;
-  --slate-700-rgb: 84 62 76;
-  --slate-800-rgb: 58 43 54;
-  --slate-900-rgb: 36 20 25;
-  --slate-950-rgb: 26 15 22;
+  /* Tailwind sky scale -> caramel accent */
+  --sky-50-rgb: 250 244 236;
+  --sky-100-rgb: 243 228 210;
+  --sky-400-rgb: 201 143 95;
+  --sky-500-rgb: 183 121 69;
+  --sky-600-rgb: 154 97 50;
 
-  --sky-50-rgb: 255 241 242;
-  --sky-100-rgb: 255 228 230;
-  --sky-400-rgb: 251 113 133;
-  --sky-500-rgb: 225 29 72;
-  --sky-600-rgb: 190 18 60;
-
-  --indigo-400-rgb: 253 164 175;
-  --indigo-500-rgb: 244 63 94;
-  --indigo-600-rgb: 225 29 72;
-}
-
-/* ----- THEME 3: OCEAN - "Aurora Borealis" ----- */
-[data-theme='ocean'] {
-  --bg-body: #050d18;
-  --bg-sidebar: rgba(8, 19, 36, 0.85);
-  --bg-card: #0c1c33;
-  --bg-card-rgb: 12, 28, 51;
-  --bg-card-hover: #112644;
-  --bg-input: #08172c;
-  --bg-glass: rgba(12, 28, 51, 0.65);
-  --bg-badge: rgba(6, 182, 212, 0.12);
-
-  --text-primary: #ecfeff;
-  --text-secondary: #a5d8e4;
-  --text-muted: #7fb3c2;
-
-  --accent: #06b6d4;
-  --accent-light: #22d3ee;
-  --accent-rgb: 6, 182, 212;
-  --accent-hover: #0891b2;
-  --accent-soft: rgba(6, 182, 212, 0.15);
-  --accent-contrast: #000000;
-
-  --accent-2: #3b82f6;
-  --accent-2-light: #60a5fa;
-  --accent-2-rgb: 59, 130, 246;
-  --accent-2-hover: #2563eb;
-
-  --border-color: rgba(6, 182, 212, 0.14);
-  --border-hover: rgba(6, 182, 212, 0.35);
-  --border-light: rgba(255, 255, 255, 0.07);
-
-  --nav-active-bg: rgba(6, 182, 212, 0.14);
-  --nav-active-text: #22d3ee;
-  --scrollbar-thumb: #173852;
-  --shadow-card: 0 10px 30px -10px rgba(6, 182, 212, 0.2);
-
-  --orb-1: rgba(6, 182, 212, 0.18);
-  --orb-2: rgba(59, 130, 246, 0.14);
-  --orb-3: rgba(16, 185, 129, 0.12);
-
-  --slate-50-rgb: 236 254 255;
-  --slate-100-rgb: 207 242 248;
-  --slate-200-rgb: 236 254 255;
-  --slate-300-rgb: 165 216 228;
-  --slate-400-rgb: 127 179 194;
-  --slate-500-rgb: 91 147 163;
-  --slate-600-rgb: 65 112 127;
-  --slate-700-rgb: 47 82 99;
-  --slate-800-rgb: 18 40 63;
-  --slate-900-rgb: 12 28 51;
-  --slate-950-rgb: 5 13 24;
-
-  --sky-50-rgb: 236 254 255;
-  --sky-100-rgb: 207 250 254;
-  --sky-400-rgb: 34 211 238;
-  --sky-500-rgb: 6 182 212;
-  --sky-600-rgb: 8 145 178;
-
-  --indigo-400-rgb: 96 165 250;
-  --indigo-500-rgb: 59 130 246;
-  --indigo-600-rgb: 37 99 235;
-}
-
-/* ----- THEME 4: SUNSET - "Amber Blaze" ----- */
-[data-theme='sunset'] {
-  --bg-body: #100b05;
-  --bg-sidebar: rgba(24, 17, 8, 0.85);
-  --bg-card: #1f160a;
-  --bg-card-rgb: 31, 22, 10;
-  --bg-card-hover: #291e0d;
-  --bg-input: #171007;
-  --bg-glass: rgba(31, 22, 10, 0.65);
-  --bg-badge: rgba(245, 158, 11, 0.12);
-
-  --text-primary: #fffbeb;
-  --text-secondary: #e2c48d;
-  --text-muted: #c2a468;
-
-  --accent: #f59e0b;
-  --accent-light: #fbbf24;
-  --accent-rgb: 245, 158, 11;
-  --accent-hover: #d97706;
-  --accent-soft: rgba(245, 158, 11, 0.15);
-  --accent-contrast: #000000;
-
-  --accent-2: #ef4444;
-  --accent-2-light: #f87171;
-  --accent-2-rgb: 239, 68, 68;
-  --accent-2-hover: #dc2626;
-
-  --border-color: rgba(245, 158, 11, 0.14);
-  --border-hover: rgba(245, 158, 11, 0.35);
-  --border-light: rgba(255, 255, 255, 0.07);
-
-  --nav-active-bg: rgba(245, 158, 11, 0.14);
-  --nav-active-text: #fbbf24;
-  --scrollbar-thumb: #453213;
-  --shadow-card: 0 10px 30px -10px rgba(245, 158, 11, 0.2);
-
-  --orb-1: rgba(245, 158, 11, 0.18);
-  --orb-2: rgba(239, 68, 68, 0.14);
-  --orb-3: rgba(217, 119, 6, 0.12);
-
-  --slate-50-rgb: 255 251 235;
-  --slate-100-rgb: 254 243 199;
-  --slate-200-rgb: 255 251 235;
-  --slate-300-rgb: 226 196 141;
-  --slate-400-rgb: 194 164 104;
-  --slate-500-rgb: 165 130 78;
-  --slate-600-rgb: 125 98 56;
-  --slate-700-rgb: 93 73 42;
-  --slate-800-rgb: 51 39 15;
-  --slate-900-rgb: 31 22 10;
-  --slate-950-rgb: 16 11 5;
-
-  --sky-50-rgb: 255 251 235;
-  --sky-100-rgb: 254 243 199;
-  --sky-400-rgb: 251 191 36;
-  --sky-500-rgb: 245 158 11;
-  --sky-600-rgb: 217 119 6;
-
-  --indigo-400-rgb: 252 165 165;
-  --indigo-500-rgb: 239 68 68;
-  --indigo-600-rgb: 220 38 38;
-}
-
-/* ----- THEME 5: FOREST - "Emerald Dusk" ----- */
-[data-theme='forest'] {
-  --bg-body: #05100c;
-  --bg-sidebar: rgba(8, 24, 18, 0.85);
-  --bg-card: #0d271e;
-  --bg-card-rgb: 13, 39, 30;
-  --bg-card-hover: #123428;
-  --bg-input: #081d16;
-  --bg-glass: rgba(13, 39, 30, 0.65);
-  --bg-badge: rgba(16, 185, 129, 0.12);
-
-  --text-primary: #ecfdf5;
-  --text-secondary: #a5e3cb;
-  --text-muted: #82bfa4;
-
-  --accent: #10b981;
-  --accent-light: #34d399;
-  --accent-rgb: 16, 185, 129;
-  --accent-hover: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.15);
-  --accent-contrast: #000000;
-
-  --accent-2: #06b6d4;
-  --accent-2-light: #22d3ee;
-  --accent-2-rgb: 6, 182, 212;
-  --accent-2-hover: #0891b2;
-
-  --border-color: rgba(16, 185, 129, 0.14);
-  --border-hover: rgba(16, 185, 129, 0.35);
-  --border-light: rgba(255, 255, 255, 0.07);
-
-  --nav-active-bg: rgba(16, 185, 129, 0.14);
-  --nav-active-text: #34d399;
-  --scrollbar-thumb: #174836;
-  --shadow-card: 0 10px 30px -10px rgba(16, 185, 129, 0.2);
-
-  --orb-1: rgba(16, 185, 129, 0.18);
-  --orb-2: rgba(6, 182, 212, 0.14);
-  --orb-3: rgba(5, 150, 105, 0.12);
-
-  --slate-50-rgb: 236 253 245;
-  --slate-100-rgb: 209 250 229;
-  --slate-200-rgb: 236 253 245;
-  --slate-300-rgb: 165 227 203;
-  --slate-400-rgb: 130 191 164;
-  --slate-500-rgb: 95 156 131;
-  --slate-600-rgb: 70 122 100;
-  --slate-700-rgb: 53 89 75;
-  --slate-800-rgb: 20 60 45;
-  --slate-900-rgb: 13 39 30;
-  --slate-950-rgb: 5 16 12;
-
-  --sky-50-rgb: 236 253 245;
-  --sky-100-rgb: 209 250 229;
-  --sky-400-rgb: 52 211 153;
-  --sky-500-rgb: 16 185 129;
-  --sky-600-rgb: 5 150 105;
-
-  --indigo-400-rgb: 34 211 238;
-  --indigo-500-rgb: 6 182 212;
-  --indigo-600-rgb: 8 145 178;
+  /* Tailwind indigo scale -> coffee secondary */
+  --indigo-400-rgb: 138 111 87;
+  --indigo-500-rgb: 118 90 67;
+  --indigo-600-rgb: 94 72 52;
 }

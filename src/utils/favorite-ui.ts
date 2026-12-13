@@ -10,8 +10,8 @@ export function syncFavoriteButtons(): void {
     if (!slug) return;
     const fav = favoriteService.isFavorite(slug);
     btn.setAttribute('aria-pressed', String(fav));
-    btn.classList.toggle('text-rose-500', fav);
-    btn.classList.toggle('text-slate-400', !fav);
+    btn.classList.toggle('text-[#b77945]', fav);
+    btn.classList.toggle('text-[#b8a892]', !fav);
     const icon = btn.querySelector('.fav-heart-icon');
     if (icon) {
       icon.setAttribute('fill', fav ? 'currentColor' : 'none');
