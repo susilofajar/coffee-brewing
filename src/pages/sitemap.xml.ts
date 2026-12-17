@@ -18,6 +18,15 @@ export const GET: APIRoute = () => {
     { path: '/guides', changefreq: 'monthly', priority: '0.8' },
     { path: '/panduan', changefreq: 'monthly', priority: '0.7' },
     { path: '/favorites', changefreq: 'monthly', priority: '0.4' },
+    { path: '/tentang', changefreq: 'monthly', priority: '0.5' },
+    { path: '/privacy', changefreq: 'monthly', priority: '0.3' },
+    { path: '/terms', changefreq: 'monthly', priority: '0.3' },
+    { path: '/about', changefreq: 'monthly', priority: '0.5' },
+    { path: '/privacy', changefreq: 'monthly', priority: '0.3' },
+    { path: '/terms', changefreq: 'monthly', priority: '0.3' },
+    { path: '/about', changefreq: 'monthly', priority: '0.5' },
+    { path: '/privacy', changefreq: 'monthly', priority: '0.3' },
+    { path: '/terms', changefreq: 'monthly', priority: '0.3' },
   ];
 
   const recipePages: SitemapEntry[] = recipes.map((r) => ({

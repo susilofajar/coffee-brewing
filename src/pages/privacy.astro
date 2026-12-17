@@ -1,0 +1,73 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { APP_CONFIG } from '../config/app.config';
+---
+
+<AppLayout
+  title="Kebijakan Privasi"
+  description="Kebijakan privasi Coffee Brewing Lab terkait penyimpanan lokal, cookie, dan layanan iklan Google AdSense."
+>
+  <article class="max-w-3xl mx-auto space-y-6 text-sm leading-relaxed text-[#493426]">
+    <header class="space-y-2 border-b border-[#e5ded2] pb-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#b77945]">Legal &amp; Privasi</p>
+      <h1 class="font-display text-3xl font-bold text-[#29251f]">Kebijakan Privasi</h1>
+      <p class="text-xs text-[#766f66]">Terakhir diperbarui: Desember 2026 • {APP_CONFIG.url}</p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">1. Informasi yang Kami Simpan</h2>
+      <p>
+        {APP_CONFIG.name} adalah aplikasi web kalkulator seduh kopi yang berjalan di sisi klien (browser).
+        Kami tidak meminta pendaftaran akun maupun mengumpulkan data pribadi seperti nama, alamat email, atau kata sandi secara langsung.
+      </p>
+      <p>
+        Preferensi tampilan dan daftar resep favorit Anda disimpan secara lokal di perangkat Anda menggunakan
+        <code class="px-1.5 py-0.5 rounded bg-[#efe9de] text-xs">localStorage</code> browser dan tidak dikirim ke server kami.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">2. Cookie &amp; Google AdSense</h2>
+      <p>
+        Situs ini bekerja sama dengan layanan periklanan pihak ketiga, termasuk <strong>Google AdSense</strong>, untuk menayangkan iklan yang relevan.
+        Vendor pihak ketiga seperti Google menggunakan cookie untuk menayangkan iklan berdasarkan kunjungan Anda sebelumnya ke situs ini atau situs lain di internet.
+      </p>
+      <p>
+        Anda dapat menonaktifkan iklan yang dipersonalisasi kapan saja melalui halaman{' '}
+        <a
+          href="https://adssettings.google.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#b77945] underline hover:text-[#9a6132]"
+        >
+          Google Ads Settings
+        </a>{' '}
+        atau melalui pengaturan cookie pada browser Anda.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">3. Tautan Eksternal</h2>
+      <p>
+        Situs ini memuat tautan ke situs ekosistem lain milik pengembang (seperti{' '}
+        <a href={APP_CONFIG.portfolioUrl} class="text-[#b77945] underline hover:text-[#9a6132]">
+          susilofajar.my.id
+        </a>{' '}
+        dan{' '}
+        <a href={APP_CONFIG.qrGeneratorUrl} class="text-[#b77945] underline hover:text-[#9a6132]">
+          qr.susilofajar.my.id
+        </a>
+        ) serta GitHub. Kami tidak bertanggung jawab atas kebijakan privasi situs eksternal di luar kendali kami.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">4. Kontak</h2>
+      <p>
+        Jika Anda memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi kami melalui halaman{' '}
+        <a href="/about" class="text-[#b77945] underline hover:text-[#9a6132]">Tentang &amp; Kontak</a>{' '}
+        atau tombol masukan di bagian bawah halaman.
+      </p>
+    </section>
+  </article>
+</AppLayout>

@@ -25,6 +25,9 @@ const {
   structuredData,
 } = Astro.props;
 
+const adsensePublisherId = APP_CONFIG.adsensePublisherId.trim();
+const isAdsenseEnabled = adsensePublisherId.startsWith('ca-pub-');
+
 const fullTitle = title === APP_CONFIG.name ? title : `${title} • ${APP_CONFIG.name}`;
 const canonicalUrl = new URL(canonicalPath, APP_CONFIG.url).toString();
 const jsonLdPayloads = structuredData
@@ -39,12 +42,16 @@ const jsonLdPayloads = structuredData
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="author" content="Susilo Fajar" />
+    <meta name="author" content="Susilo Mawahibul Fajar" />
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#f7f4ed" />
+    {isAdsenseEnabled && <meta name="google-adsense-account" content={adsensePublisherId} />}
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,6 +60,7 @@ const jsonLdPayloads = structuredData
       rel="stylesheet"
     />
 
+    <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={APP_CONFIG.name} />
     <meta property="og:locale" content="id_ID" />
@@ -62,19 +70,28 @@ const jsonLdPayloads = structuredData
     <meta property="og:image" content={`${APP_CONFIG.url}/images/brand/logo-hitam.png`} />
     <meta property="og:image:alt" content={fullTitle} />
 
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${APP_CONFIG.url}/images/brand/logo-hitam.png`} />
-
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>{fullTitle}</title>
+    <meta name="twitter:image:alt" content={fullTitle} />
 
     {
       jsonLdPayloads.map((payload) => (
         <script is:inline type="application/ld+json" set:html={JSON.stringify(payload)} />
       ))
+    }
+
+    {
+      isAdsenseEnabled && (
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsensePublisherId}`}
+          crossorigin="anonymous"
+        />
+      )
     }
   </head>
 

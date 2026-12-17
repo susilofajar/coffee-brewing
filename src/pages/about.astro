@@ -1,0 +1,51 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { APP_CONFIG } from '../config/app.config';
+---
+
+<AppLayout
+  title="Tentang"
+  description="Tentang Coffee Brewing Lab — platform eksplorasi metode seduh kopi dan kalkulator rasio oleh Susilo Mawahibul Fajar."
+>
+  <article class="max-w-3xl mx-auto space-y-6 text-sm leading-relaxed text-[#493426]">
+    <header class="space-y-2 border-b border-[#e5ded2] pb-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#b77945]">Informasi Situs</p>
+      <h1 class="font-display text-3xl font-bold text-[#29251f]">Tentang {APP_CONFIG.name}</h1>
+      <p class="text-xs text-[#766f66]">Dikembangkan oleh Susilo Mawahibul Fajar</p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">Tujuan Platform</h2>
+      <p>
+        {APP_CONFIG.name} ({APP_CONFIG.shortName}) dibuat untuk membantu penikmat kopi maupun barista rumahan menghitung rasio kopi dan air secara akurat,
+        memahami teknik pour-over seperti V60, Japanese Iced Coffee, Cold Brew, hingga kopi tubruk, serta memandu proses seduh melalui timer interaktif.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">Pengembang &amp; Kontak</h2>
+      <p>
+        Platform ini dikelola oleh <strong>Susilo Mawahibul Fajar</strong> sebagai bagian dari ekosistem web{' '}
+        <a
+          href={APP_CONFIG.portfolioUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#b77945] underline hover:text-[#9a6132]"
+        >
+          susilofajar.my.id
+        </a>.
+      </p>
+      <p>
+        Untuk saran resep, laporan bug, atau pertanyaan kerja sama, Anda dapat mengunjungi halaman portofolio pengembang atau mengirimkan masukan melalui{' '}
+        <a
+          href={APP_CONFIG.githubIssuesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#b77945] underline hover:text-[#9a6132]"
+        >
+          GitHub Issues
+        </a>.
+      </p>
+    </section>
+  </article>
+</AppLayout>

@@ -6,6 +6,7 @@ export const APP_CONFIG = {
   portfolioUrl: 'https://susilofajar.my.id',
   qrGeneratorUrl: 'https://qr.susilofajar.my.id',
   githubIssuesUrl: 'https://github.com/susilofajar/coffee-brewing/issues/new',
+  adsensePublisherId: 'ca-pub-6400572414633886',
   defaultTheme: 'dark' as const,
   themes: [
     { id: 'dark', label: 'Neon Violet' },

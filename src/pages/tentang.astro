@@ -1,0 +1,78 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { APP_CONFIG } from '../config/app.config';
+---
+
+<AppLayout
+  title="Tentang & Kontak"
+  description="Informasi mengenai Coffee Brewing Lab (kopi.susilofajar.my.id), tujuan pengembangan, dan cara menghubungi pengembang."
+  canonicalPath="/tentang"
+>
+  <section class="max-w-3xl mx-auto space-y-8 py-4">
+    <header class="space-y-3 border-b border-[#e5ded2] pb-6">
+      <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#b77945]">Informasi Situs</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#29251f]">Tentang {APP_CONFIG.name}</h1>
+      <p class="text-sm text-[#766f66]">
+        Platform eksplorasi metode seduh kopi, kalkulator rasio presisi, dan timer seduh interaktif.
+      </p>
+    </header>
+
+    <div class="space-y-6 text-sm leading-relaxed text-[#493426]">
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Apa itu {APP_CONFIG.name}?</h2>
+        <p>
+          {APP_CONFIG.name} (<strong>{APP_CONFIG.shortName}</strong>) dibuat untuk membantu penikmat kopi rumahan maupun barista mengeksplorasi berbagai metode seduh manual—mulai dari V60, Kalita Wave, Japanese Iced Coffee, Cold Brew, hingga Kopi Tubruk—dengan perhitungan air, es, dan timeline tuang yang jelas.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Pengembang</h2>
+        <p>
+          Dikembangkan oleh <strong>Susilo Mawahibul Fajar</strong> sebagai bagian dari ekosistem aplikasi web di{' '}
+          <a
+            href={APP_CONFIG.portfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#9a6132] underline hover:text-[#493426]"
+          >
+            susilofajar.my.id
+          </a>.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Kontak &amp; Masukan</h2>
+        <p>
+          Jika Anda menemukan kendala teknis, ingin mengusulkan resep baru, atau memiliki pertanyaan terkait situs ini, Anda dapat:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>
+            Mengirim masukan melalui tombol <strong>Usul / Laporkan Bug</strong> di bagian footer.
+          </li>
+          <li>
+            Membuka laporan di{' '}
+            <a
+              href={APP_CONFIG.githubIssuesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#9a6132] underline hover:text-[#493426]"
+            >
+              GitHub Issues
+            </a>.
+          </li>
+          <li>
+            Mengunjungi halaman portofolio utama di{' '}
+            <a
+              href={APP_CONFIG.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#9a6132] underline hover:text-[#493426]"
+            >
+              susilofajar.my.id
+            </a>.
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</AppLayout>

@@ -1,0 +1,49 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { APP_CONFIG } from '../config/app.config';
+---
+
+<AppLayout
+  title="Syarat & Ketentuan"
+  description="Syarat dan ketentuan penggunaan platform kalkulator seduh kopi Coffee Brewing Lab."
+>
+  <article class="max-w-3xl mx-auto space-y-6 text-sm leading-relaxed text-[#493426]">
+    <header class="space-y-2 border-b border-[#e5ded2] pb-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#b77945]">Legal</p>
+      <h1 class="font-display text-3xl font-bold text-[#29251f]">Syarat &amp; Ketentuan</h1>
+      <p class="text-xs text-[#766f66]">Terakhir diperbarui: Desember 2026 • {APP_CONFIG.url}</p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">1. Penggunaan Layanan</h2>
+      <p>
+        Dengan mengakses dan menggunakan {APP_CONFIG.name}, Anda menyetujui untuk menggunakan kalkulator resep,
+        panduan penyeduhan, dan timer seduh kopi secara wajar untuk keperluan pribadi maupun edukasi.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">2. Akurasi Resep &amp; Informasi</h2>
+      <p>
+        Seluruh rasio kopi, suhu air, ukuran gilingan, dan waktu seduh yang ditampilkan bersifat referensi dan dapat disesuaikan
+        dengan karakteristik biji kopi, alat seduh, serta selera masing-masing pengguna.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">3. Hak Kekayaan Intelektual</h2>
+      <p>
+        Teks panduan, struktur antarmuka, dan materi orisinal di {APP_CONFIG.name} merupakan karya pengembang.
+        Penggunaan ulang konten secara komersial dalam jumlah besar tanpa izin tertulis tidak diperkenankan.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">4. Perubahan Ketentuan</h2>
+      <p>
+        Ketentuan ini dapat diperbarui sewaktu-waktu tanpa pemberitahuan sebelumnya guna menyesuaikan fitur baru maupun
+        kepatuhan terhadap layanan pihak ketiga.
+      </p>
+    </section>
+  </article>
+</AppLayout>
