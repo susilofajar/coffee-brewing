@@ -47,17 +47,15 @@ import { APP_CONFIG } from '../config/app.config';
         </p>
         <ul class="list-disc pl-5 space-y-1.5">
           <li>
-            Mengirim masukan melalui tombol <strong>Usul / Laporkan Bug</strong> di bagian footer.
+            Mengirim masukan langsung melalui tombol <strong>Kirim Masukan</strong> di bagian footer.
           </li>
           <li>
-            Membuka laporan di{' '}
+            Mengirim email ke{' '}
             <a
-              href={APP_CONFIG.githubIssuesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${APP_CONFIG.feedbackEmail}`}
               class="text-[#9a6132] underline hover:text-[#493426]"
             >
-              GitHub Issues
+              {APP_CONFIG.feedbackEmail}
             </a>.
           </li>
           <li>

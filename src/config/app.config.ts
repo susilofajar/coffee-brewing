@@ -5,6 +5,7 @@ export const APP_CONFIG = {
   url: 'https://kopi.susilofajar.my.id',
   portfolioUrl: 'https://susilofajar.my.id',
   qrGeneratorUrl: 'https://qr.susilofajar.my.id',
+  feedbackEmail: 'susilofajar220@gmail.com',
   githubIssuesUrl: 'https://github.com/susilofajar/coffee-brewing/issues/new',
   adsensePublisherId: 'ca-pub-6400572414633886',
   defaultTheme: 'dark' as const,

@@ -84,7 +84,7 @@ import Icon from '../common/Icon.astro';
       </div>
 
       <p id="fb-offline-note" class="hidden text-xs text-[#9a6132]">
-        Anda sedang offline. Pengiriman ke GitHub Issues membutuhkan koneksi internet.
+        Anda sedang offline. Pengiriman email membutuhkan koneksi internet.
       </p>
 
       <div class="flex items-center justify-end gap-2 pt-2">
@@ -97,10 +97,10 @@ import Icon from '../common/Icon.astro';
         </button>
         <button
           type="submit"
-          data-github-url={APP_CONFIG.githubIssuesUrl}
+          data-feedback-email={APP_CONFIG.feedbackEmail}
           class="btn-primary touch-target px-4 py-2.5 text-xs"
         >
-          Kirim via GitHub Issues
+          Kirim ke Gmail
         </button>
       </div>
     </form>

@@ -206,22 +206,22 @@ const jsonLdPayloads = structuredData
         const descEl = document.getElementById('fb-desc') as HTMLTextAreaElement | null;
         const emailEl = document.getElementById('fb-email') as HTMLInputElement | null;
         const submitBtn = feedbackForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
-        const baseUrl = submitBtn?.dataset.githubUrl || 'https://github.com/susilofajar/coffee-brewing-lab/issues/new';
+        const feedbackEmail = submitBtn?.dataset.feedbackEmail || 'susilofajar220@gmail.com';
 
-        const issueTitle = `[${typeEl?.value || 'Feedback'}] ${titleEl?.value.trim() || ''}`;
+        const subject = `[Kopi.Lab - ${typeEl?.value || 'Feedback'}] ${titleEl?.value.trim() || ''}`;
         const bodyLines = [
           descEl?.value.trim() || '',
           '',
           '---',
           `Browser: ${navigator.userAgent}`,
-          `Resolution: ${window.innerWidth}x${window.innerHeight}`,
-          `Timestamp: ${new Date().toISOString()}`,
-          emailEl?.value.trim() ? `Contact: ${emailEl.value.trim()}` : '',
+          `Resolusi: ${window.innerWidth}x${window.innerHeight}`,
+          `Waktu: ${new Date().toISOString()}`,
+          emailEl?.value.trim() ? `Email Pengirim: ${emailEl.value.trim()}` : '',
         ].filter(Boolean);
 
-        const targetUrl = `${baseUrl}?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-        window.open(targetUrl, '_blank', 'noopener,noreferrer');
-        showToast('Terima kasih atas feedback Anda! Membuka GitHub Issues...');
+        const mailtoUrl = `mailto:${feedbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+        window.location.href = mailtoUrl;
+        showToast('Membuka aplikasi email untuk mengirim masukan...');
         feedbackForm.reset();
         closeFeedbackModal();
       });
