@@ -8,6 +8,11 @@ export const APP_CONFIG = {
   feedbackEmail: 'susilofajar220@gmail.com',
   githubIssuesUrl: 'https://github.com/susilofajar/coffee-brewing/issues/new',
   adsensePublisherId: 'ca-pub-6400572414633886',
+  adSlots: {
+    // Isi dengan ID slot unit iklan resmi dari dashboard AdSense setelah disetujui
+    recipeSummary: '',
+    articleBottom: '',
+  },
   defaultTheme: 'dark' as const,
   themes: [
     { id: 'dark', label: 'Neon Violet' },

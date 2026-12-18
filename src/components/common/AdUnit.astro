@@ -1,0 +1,39 @@
+---
+import { APP_CONFIG } from '../../config/app.config';
+
+interface Props {
+  slot?: string;
+  format?: 'auto' | 'fluid' | 'rectangle' | 'horizontal';
+  className?: string;
+}
+
+const { slot = '', format = 'auto', className = '' } = Astro.props;
+const publisherId = (
+  import.meta.env.PUBLIC_ADSENSE_ID ||
+  APP_CONFIG.adsensePublisherId ||
+  ''
+).trim();
+const cleanSlot = slot.trim();
+const shouldRender = publisherId.startsWith('ca-pub-') && cleanSlot.length > 0;
+---
+
+{
+  shouldRender && (
+    <aside
+      aria-label="Iklan"
+      class={`my-8 py-2 flex justify-center overflow-hidden ${className}`.trim()}
+    >
+      <ins
+        class="adsbygoogle block w-full"
+        style="display:block"
+        data-ad-client={publisherId}
+        data-ad-slot={cleanSlot}
+        data-ad-format={format}
+        data-full-width-responsive="true"
+      />
+      <script is:inline>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </aside>
+  )
+}

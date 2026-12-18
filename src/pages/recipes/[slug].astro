@@ -1,6 +1,8 @@
 ---
 import AppLayout from '../../layouts/AppLayout.astro';
 import Icon from '../../components/common/Icon.astro';
+import AdUnit from '../../components/common/AdUnit.astro';
+import { APP_CONFIG } from '../../config/app.config';
 import { recipeService } from '../../services/recipe.service';
 import { calculateBrew } from '../../engine/calculator';
 import { formatAmount, formatDuration, formatDurationHuman } from '../../utils/formatting';
@@ -566,6 +568,62 @@ const recipeStructuredData = {
       </section>
     </aside>
   </div>
+
+  <!-- Slot Iklan 1: Di bawah ringkasan resep & kalkulator, sebelum artikel edukasi -->
+  <AdUnit slot={APP_CONFIG.adSlots.recipeSummary} />
+
+  <!-- Artikel Edukasi Naratif (Static SSR untuk kualitas konten & SEO) -->
+  <article class="card-surface p-6 sm:p-8 mt-8 space-y-6 text-sm leading-relaxed text-[#493426]">
+    <header class="border-b border-[#e5ded2] pb-5 space-y-2">
+      <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#b77945]">Panduan Mendalam</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#29251f]">
+        Memahami Karakteristik &amp; Teknik Seduh {recipe.name}
+      </h2>
+      <p class="text-xs text-[#766f66]">
+        Referensi ekstraksi, profil rasa, ukuran gilingan ({recipe.grindSize}), suhu air ({recipe.temperature}°C), dan solusi kalibrasi untuk metode {recipe.method}.
+      </p>
+    </header>
+
+    <section class="space-y-2">
+      <h3 class="text-base font-semibold text-[#29251f]">1. Profil Rasa &amp; Karakteristik {recipe.name}</h3>
+      <p>
+        Metode <strong>{recipe.name}</strong> menggunakan pendekatan <em>{recipe.method}</em> yang dirancang untuk menonjolkan keseimbangan antara tingkat kemanisan alami biji kopi, keasaman yang bersih, dan tekstur tubuh (<em>body</em>) yang terukur. Dengan dosis standar <strong>{formatAmount(initialCalc.coffeeDoseG)} gram</strong> kopi dan total target cairan <strong>{Math.round(initialCalc.water.targetTotalMl)} ml</strong> pada rasio awal <strong>1:{defaultRatio}</strong>, hasil seduhan memberikan kejernihan rasa yang memungkinkan karakter asal biji kopi (<em>origin</em>) maupun profil sangrai terbaca dengan jelas di setiap tegukan.
+      </p>
+      <p>
+        Untuk biji kopi dengan profil sangrai <em>light</em> hingga <em>medium</em>, metode ini membantu mempertahankan aroma floral, buah-buahan, serta <em>aftertaste</em> yang manis. Sementara pada biji kopi <em>medium-dark</em> atau profil klasik, pengaturan rasio dan suhu yang tepat akan menonjolkan rasa cokelat, karamel, dan kacang panggang tanpa meninggalkan kesan pahit yang berlebihan di langit-langit mulut.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h3 class="text-base font-semibold text-[#29251f]">2. Ukuran Gilingan ({recipe.grindSize}) &amp; Peran Suhu Air ({recipe.temperature}°C)</h3>
+      <p>
+        Ukuran gilingan merupakan variabel utama yang menentukan luas permukaan kontak antara bubuk kopi dan air. Pada resep {recipe.name}, gilingan yang disarankan adalah <strong>{recipe.grindSize}</strong>. Jika partikel kopi terlalu halus, air akan mengalir lebih lambat dan meningkatkan risiko ekstraksi berlebih; sebaliknya, gilingan yang terlalu kasar membuat air melewati ampas terlalu cepat sehingga senyawa gula dan aromatik belum terekstrak optimal.
+      </p>
+      <p>
+        Suhu air ideal berada di kisaran <strong>{recipe.temperature}°C</strong>. Air bersuhu lebih tinggi mempercepat kelarutan senyawa kopi, sangat cocok untuk biji sangrai terang (<em>light roast</em>) yang lebih padat. Untuk biji sangrai gelap (<em>dark roast</em>) yang lebih berpori, menurunkan suhu sekitar 2–3°C membantu menjaga rasa tetap manis dan mencegah rasa gosong terekstrak terlalu cepat. Gunakan air dengan kandungan mineral seimbang (tidak terlalu sadah dan bebas bau kaporit) agar profil rasa tidak tertutup.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h3 class="text-base font-semibold text-[#29251f]">3. Mengatasi Kesalahan Seduh: Under-Extraction vs Over-Extraction</h3>
+      <p>
+        Jika hasil seduhan {recipe.name} terasa <strong>terlalu asam tajam, encer, hambar, atau cepat selesai</strong> sebelum target waktu <strong>{formatDurationHuman(initialCalc.totalDurationSec)}</strong>, besar kemungkinan terjadi <em>under-extraction</em>. Untuk memperbaikinya, cobalah menggiling kopi sedikit lebih halus (1–2 klik pada grinder), menaikkan suhu air sebesar 1–2°C, atau memastikan tahap <em>blooming</em> membasahi seluruh bubuk kopi secara merata agar tidak ada bagian yang kering.
+      </p>
+      <p>
+        Sebaliknya, apabila kopi terasa <strong>pahit pekat, sepat (<em>astringent</em>), kering di lidah, atau waktu seduh molor jauh</strong> melewati target durasi, hal tersebut menandakan <em>over-extraction</em>. Solusinya adalah mengkasarkan ukuran gilingan secara bertahap, sedikit menurunkan suhu air, atau mengurangi agitasi (adukan/putaran tuangan) agar partikel halus (<em>fines</em>) tidak menyumbat aliran air.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h3 class="text-base font-semibold text-[#29251f]">4. Tips Konsistensi &amp; Penyajian</h3>
+      <p>
+        Selalu bilas kertas saring (jika menggunakan filter kertas) dan hangatkan wadah saji sebelum mulai menyeduh agar suhu ekstraksi tetap stabil sejak detik pertama. Catat setiap perubahan kecil pada rasio, ukuran gilingan, maupun waktu tuang menggunakan kalkulator dan timer di atas, sehingga Anda dapat mereplikasi seduhan terbaik dengan konsisten setiap hari.
+      </p>
+    </section>
+  </article>
+
+  <!-- Slot Iklan 2: Di bagian bawah artikel panduan sebelum footer -->
+  <AdUnit slot={APP_CONFIG.adSlots.articleBottom} />
 
 <script>
   import { calculateBrew, RecipeCalculationError } from '../../engine/calculator';

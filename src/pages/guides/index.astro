@@ -1,6 +1,8 @@
 ---
 import AppLayout from '../../layouts/AppLayout.astro';
 import Icon from '../../components/common/Icon.astro';
+import AdUnit from '../../components/common/AdUnit.astro';
+import { APP_CONFIG } from '../../config/app.config';
 import { recipeService } from '../../services/recipe.service';
 
 const guides = recipeService.getAllGuides().map((guide) => ({
@@ -158,6 +160,21 @@ const guidesStructuredData = {
       }
     </div>
   </div>
+
+  <!-- Ringkasan Kalibrasi & Diagnosa Rasa (Static SSR Content) -->
+  <section class="card-surface p-6 sm:p-8 mt-10 space-y-4 text-sm leading-relaxed text-[#493426]">
+    <h2 class="font-display text-2xl font-semibold text-[#29251f]">
+      Panduan Cepat Kalibrasi Rasa (Dialing-In Kopi)
+    </h2>
+    <p>
+      Mendapatkan secangkir kopi yang seimbang tidak harus rumit. Kunci utama dari setiap metode penyeduhan—baik pour-over seperti V60 dan Kalita Wave, imersi seperti French Press dan AeroPress, maupun seduhan dingin seperti Japanese Iced Coffee dan Cold Brew—terletak pada bagaimana Anda menyeimbangkan tiga variabel utama: <strong>ukuran gilingan</strong>, <strong>rasio kopi terhadap air</strong>, dan <strong>suhu serta waktu kontak</strong>.
+    </p>
+    <p>
+      Saat mencicipi hasil seduhan pertama dari biji kopi baru, evaluasi rasa berdasarkan urutan ekstraksi: senyawa asam dan buah-buahan larut paling awal, disusul gula karamel yang memberi rasa manis, lalu senyawa pahit di akhir ekstraksi. Bila cangkir terasa asam menyengat dan tipis (<em>under-extracted</em>), haluskan gilingan atau perpanjang waktu kontak. Sebaliknya, bila terasa pahit kering dan sepat (<em>over-extracted</em>), kasarkan gilingan atau turunkan suhu air 2°C. Lakukan perubahan <strong>satu variabel saja</strong> setiap kali menyeduh agar Anda bisa melacak dampak perubahannya secara akurat.
+    </p>
+  </section>
+
+  <AdUnit slot={APP_CONFIG.adSlots.articleBottom} />
 
 <script>
   const catButtons = document.querySelectorAll<HTMLButtonElement>('.guide-cat-btn');

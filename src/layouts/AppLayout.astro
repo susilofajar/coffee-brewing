@@ -163,7 +163,9 @@ const jsonLdPayloads = structuredData
       const fbOfflineNote = document.getElementById('fb-offline-note');
 
       function syncOnlineStatus() {
-        const offline = !navigator.onLine;
+        const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+        const isBot = /bot|crawl|spider|googlebot|bingbot|slurp|duckduckbot|baiduspider|yandex/i.test(ua);
+        const offline = !isBot && typeof navigator !== 'undefined' && navigator.onLine === false;
         offlineIndicator?.classList.toggle('hidden', !offline);
         offlineIndicator?.classList.toggle('inline-flex', offline);
         offlineBanner?.classList.toggle('hidden', !offline);
