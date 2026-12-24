@@ -5,44 +5,66 @@ import { APP_CONFIG } from '../config/app.config';
 
 <AppLayout
   title="Syarat & Ketentuan"
-  description="Syarat dan ketentuan penggunaan platform kalkulator seduh kopi Coffee Brewing Lab."
+  description="Syarat dan ketentuan penggunaan platform kalkulator dan panduan seduh kopi Coffee Brewing Lab."
+  canonicalPath="/terms"
 >
   <article class="max-w-3xl mx-auto space-y-6 text-sm leading-relaxed text-[#493426]">
     <header class="space-y-2 border-b border-[#e5ded2] pb-5">
-      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#b77945]">Legal</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#b77945]">Legal &amp; Ketentuan</p>
       <h1 class="font-display text-3xl font-bold text-[#29251f]">Syarat &amp; Ketentuan</h1>
-      <p class="text-xs text-[#766f66]">Terakhir diperbarui: Desember 2026 • {APP_CONFIG.url}</p>
+      <p class="text-xs text-[#766f66]">Terakhir diperbarui: 24 Desember 2026 &bull; {APP_CONFIG.name}</p>
     </header>
 
     <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">1. Penggunaan Layanan</h2>
+      <h2 class="text-lg font-semibold text-[#29251f]">1. Penerimaan &amp; Ruang Lingkup Layanan</h2>
       <p>
-        Dengan mengakses dan menggunakan {APP_CONFIG.name}, Anda menyetujui untuk menggunakan kalkulator resep,
-        panduan penyeduhan, dan timer seduh kopi secara wajar untuk keperluan pribadi maupun edukasi.
+        Dengan mengakses dan menggunakan <strong>{APP_CONFIG.name}</strong>, Anda menyatakan menyetujui Syarat &amp; Ketentuan ini serta{' '}
+        <a href="/privacy" class="text-[#b77945] underline hover:text-[#9a6132]">Kebijakan Privasi</a> kami.
+        Layanan ini disediakan secara gratis untuk tujuan edukasi, referensi penyeduhan kopi, dan penggunaan kalkulator rasio secara wajar.
       </p>
     </section>
 
     <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">2. Akurasi Resep &amp; Informasi</h2>
+      <h2 class="text-lg font-semibold text-[#29251f]">2. Sifat Referensi &amp; Akurasi Resep</h2>
       <p>
-        Seluruh rasio kopi, suhu air, ukuran gilingan, dan waktu seduh yang ditampilkan bersifat referensi dan dapat disesuaikan
-        dengan karakteristik biji kopi, alat seduh, serta selera masing-masing pengguna.
+        Seluruh parameter resep—termasuk rasio kopi terhadap air, suhu penyeduhan, ukuran gilingan, dan durasi ekstraksi—disajikan sebagai panduan referensi.
+        Hasil akhir di cangkir dapat bervariasi bergantung pada jenis biji kopi, tingkat sangrai (<em>roast profile</em>), kualitas air, jenis penggiling (<em>grinder</em>), serta peralatan yang digunakan.
       </p>
     </section>
 
     <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">3. Hak Kekayaan Intelektual</h2>
+      <h2 class="text-lg font-semibold text-[#29251f]">3. Penggunaan Wajar &amp; Batasan Tanggung Jawab</h2>
       <p>
-        Teks panduan, struktur antarmuka, dan materi orisinal di {APP_CONFIG.name} merupakan karya pengembang.
-        Penggunaan ulang konten secara komersial dalam jumlah besar tanpa izin tertulis tidak diperkenankan.
+        Pengguna diharapkan menggunakan alat bantu kalkulator dan timer secara bertanggung jawab, termasuk memperhatikan keselamatan saat menangani air panas maupun peralatan seduh bertekanan (seperti Moka Pot atau AeroPress).
+        Pengelola tidak bertanggung jawab atas kerugian langsung maupun tidak langsung yang timbul dari penggunaan informasi pada situs ini.
       </p>
     </section>
 
     <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">4. Perubahan Ketentuan</h2>
+      <h2 class="text-lg font-semibold text-[#29251f]">4. Hak Kekayaan Intelektual</h2>
       <p>
-        Ketentuan ini dapat diperbarui sewaktu-waktu tanpa pemberitahuan sebelumnya guna menyesuaikan fitur baru maupun
-        kepatuhan terhadap layanan pihak ketiga.
+        Teks panduan, struktur antarmuka, kode sumber aplikasi, dan materi editorial orisinal di {APP_CONFIG.name} merupakan karya pengembang.
+        Penggandaan, distribusi ulang secara massal, atau pemanfaatan konten secara komersial tanpa izin tertulis dari pengelola tidak diperkenankan.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">5. Ketersediaan Layanan &amp; Mode Offline</h2>
+      <p>
+        Kami berupaya menjaga agar situs selalu dapat diakses dengan baik, baik secara daring maupun melalui fitur cache offline (PWA). Namun, kami tidak menjamin layanan bebas dari gangguan teknis atau pemeliharaan berkala.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">6. Perubahan Ketentuan &amp; Kontak</h2>
+      <p>
+        Ketentuan ini dapat diperbarui sewaktu-waktu untuk menyesuaikan fitur baru maupun kepatuhan terhadap kebijakan pihak ketiga.
+        Pertanyaan mengenai ketentuan ini dapat disampaikan melalui halaman{' '}
+        <a href="/tentang" class="text-[#b77945] underline hover:text-[#9a6132]">Tentang &amp; Kontak</a>{' '}
+        atau email ke{' '}
+        <a href={`mailto:${APP_CONFIG.feedbackEmail}`} class="text-[#b77945] underline hover:text-[#9a6132]">
+          {APP_CONFIG.feedbackEmail}
+        </a>.
       </p>
     </section>
   </article>

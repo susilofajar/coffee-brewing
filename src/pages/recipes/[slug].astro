@@ -87,6 +87,7 @@ const recipeStructuredData = {
 <AppLayout
   title={recipe.name}
   description={recipe.description}
+  canonicalPath={`/recipes/${recipe.slug}`}
   ogType="article"
   keywords={`${recipe.name}, ${recipe.method}, resep ${recipe.name}, kalkulator ${recipe.method}, rasio kopi`}
   structuredData={recipeStructuredData}

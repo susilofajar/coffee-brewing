@@ -5,77 +5,106 @@ import { APP_CONFIG } from '../config/app.config';
 
 <AppLayout
   title="Kebijakan Privasi"
-  description="Kebijakan privasi Coffee Brewing Lab terkait penyimpanan lokal, cookie, dan layanan iklan Google AdSense."
+  description="Kebijakan privasi resmi Coffee Brewing Lab terkait penyimpanan lokal browser, log server, cookie pihak ketiga, dan layanan Google AdSense."
+  canonicalPath="/privacy"
 >
   <article class="max-w-3xl mx-auto space-y-6 text-sm leading-relaxed text-[#493426]">
     <header class="space-y-2 border-b border-[#e5ded2] pb-5">
       <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#b77945]">Legal &amp; Privasi</p>
       <h1 class="font-display text-3xl font-bold text-[#29251f]">Kebijakan Privasi</h1>
-      <p class="text-xs text-[#766f66]">Terakhir diperbarui: Desember 2026 • {APP_CONFIG.url}</p>
+      <p class="text-xs text-[#766f66]">Terakhir diperbarui: 24 Desember 2026 &bull; {APP_CONFIG.name}</p>
     </header>
 
     <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">1. Informasi yang Kami Simpan</h2>
+      <h2 class="text-lg font-semibold text-[#29251f]">1. Komitmen Privasi &amp; Penyimpanan Lokal</h2>
       <p>
-        {APP_CONFIG.name} adalah aplikasi web kalkulator seduh kopi yang berjalan di sisi klien (browser).
-        Kami tidak meminta pendaftaran akun maupun mengumpulkan data pribadi seperti nama, alamat email, atau kata sandi secara langsung.
+        {APP_CONFIG.name} (<strong>{APP_CONFIG.shortName}</strong>) adalah aplikasi web kalkulator dan panduan seduh kopi yang beroperasi di sisi klien (peramban).
+        Kami tidak mewajibkan pendaftaran akun dan tidak mengumpulkan data identitas pribadi seperti nama lengkap, alamat email, atau kata sandi secara langsung di situs ini.
       </p>
       <p>
-        Preferensi tampilan dan daftar resep favorit Anda disimpan secara lokal di perangkat Anda menggunakan
-        <code class="px-1.5 py-0.5 rounded bg-[#efe9de] text-xs">localStorage</code> browser dan tidak dikirim ke server kami.
-      </p>
-    </section>
-
-    <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">2. Cookie &amp; Google AdSense</h2>
-      <p>
-        Situs ini bekerja sama dengan layanan periklanan pihak ketiga, termasuk <strong>Google AdSense</strong>, untuk menayangkan iklan yang relevan.
-        Vendor pihak ketiga, termasuk Google, menggunakan cookie (termasuk cookie DART atau cookie periklanan serupa) untuk menayangkan iklan berdasarkan kunjungan Anda sebelumnya ke situs ini atau situs web lainnya di internet.
-      </p>
-      <p>
-        Pengguna dapat memilih untuk menonaktifkan penggunaan cookie iklan yang dipersonalisasi kapan saja melalui halaman{' '}
-        <a
-          href="https://adssettings.google.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[#b77945] underline hover:text-[#9a6132]"
-        >
-          Google Ads Settings
-        </a>{' '}
-        atau menonaktifkan cookie vendor pihak ketiga melalui{' '}
-        <a
-          href="https://www.aboutads.info/choices/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[#b77945] underline hover:text-[#9a6132]"
-        >
-          aboutads.info
-        </a>{' '}
-        serta pengaturan privasi pada browser Anda.
+        Preferensi tampilan tema, daftar resep favorit, parameter dosis terakhir, serta riwayat sesi seduhan disimpan secara lokal pada perangkat Anda menggunakan
+        <code class="px-1.5 py-0.5 rounded bg-[#efe9de] text-xs">localStorage</code> browser dan tidak dikirimkan ke server pengelola.
       </p>
     </section>
 
     <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">3. Tautan Eksternal</h2>
+      <h2 class="text-lg font-semibold text-[#29251f]">2. Log Infrastruktur &amp; Keamanan</h2>
+      <p>
+        Seperti situs web modern pada umumnya, infrastruktur hosting (Vercel) dapat mencatat data teknis standar sementara pada log server, seperti jenis peramban, sistem operasi, waktu akses, halaman yang diminta, dan alamat IP secara terbatas untuk menjaga keandalan sistem, mitigasi serangan, serta diagnostik teknis.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">3. Cookie &amp; Layanan Periklanan Google AdSense</h2>
+      <p>
+        Situs ini dapat menggunakan layanan periklanan pihak ketiga dari <strong>Google AdSense</strong> serta perangkat analitik untuk mendukung operasional platform gratis ini.
+      </p>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>
+          Vendor pihak ketiga, termasuk Google, menggunakan cookie untuk menayangkan iklan berdasarkan kunjungan pengguna sebelumnya ke situs ini maupun situs lain di internet.
+        </li>
+        <li>
+          Penggunaan cookie periklanan oleh Google memungkinkan Google dan mitranya menayangkan iklan yang relevan kepada pengguna.
+        </li>
+        <li>
+          Anda dapat menonaktifkan iklan yang dipersonalisasi kapan saja melalui{' '}
+          <a
+            href="https://adssettings.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#b77945] underline hover:text-[#9a6132]"
+          >
+            Pengaturan Iklan Google
+          </a>{' '}
+          atau mengelola preferensi cookie vendor pihak ketiga melalui{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#b77945] underline hover:text-[#9a6132]"
+          >
+            aboutads.info
+          </a>{' '}
+          serta pengaturan privasi pada peramban Anda.
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">4. Fitur Kirim Masukan</h2>
+      <p>
+        Apabila Anda menggunakan tombol <strong>Kirim Masukan</strong>, formulir akan membuka aplikasi email bawaan perangkat Anda untuk mengirimkan pesan ke{' '}
+        <a href={`mailto:${APP_CONFIG.feedbackEmail}`} class="text-[#b77945] underline hover:text-[#9a6132]">
+          {APP_CONFIG.feedbackEmail}
+        </a>.
+        Informasi yang Anda kirimkan melalui email hanya digunakan untuk menanggapi laporan bug, saran resep, atau pertanyaan Anda dan tidak dibagikan kepada pihak ketiga untuk keperluan pemasaran.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-semibold text-[#29251f]">5. Tautan Eksternal</h2>
       <p>
         Situs ini memuat tautan ke situs ekosistem lain milik pengembang (seperti{' '}
-        <a href={APP_CONFIG.portfolioUrl} class="text-[#b77945] underline hover:text-[#9a6132]">
-          susilofajar.my.id
+        <a href={APP_CONFIG.portfolioUrl} target="_blank" rel="noopener noreferrer" class="text-[#b77945] underline hover:text-[#9a6132]">
+          Portofolio Susilo Mawahibul Fajar
         </a>{' '}
         dan{' '}
-        <a href={APP_CONFIG.qrGeneratorUrl} class="text-[#b77945] underline hover:text-[#9a6132]">
-          qr.susilofajar.my.id
+        <a href={APP_CONFIG.qrGeneratorUrl} target="_blank" rel="noopener noreferrer" class="text-[#b77945] underline hover:text-[#9a6132]">
+          QR.Generator
         </a>
-        ) serta GitHub. Kami tidak bertanggung jawab atas kebijakan privasi situs eksternal di luar kendali kami.
+        ) serta GitHub. Kebijakan privasi masing-masing situs eksternal berlaku saat Anda mengakses layanan tersebut.
       </p>
     </section>
 
     <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">4. Kontak</h2>
+      <h2 class="text-lg font-semibold text-[#29251f]">6. Perubahan Kebijakan &amp; Kontak</h2>
       <p>
-        Jika Anda memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi kami melalui halaman{' '}
-        <a href="/about" class="text-[#b77945] underline hover:text-[#9a6132]">Tentang &amp; Kontak</a>{' '}
-        atau tombol masukan di bagian bawah halaman.
+        Kebijakan Privasi ini dapat diperbarui sewaktu-waktu sesuai perkembangan layanan maupun ketentuan regulasi. Jika Anda memiliki pertanyaan terkait kebijakan ini, silakan kunjungi halaman{' '}
+        <a href="/tentang" class="text-[#b77945] underline hover:text-[#9a6132]">Tentang &amp; Kontak</a>{' '}
+        atau hubungi{' '}
+        <a href={`mailto:${APP_CONFIG.feedbackEmail}`} class="text-[#b77945] underline hover:text-[#9a6132]">
+          {APP_CONFIG.feedbackEmail}
+        </a>.
       </p>
     </section>
   </article>

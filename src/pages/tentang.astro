@@ -5,7 +5,7 @@ import { APP_CONFIG } from '../config/app.config';
 
 <AppLayout
   title="Tentang & Kontak"
-  description="Informasi mengenai Coffee Brewing Lab (kopi.susilofajar.my.id), tujuan pengembangan, dan cara menghubungi pengembang."
+  description="Informasi resmi mengenai Coffee Brewing Lab, metodologi kalkulator seduh, standar editorial resep, dan kontak pengembang."
   canonicalPath="/tentang"
 >
   <section class="max-w-3xl mx-auto space-y-8 py-4">
@@ -13,7 +13,7 @@ import { APP_CONFIG } from '../config/app.config';
       <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#b77945]">Informasi Situs</p>
       <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#29251f]">Tentang {APP_CONFIG.name}</h1>
       <p class="text-sm text-[#766f66]">
-        Platform eksplorasi metode seduh kopi, kalkulator rasio presisi, dan timer seduh interaktif.
+        Platform edukasi penyeduhan kopi, kalkulator rasio presisi, dan timer seduh interaktif berbasis web.
       </p>
     </header>
 
@@ -21,21 +21,38 @@ import { APP_CONFIG } from '../config/app.config';
       <section class="space-y-2">
         <h2 class="text-lg font-semibold text-[#29251f]">Apa itu {APP_CONFIG.name}?</h2>
         <p>
-          {APP_CONFIG.name} (<strong>{APP_CONFIG.shortName}</strong>) dibuat untuk membantu penikmat kopi rumahan maupun barista mengeksplorasi berbagai metode seduh manual—mulai dari V60, Kalita Wave, Japanese Iced Coffee, Cold Brew, hingga Kopi Tubruk—dengan perhitungan air, es, dan timeline tuang yang jelas.
+          {APP_CONFIG.name} (<strong>{APP_CONFIG.shortName}</strong>) adalah platform utilitas dan edukasi yang dirancang untuk membantu penikmat kopi rumahan maupun barista menyeduh kopi manual secara lebih terukur dan konsisten.
+          Platform ini mencakup berbagai metode populer—mulai dari V60, Kalita Wave, Chemex, Japanese Iced Coffee, Cold Brew, French Press, AeroPress, Moka Pot, hingga Kopi Tubruk Nusantara.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Metodologi &amp; Standar Kalkulator</h2>
+        <p>
+          Setiap resep pada {APP_CONFIG.name} disusun dengan memisahkan perhitungan air ekstraksi panas, es pendingin (pada metode <em>hot-over-ice</em>), serta air pengencer (pada <em>Cold Brew</em>) agar keseimbangan rasa tetap terjaga saat dosis diubah.
+          Timer seduh menggunakan perhitungan berbasis <em>timestamp</em> sehingga durasi tiap tahapan tuang tetap akurat meskipun layar perangkat terkunci atau tab peramban mengalami pembatasan daya.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Privasi &amp; Dukungan Offline (PWA)</h2>
+        <p>
+          Seluruh perhitungan, penyimpanan resep favorit, serta riwayat seduhan berjalan langsung di peramban pengguna menggunakan penyimpanan lokal (<code>localStorage</code>) tanpa memerlukan pembuatan akun.
+          Dengan dukungan Progressive Web App (PWA), halaman resep dan panduan tetap dapat diakses dengan cepat meskipun koneksi internet sedang tidak stabil.
         </p>
       </section>
 
       <section class="space-y-2">
         <h2 class="text-lg font-semibold text-[#29251f]">Pengembang</h2>
         <p>
-          Dikembangkan oleh <strong>Susilo Mawahibul Fajar</strong> sebagai bagian dari ekosistem aplikasi web di{' '}
+          {APP_CONFIG.name} dikembangkan dan dikelola oleh <strong>Susilo Mawahibul Fajar</strong> sebagai bagian dari ekosistem aplikasi web pada{' '}
           <a
             href={APP_CONFIG.portfolioUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="text-[#9a6132] underline hover:text-[#493426]"
           >
-            susilofajar.my.id
+            Portofolio Pengembang
           </a>.
         </p>
       </section>
@@ -43,14 +60,14 @@ import { APP_CONFIG } from '../config/app.config';
       <section class="space-y-2">
         <h2 class="text-lg font-semibold text-[#29251f]">Kontak &amp; Masukan</h2>
         <p>
-          Jika Anda menemukan kendala teknis, ingin mengusulkan resep baru, atau memiliki pertanyaan terkait situs ini, Anda dapat:
+          Jika Anda menemukan kendala teknis, memiliki koreksi parameter resep, atau ingin mengajukan pertanyaan terkait situs ini, silakan hubungi kami melalui:
         </p>
         <ul class="list-disc pl-5 space-y-1.5">
           <li>
-            Mengirim masukan langsung melalui tombol <strong>Kirim Masukan</strong> di bagian footer.
+            Tombol <strong>Kirim Masukan</strong> yang tersedia di bagian footer halaman.
           </li>
           <li>
-            Mengirim email ke{' '}
+            Email resmi pengembang:{' '}
             <a
               href={`mailto:${APP_CONFIG.feedbackEmail}`}
               class="text-[#9a6132] underline hover:text-[#493426]"
@@ -59,14 +76,14 @@ import { APP_CONFIG } from '../config/app.config';
             </a>.
           </li>
           <li>
-            Mengunjungi halaman portofolio utama di{' '}
+            Situs portofolio utama:{' '}
             <a
               href={APP_CONFIG.portfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="text-[#9a6132] underline hover:text-[#493426]"
             >
-              susilofajar.my.id
+              Portofolio Susilo Mawahibul Fajar
             </a>.
           </li>
         </ul>
