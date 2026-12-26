@@ -1,0 +1,96 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import Icon from '../../components/common/Icon.astro';
+import { HELP_SECTIONS, type HelpSection } from '../../data/help-sections';
+
+export function getStaticPaths() {
+  return HELP_SECTIONS.map((section) => ({
+    params: { slug: section.slug },
+    props: { section },
+  }));
+}
+
+interface Props {
+  section: HelpSection;
+}
+
+const { section } = Astro.props;
+const others = HELP_SECTIONS.filter((s) => s.slug !== section.slug);
+
+const helpStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${section.title} — Panduan Pengguna Coffee Brewing Lab`,
+  description: section.desc,
+  inLanguage: 'id-ID',
+};
+---
+
+<AppLayout
+  title={`${section.title} — Help`}
+  description={section.desc}
+  canonicalPath={`/help/${section.slug}`}
+  ogType="article"
+  structuredData={helpStructuredData}
+>
+  <div class="mb-8">
+    <a
+      href="/help"
+      class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-xs font-semibold text-[#493426] border border-[#e5ded2] hover:border-[#cbb89e] transition-colors"
+    >
+      <Icon name="arrow-left" class="w-3.5 h-3.5 text-[#b77945]" />
+      <span>Kembali ke Help</span>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-5xl">
+    <article class="lg:col-span-8 card-surface p-6 sm:p-8 space-y-5">
+      <div class="flex items-start gap-4">
+        <span class="w-12 h-12 rounded-lg bg-[#efe9de] text-[#765a43] flex items-center justify-center shrink-0">
+          <Icon name={section.icon} class="w-6 h-6" />
+        </span>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9a6132] mb-1">
+            Panduan Pengguna
+          </p>
+          <h1 class="font-display text-2xl sm:text-3xl font-semibold text-[#29251f]">{section.title}</h1>
+          <p class="text-sm text-[#766f66] leading-relaxed mt-2">{section.desc}</p>
+        </div>
+      </div>
+
+      <ol class="list-decimal pl-5 space-y-3 text-sm text-[#766f66] marker:text-[#b77945] marker:font-semibold pt-4 border-t border-[#efe9de]">
+        {section.steps.map((step) => <li class="leading-relaxed pl-1">{step}</li>)}
+      </ol>
+
+      {section.tips && section.tips.length > 0 && (
+        <div class="rounded-xl bg-[#faf7f1] border border-[#efe9de] p-5 space-y-2.5">
+          <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#493426]">
+            Tips
+          </h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#766f66] marker:text-[#b77945]">
+            {section.tips.map((tip) => <li class="leading-relaxed">{tip}</li>)}
+          </ul>
+        </div>
+      )}
+    </article>
+
+    <aside class="lg:col-span-4 card-surface p-5 lg:sticky lg:top-24">
+      <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] mb-3">
+        Topik Lainnya
+      </h2>
+      <nav class="space-y-1" aria-label="Topik bantuan lainnya">
+        {
+          others.map((s) => (
+            <a
+              href={`/help/${s.slug}`}
+              class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium text-[#766f66] hover:text-[#9a6132] hover:bg-[#faf7f1] transition-colors"
+            >
+              <Icon name={s.icon} class="w-4 h-4 text-[#b77945] shrink-0" />
+              <span>{s.title}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </aside>
+  </div>
+</AppLayout>

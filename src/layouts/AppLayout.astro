@@ -12,6 +12,7 @@ interface Props {
   robots?: string;
   keywords?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -22,6 +23,7 @@ const {
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   keywords = 'kalkulator kopi, resep kopi, v60, japanese iced coffee, cold brew, kopi tubruk, rasio kopi, timer seduh kopi, coffee brewing lab',
   ogType = 'website',
+  ogImage = '/images/og/default.png',
   structuredData,
 } = Astro.props;
 
@@ -30,6 +32,7 @@ const isAdsenseEnabled = adsensePublisherId.startsWith('ca-pub-');
 
 const fullTitle = title === APP_CONFIG.name ? title : `${title} • ${APP_CONFIG.name}`;
 const canonicalUrl = new URL(canonicalPath, APP_CONFIG.url).toString();
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${APP_CONFIG.url}${ogImage}`;
 const jsonLdPayloads = structuredData
   ? Array.isArray(structuredData)
     ? structuredData
@@ -67,14 +70,16 @@ const jsonLdPayloads = structuredData
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${APP_CONFIG.url}/images/brand/logo-hitam.png`} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={fullTitle} />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${APP_CONFIG.url}/images/brand/logo-hitam.png`} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={fullTitle} />
 
     {
@@ -113,6 +118,33 @@ const jsonLdPayloads = structuredData
       aria-live="polite"
     >
       Mode Offline: Resep terbatas pada yang sudah diakses sebelumnya.
+    </div>
+
+    <!-- PWA Install Banner -->
+    <div
+      id="install-banner"
+      class="hidden bg-[#493426] text-[#f7f4ed] text-xs py-2.5 px-4"
+      role="region"
+      aria-label="Pasang aplikasi"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-center gap-3 flex-wrap">
+        <span class="font-medium">Pasang Kopi.Lab di perangkatmu untuk akses cepat &amp; mode offline.</span>
+        <button
+          id="install-btn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg bg-[#b77945] hover:bg-[#d9a066] text-white text-xs font-semibold transition-colors"
+        >
+          Install
+        </button>
+        <button
+          id="install-dismiss"
+          type="button"
+          class="text-[#cbb89e] hover:text-white text-xs font-semibold px-2 py-1"
+          aria-label="Tutup banner install"
+        >
+          Nanti saja
+        </button>
+      </div>
     </div>
 
     <main id="main-content" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
@@ -241,6 +273,34 @@ const jsonLdPayloads = structuredData
       }
 
       (window as unknown as Record<string, unknown>).showKopiToast = showToast;
+
+      // PWA install prompt
+      type BeforeInstallPromptEvent = Event & {
+        prompt: () => Promise<void>;
+        userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+      };
+      let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
+      const installBanner = document.getElementById('install-banner');
+      const installBtn = document.getElementById('install-btn');
+      const installDismiss = document.getElementById('install-dismiss');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e as BeforeInstallPromptEvent;
+        installBanner?.classList.remove('hidden');
+      });
+
+      installBtn?.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBanner?.classList.add('hidden');
+      });
+
+      installDismiss?.addEventListener('click', () => {
+        installBanner?.classList.add('hidden');
+      });
 
       // Register Service Worker for PWA offline support
       if ('serviceWorker' in navigator) {

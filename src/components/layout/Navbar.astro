@@ -12,7 +12,7 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/recipes', label: 'Recipes' },
   { href: '/guides', label: 'Guides' },
-  { href: '/panduan', label: 'Panduan' },
+  { href: '/help', label: 'Help' },
   { href: '/favorites', label: 'Favorites' },
 ];
 
@@ -22,7 +22,7 @@ function isActive(href: string, path: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-30 border-b border-[#e5ded2] bg-[#f7f4ed]/90 backdrop-blur-md">
+<header class="sticky top-0 z-30 border-b border-[#e5ded2] bg-[#f7f4ed]/90 backdrop-blur-md print:hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
     <!-- Brand -->
     <div class="flex items-center gap-3 min-w-0">

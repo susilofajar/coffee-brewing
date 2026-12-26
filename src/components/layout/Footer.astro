@@ -3,31 +3,31 @@ import { APP_CONFIG } from '../../config/app.config';
 import Icon from '../common/Icon.astro';
 ---
 
-<footer class="border-t border-[#e5ded2] mt-auto bg-[#efe9de]/60">
+<footer class="border-t border-[#e5ded2] mt-auto bg-[#efe9de]/60 print:hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-xs text-[#766f66]">
     <div class="space-y-2.5">
       <p class="font-display font-semibold text-base text-[#29251f]">
         Kopi<span class="text-[#b77945]">.</span>Lab
       </p>
       <p class="leading-relaxed">
-        Platform eksplorasi metode seduh kopi, kalkulator rasio panas &amp; es, serta timer interaktif.
+        Platform for exploring manual brewing methods, hot &amp; iced ratio calculator, and interactive brew timer.
       </p>
     </div>
 
     <div class="space-y-2.5">
-      <h3 class="font-bold uppercase tracking-[0.14em] text-[11px] text-[#493426]">Navigasi</h3>
+      <h3 class="font-bold uppercase tracking-[0.14em] text-[11px] text-[#493426]">Navigation</h3>
       <ul class="grid grid-cols-2 gap-x-4 gap-y-2">
         <li><a href="/" class="hover:text-[#9a6132] transition-colors">Home</a></li>
-        <li><a href="/recipes" class="hover:text-[#9a6132] transition-colors">Resep Kopi</a></li>
+        <li><a href="/recipes" class="hover:text-[#9a6132] transition-colors">Recipes</a></li>
         <li><a href="/guides" class="hover:text-[#9a6132] transition-colors">Brewing Guides</a></li>
-        <li><a href="/panduan" class="hover:text-[#9a6132] transition-colors">Panduan</a></li>
-        <li><a href="/favorites" class="hover:text-[#9a6132] transition-colors">Favorit</a></li>
-        <li><a href="/tentang" class="hover:text-[#9a6132] transition-colors">Tentang</a></li>
+        <li><a href="/help" class="hover:text-[#9a6132] transition-colors">Help</a></li>
+        <li><a href="/favorites" class="hover:text-[#9a6132] transition-colors">Favorites</a></li>
+        <li><a href="/about" class="hover:text-[#9a6132] transition-colors">About</a></li>
       </ul>
     </div>
 
     <div class="space-y-2.5">
-      <h3 class="font-bold uppercase tracking-[0.14em] text-[11px] text-[#493426]">Ekosistem</h3>
+      <h3 class="font-bold uppercase tracking-[0.14em] text-[11px] text-[#493426]">Ecosystem</h3>
       <ul class="space-y-2">
         <li>
           <a href={APP_CONFIG.portfolioUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#9a6132] transition-colors">
@@ -45,15 +45,15 @@ import Icon from '../common/Icon.astro';
     </div>
 
     <div class="space-y-2.5">
-      <h3 class="font-bold uppercase tracking-[0.14em] text-[11px] text-[#493426]">Masukan</h3>
-      <p>Menemukan bug atau ingin mengusulkan resep baru?</p>
+      <h3 class="font-bold uppercase tracking-[0.14em] text-[11px] text-[#493426]">Feedback</h3>
+      <p>Found a bug or want to suggest a new recipe?</p>
       <button
         type="button"
         id="open-feedback-btn"
         class="touch-target inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white hover:bg-[#efe9de] text-[#493426] border border-[#e5ded2] font-semibold transition-colors"
       >
         <Icon name="message-square" class="w-3.5 h-3.5 text-[#b77945]" />
-        <span>Kirim Masukan</span>
+        <span>Send Feedback</span>
       </button>
     </div>
   </div>
@@ -62,8 +62,8 @@ import Icon from '../common/Icon.astro';
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#9a9184]">
       <p>© 2026 Kopi.Lab — <a href="https://susilofajar.my.id" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400">by Susilo Mawahibul Fajar</a></p>
       <div class="flex items-center gap-4">
-        <a href="/privacy" class="hover:text-[#9a6132] transition-colors">Kebijakan Privasi</a>
-        <a href="/terms" class="hover:text-[#9a6132] transition-colors">Syarat &amp; Ketentuan</a>
+        <a href="/privacy" class="hover:text-[#9a6132] transition-colors">Privacy Policy</a>
+        <a href="/terms" class="hover:text-[#9a6132] transition-colors">Terms &amp; Conditions</a>
       </div>
     </div>
   </div>

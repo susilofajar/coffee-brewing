@@ -1,5 +1,9 @@
 {
   "framework": "astro",
+  "redirects": [
+    { "source": "/panduan", "destination": "/help", "permanent": true },
+    { "source": "/tentang", "destination": "/about", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/sw.js",

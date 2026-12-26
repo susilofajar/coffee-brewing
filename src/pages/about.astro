@@ -4,50 +4,90 @@ import { APP_CONFIG } from '../config/app.config';
 ---
 
 <AppLayout
-  title="Tentang"
-  description="Tentang Coffee Brewing Lab — platform eksplorasi metode seduh kopi dan kalkulator rasio oleh Susilo Mawahibul Fajar."
-  canonicalPath="/tentang"
-  robots="noindex, follow"
+  title="About & Contact"
+  description="Informasi resmi mengenai Coffee Brewing Lab, metodologi kalkulator seduh, standar editorial resep, dan kontak pengembang."
+  canonicalPath="/about"
 >
-  <article class="max-w-3xl mx-auto space-y-6 text-sm leading-relaxed text-[#493426]">
-    <header class="space-y-2 border-b border-[#e5ded2] pb-5">
-      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#b77945]">Informasi Situs</p>
-      <h1 class="font-display text-3xl font-bold text-[#29251f]">Tentang {APP_CONFIG.name}</h1>
-      <p class="text-xs text-[#766f66]">Dikembangkan oleh Susilo Mawahibul Fajar</p>
+  <section class="max-w-3xl mx-auto space-y-8 py-4">
+    <header class="space-y-3 border-b border-[#e5ded2] pb-6">
+      <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#b77945]">Site Info</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#29251f]">Tentang {APP_CONFIG.name}</h1>
+      <p class="text-sm text-[#766f66]">
+        Platform edukasi penyeduhan kopi, kalkulator rasio presisi, dan timer seduh interaktif berbasis web.
+      </p>
     </header>
 
-    <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">Tujuan Platform</h2>
-      <p>
-        {APP_CONFIG.name} ({APP_CONFIG.shortName}) dibuat untuk membantu penikmat kopi maupun barista rumahan menghitung rasio kopi dan air secara akurat,
-        memahami teknik pour-over seperti V60, Japanese Iced Coffee, Cold Brew, hingga kopi tubruk, serta memandu proses seduh melalui timer interaktif.
-      </p>
-    </section>
+    <div class="space-y-6 text-sm leading-relaxed text-[#493426]">
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Apa itu {APP_CONFIG.name}?</h2>
+        <p>
+          {APP_CONFIG.name} (<strong>{APP_CONFIG.shortName}</strong>) adalah platform utilitas dan edukasi yang dirancang untuk membantu penikmat kopi rumahan maupun barista menyeduh kopi manual secara lebih terukur dan konsisten.
+          Platform ini mencakup berbagai metode populer—mulai dari V60, Kalita Wave, Chemex, Japanese Iced Coffee, Cold Brew, French Press, AeroPress, Moka Pot, hingga Kopi Tubruk Nusantara.
+        </p>
+      </section>
 
-    <section class="space-y-2">
-      <h2 class="text-lg font-semibold text-[#29251f]">Pengembang &amp; Kontak</h2>
-      <p>
-        Platform ini dikelola oleh <strong>Susilo Mawahibul Fajar</strong> sebagai bagian dari{' '}
-        <a
-          href={APP_CONFIG.portfolioUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[#b77945] underline hover:text-[#9a6132]"
-        >
-          Portofolio Pengembang
-        </a>.
-      </p>
-      <p>
-        Untuk saran resep, laporan bug, atau pertanyaan kerja sama, Anda dapat mengunjungi halaman portofolio pengembang atau mengirimkan masukan melalui{' '}
-        <a
-          href={APP_CONFIG.githubIssuesUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[#b77945] underline hover:text-[#9a6132]"
-        >
-          GitHub Issues
-        </a>.
-      </p>
-    </section>
-  </article>
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Metodologi &amp; Standar Kalkulator</h2>
+        <p>
+          Setiap resep pada {APP_CONFIG.name} disusun dengan memisahkan perhitungan air ekstraksi panas, es pendingin (pada metode <em>hot-over-ice</em>), serta air pengencer (pada <em>Cold Brew</em>) agar keseimbangan rasa tetap terjaga saat dosis diubah.
+          Timer seduh menggunakan perhitungan berbasis <em>timestamp</em> sehingga durasi tiap tahapan tuang tetap akurat meskipun layar perangkat terkunci atau tab peramban mengalami pembatasan daya.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Privasi &amp; Dukungan Offline (PWA)</h2>
+        <p>
+          Seluruh perhitungan, penyimpanan resep favorit, serta riwayat seduhan berjalan langsung di peramban pengguna menggunakan penyimpanan lokal (<code>localStorage</code>) tanpa memerlukan pembuatan akun.
+          Dengan dukungan Progressive Web App (PWA), halaman resep dan panduan tetap dapat diakses dengan cepat meskipun koneksi internet sedang tidak stabil.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Pengembang</h2>
+        <p>
+          {APP_CONFIG.name} dikembangkan dan dikelola oleh <strong>Susilo Mawahibul Fajar</strong> sebagai bagian dari ekosistem aplikasi web pada{' '}
+          <a
+            href={APP_CONFIG.portfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#9a6132] underline hover:text-[#493426]"
+          >
+            Portofolio Pengembang
+          </a>.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-semibold text-[#29251f]">Kontak &amp; Masukan</h2>
+        <p>
+          Jika Anda menemukan kendala teknis, memiliki koreksi parameter resep, atau ingin mengajukan pertanyaan terkait situs ini, silakan hubungi kami melalui:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>
+            Tombol <strong>Kirim Masukan</strong> yang tersedia di bagian footer halaman.
+          </li>
+          <li>
+            Email resmi pengembang:{' '}
+            <a
+              href={`mailto:${APP_CONFIG.feedbackEmail}`}
+              class="text-[#9a6132] underline hover:text-[#493426]"
+            >
+              {APP_CONFIG.feedbackEmail}
+            </a>.
+          </li>
+          <li>
+            Situs portofolio utama:{' '}
+            <a
+              href={APP_CONFIG.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#9a6132] underline hover:text-[#493426]"
+            >
+              Portofolio Susilo Mawahibul Fajar
+            </a>.
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
 </AppLayout>

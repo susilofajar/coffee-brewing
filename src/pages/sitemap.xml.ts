@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { APP_CONFIG } from '../config/app.config';
 import { recipeService } from '../services/recipe.service';
+import { HELP_SECTIONS } from '../data/help-sections';
 
 interface SitemapEntry {
   path: string;
@@ -16,8 +17,8 @@ export const GET: APIRoute = () => {
     { path: '/', changefreq: 'weekly', priority: '1.0' },
     { path: '/recipes', changefreq: 'weekly', priority: '0.9' },
     { path: '/guides', changefreq: 'monthly', priority: '0.8' },
-    { path: '/panduan', changefreq: 'monthly', priority: '0.7' },
-    { path: '/tentang', changefreq: 'monthly', priority: '0.5' },
+    { path: '/help', changefreq: 'monthly', priority: '0.7' },
+    { path: '/about', changefreq: 'monthly', priority: '0.5' },
     { path: '/privacy', changefreq: 'monthly', priority: '0.3' },
     { path: '/terms', changefreq: 'monthly', priority: '0.3' },
   ];
@@ -28,7 +29,19 @@ export const GET: APIRoute = () => {
     priority: '0.8',
   }));
 
-  const urls = [...staticPages, ...recipePages]
+  const guidePages: SitemapEntry[] = recipeService.getAllGuides().map((g) => ({
+    path: `/guides/${g.slug}`,
+    changefreq: 'monthly',
+    priority: '0.8',
+  }));
+
+  const helpPages: SitemapEntry[] = HELP_SECTIONS.map((s) => ({
+    path: `/help/${s.slug}`,
+    changefreq: 'monthly',
+    priority: '0.6',
+  }));
+
+  const urls = [...staticPages, ...recipePages, ...guidePages, ...helpPages]
     .map(
       (entry) => `  <url>
     <loc>${new URL(entry.path, APP_CONFIG.url).toString()}</loc>

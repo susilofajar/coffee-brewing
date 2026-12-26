@@ -5,18 +5,13 @@ import AdUnit from '../../components/common/AdUnit.astro';
 import { APP_CONFIG } from '../../config/app.config';
 import { recipeService } from '../../services/recipe.service';
 
-const guides = recipeService.getAllGuides().map((guide) => ({
-  ...guide,
-  relatedRecipes: guide.relatedRecipeSlugs
-    .map((s) => recipeService.getRecipeBySlug(s))
-    .filter((r): r is NonNullable<typeof r> => Boolean(r)),
-}));
+const guides = recipeService.getAllGuides();
 
-const categoryLabels: Record<string, string> = {
-  fundamentals: 'Dasar Seduh',
-  technique: 'Teknik Ekstraksi',
-  equipment: 'Peralatan',
-};
+const categoryMeta: { id: string; label: string; desc: string }[] = [
+  { id: 'fundamentals', label: 'Dasar Seduh', desc: 'Rasio, gilingan, dan suhu air.' },
+  { id: 'technique', label: 'Teknik Ekstraksi', desc: 'Blooming, pouring, dan diagnosis rasa.' },
+  { id: 'equipment', label: 'Peralatan', desc: 'Timbangan, grinder, dan alat seduh.' },
+];
 
 const guidesStructuredData = {
   '@context': 'https://schema.org',
@@ -46,124 +41,55 @@ const guidesStructuredData = {
       Panduan Penyeduhan Kopi
     </h1>
     <p class="mt-2 text-sm text-[#766f66] max-w-2xl">
-      Pelajari variabel kunci yang memengaruhi rasa kopi untuk mendapatkan hasil seduhan yang konsisten.
+      Pelajari variabel kunci yang memengaruhi rasa kopi untuk mendapatkan hasil seduhan yang konsisten. Setiap topik punya halaman panduan tersendiri.
     </p>
   </div>
 
-  <!-- Category Filter Pills -->
-  <div class="flex flex-wrap items-center gap-2 mb-7" role="group" aria-label="Filter kategori panduan">
-    <button type="button" data-guide-cat="all" class="guide-cat-btn touch-target px-4 py-2 rounded-lg text-xs font-semibold bg-[#b77945] text-white">
-      Semua Topik
-    </button>
-    <button type="button" data-guide-cat="fundamentals" class="guide-cat-btn touch-target px-4 py-2 rounded-lg text-xs font-semibold bg-white text-[#493426] border border-[#e5ded2]">
-      Dasar Seduh
-    </button>
-    <button type="button" data-guide-cat="technique" class="guide-cat-btn touch-target px-4 py-2 rounded-lg text-xs font-semibold bg-white text-[#493426] border border-[#e5ded2]">
-      Teknik Ekstraksi
-    </button>
-    <button type="button" data-guide-cat="equipment" class="guide-cat-btn touch-target px-4 py-2 rounded-lg text-xs font-semibold bg-white text-[#493426] border border-[#e5ded2]">
-      Peralatan
-    </button>
-  </div>
-
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-    <!-- TOC Sidebar (Collapsible on mobile, sticky on desktop) -->
-    <aside class="lg:col-span-4 card-surface p-5 lg:sticky lg:top-24">
-      <button
-        type="button"
-        id="toc-toggle-btn"
-        class="w-full flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] lg:cursor-default"
-        aria-expanded="true"
-        aria-controls="guides-toc"
-      >
-        <span>Daftar Topik ({guides.length})</span>
-        <span class="lg:hidden text-[#9a6132] normal-case tracking-normal font-semibold">Toggle</span>
-      </button>
-
-      <nav id="guides-toc" class="mt-3 space-y-1" aria-label="Daftar isi panduan">
-        {
-          guides.map((g, idx) => (
-            <a
-              href={`#${g.slug}`}
-              class="flex items-baseline gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium text-[#766f66] hover:text-[#9a6132] hover:bg-[#faf7f1] transition-colors"
-            >
-              <span class="font-mono text-[11px] text-[#b77945]">{String(idx + 1).padStart(2, '0')}</span>
-              <span>{g.title}</span>
-            </a>
-          ))
-        }
-      </nav>
-    </aside>
-
-    <!-- Guide Articles -->
-    <div class="lg:col-span-8 space-y-6 max-w-[720px]">
-      {
-        guides.map((guide) => {
-          const related = guide.relatedRecipes;
-
-          return (
-            <article
-              id={guide.slug}
-              data-category={guide.category}
-              class="guide-article card-surface p-6 sm:p-8 space-y-5 scroll-mt-24"
-            >
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9a6132]">
-                  {categoryLabels[guide.category] ?? guide.category}
-                </span>
-                <span class="font-mono text-xs text-[#9a9184]">
-                  {guide.readTimeMin} mnt baca
-                </span>
-              </div>
-
-              <h2 class="font-display text-2xl font-semibold text-[#29251f]">{guide.title}</h2>
-              <p class="text-sm text-[#493426] leading-relaxed">{guide.summary}</p>
-
-              <div class="space-y-5 pt-5 border-t border-[#efe9de]">
-                {guide.sections.map((sec) => (
-                  <section class="space-y-2">
-                    <h3 class="text-sm font-bold text-[#493426]">{sec.heading}</h3>
-                    {sec.body.map((p) => (
-                      <p class="text-sm text-[#766f66] leading-relaxed">{p}</p>
-                    ))}
-                    {sec.bullets && (
-                      <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#766f66] marker:text-[#b77945]">
-                        {sec.bullets.map((b) => (
-                          <li>{b}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                ))}
-              </div>
-
-              {related.length > 0 && (
-                <div class="pt-5 border-t border-[#efe9de]">
-                  <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9a9184] mb-3">
-                    Resep Terkait
-                  </p>
-                  <div class="flex flex-wrap gap-2">
-                    {related.map((r) => (
-                      <a
-                        href={`/recipes/${r.slug}`}
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#faf7f1] hover:bg-[#efe9de] text-xs font-semibold text-[#493426] border border-[#e5ded2] transition-colors"
-                      >
-                        <span>{r.name}</span>
-                        <Icon name="arrow-right" class="w-3 h-3 text-[#b77945]" />
-                      </a>
-                    ))}
-                  </div>
+  {
+    categoryMeta.map((cat) => {
+      const items = guides.filter((g) => g.category === cat.id);
+      if (items.length === 0) return null;
+      return (
+        <section class="mb-10">
+          <div class="flex items-end justify-between mb-5 pb-4 border-b border-[#e5ded2]">
+            <div>
+              <h2 class="section-title text-xl sm:text-2xl">{cat.label}</h2>
+              <p class="text-xs text-[#766f66] mt-1">{cat.desc}</p>
+            </div>
+            <span class="font-mono text-xs text-[#b77945]">{items.length} topik</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {items.map((guide) => (
+              <a
+                href={`/guides/${guide.slug}`}
+                class="group card-surface p-5 flex flex-col gap-3 hover:border-[#cbb89e] hover:shadow-[var(--shadow-card)] transition-all"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9a6132]">
+                    {cat.label}
+                  </span>
+                  <span class="font-mono text-[11px] text-[#9a9184]">{guide.readTimeMin} mnt</span>
                 </div>
-              )}
-            </article>
-          );
-        })
-      }
-    </div>
-  </div>
+                <div>
+                  <h3 class="font-display text-lg font-semibold text-[#29251f] group-hover:text-[#9a6132] transition-colors">
+                    {guide.title}
+                  </h3>
+                  <p class="text-xs text-[#766f66] leading-relaxed mt-1.5">{guide.summary}</p>
+                </div>
+                <span class="mt-auto inline-flex items-center gap-1.5 text-xs font-semibold text-[#9a6132]">
+                  Baca panduan
+                  <Icon name="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })
+  }
 
   <!-- Ringkasan Kalibrasi & Diagnosa Rasa (Static SSR Content) -->
-  <section class="card-surface p-6 sm:p-8 mt-10 space-y-4 text-sm leading-relaxed text-[#493426]">
+  <section class="card-surface p-6 sm:p-8 mt-4 space-y-4 text-sm leading-relaxed text-[#493426]">
     <h2 class="font-display text-2xl font-semibold text-[#29251f]">
       Panduan Cepat Kalibrasi Rasa (Dialing-In Kopi)
     </h2>
@@ -173,45 +99,10 @@ const guidesStructuredData = {
     <p>
       Saat mencicipi hasil seduhan pertama dari biji kopi baru, evaluasi rasa berdasarkan urutan ekstraksi: senyawa asam dan buah-buahan larut paling awal, disusul gula karamel yang memberi rasa manis, lalu senyawa pahit di akhir ekstraksi. Bila cangkir terasa asam menyengat dan tipis (<em>under-extracted</em>), haluskan gilingan atau perpanjang waktu kontak. Sebaliknya, bila terasa pahit kering dan sepat (<em>over-extracted</em>), kasarkan gilingan atau turunkan suhu air 2°C. Lakukan perubahan <strong>satu variabel saja</strong> setiap kali menyeduh agar Anda bisa melacak dampak perubahannya secara akurat.
     </p>
+    <p>
+      Untuk penjelasan lebih dalam, baca panduan <a href="/guides/extraction-basics" class="text-[#9a6132] underline hover:text-[#b77945]">Dasar Ekstraksi &amp; Kalibrasi Rasa</a>.
+    </p>
   </section>
 
   <AdUnit slot={APP_CONFIG.adSlots.articleBottom} />
-
-<script>
-  const catButtons = document.querySelectorAll<HTMLButtonElement>('.guide-cat-btn');
-  const articles = document.querySelectorAll<HTMLElement>('.guide-article');
-  const tocBtn = document.getElementById('toc-toggle-btn');
-  const tocNav = document.getElementById('guides-toc');
-
-  function setActiveCat(btn: HTMLButtonElement) {
-    catButtons.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('bg-[#b77945]', active);
-      b.classList.toggle('text-white', active);
-      b.classList.toggle('bg-white', !active);
-      b.classList.toggle('text-[#493426]', !active);
-      b.classList.toggle('border', !active);
-      b.classList.toggle('border-[#e5ded2]', !active);
-    });
-  }
-
-  catButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.guideCat || 'all';
-      setActiveCat(btn);
-
-      articles.forEach((art) => {
-        const show = cat === 'all' || art.dataset.category === cat;
-        art.classList.toggle('hidden', !show);
-      });
-    });
-  });
-
-  tocBtn?.addEventListener('click', () => {
-    if (window.innerWidth >= 1024 || !tocNav) return;
-    const isHidden = tocNav.classList.contains('hidden');
-    tocNav.classList.toggle('hidden', !isHidden);
-    tocBtn.setAttribute('aria-expanded', String(isHidden));
-  });
-</script>
 </AppLayout>

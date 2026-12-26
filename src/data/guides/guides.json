@@ -4,25 +4,47 @@
     "slug": "coffee-to-water-ratio",
     "title": "Rasio Kopi dan Air (Coffee-to-Water Ratio)",
     "category": "fundamentals",
-    "readTimeMin": 4,
+    "readTimeMin": 6,
     "summary": "Memahami rasio standar seperti 1:15, 1:16, dan 1:8 untuk mengatur kekuatan, body, serta keseimbangan rasa kopi.",
     "sections": [
       {
         "heading": "Apa itu Rasio Seduh?",
         "body": [
-          "Rasio kopi dan air menyatakan perbandingan berat bubuk kopi (gram) terhadap total air seduhan (mililiter). Sebagai contoh, rasio 1:15 berarti setiap 1 gram kopi diseduh dengan 15 ml air.",
-          "Menggunakan timbangan digital membuat rasio lebih konsisten dibandingkan takaran sendok karena kepadatan biji kopi berbeda-beda."
+          "Rasio kopi dan air menyatakan perbandingan berat bubuk kopi (gram) terhadap total air seduhan (mililiter). Sebagai contoh, rasio 1:15 berarti setiap 1 gram kopi diseduh dengan 15 ml air — sehingga 18 gram kopi membutuhkan sekitar 270 ml air.",
+          "Selalu hitung rasio berdasarkan berat, bukan volume sendok. Satu sendok makan bubuk bisa berisi 5–8 gram tergantung kepadatan biji dan tingkat sangrai, sehingga takaran volume tidak pernah konsisten antar biji.",
+          "Timbangan digital dengan ketelitian 0,1 gram adalah alat paling penting dalam seduhan modern — seluruh kalkulator di Coffee Brewing Lab dirancang di sekitar input gram."
         ]
       },
       {
-        "heading": "Panduan Rasio Umum",
+        "heading": "Panduan Rasio Umum per Metode",
         "body": [
-          "Setiap metode memiliki titik keseimbangan ideal:"
+          "Setiap metode memiliki titik keseimbangan ideal yang dipengaruhi kecepatan ekstraksi dan waktu kontak air:"
         ],
         "bullets": [
-          "1:14 – 1:16: Standar seduhan manual (V60, Kalita, French Press) untuk rasa seimbang.",
-          "1:10 – 1:12: Seduhan lebih pekat seperti Moka Pot atau basis kopi susu.",
-          "1:6 – 1:8: Konsentrat Cold Brew yang nantinya diencerkan dengan air dingin atau es."
+          "1:14 – 1:16: Standar seduhan manual pour-over (V60, Kalita Wave) dan imersi (French Press) untuk rasa seimbang antara kekuatan dan kejelasan.",
+          "1:10 – 1:12: Seduhan lebih pekat seperti Moka Pot atau basis untuk kopi susu, di mana susu dan gula akan mengencerkan hasil akhir.",
+          "1:6 – 1:8: Konsentrat Cold Brew yang nantinya diencerkan dengan air dingin atau es — rasio pekat diperlukan karena ekstraksi dingin jauh lebih lambat.",
+          "Rasio es: pada metode hot-over-ice, sebagian target air dihitung sebagai es pendingin sehingga rasio seduhan efektifnya tetap terjaga."
+        ]
+      },
+      {
+        "heading": "Rasio vs Ekstraksi: Dua Variabel Berbeda",
+        "body": [
+          "Rasio mengatur kekuatan dan body — seberapa banyak bahan terlarut per cangkir. Namun rasio tidak mengatur apakah ekstraksi terjadi secara merata atau tidak.",
+          "Kopi yang rasio 1:16 bisa tetap terasa asam tajam (under-extracted) atau pahit kering (over-extracted) tergantung gilingan, suhu, dan waktu. Sebaliknya, rasio 1:14 yang terekstraksi sempurna bisa terasa pekat namun tetap manis dan jernih.",
+          "Aturan praktis: sesuaikan rasio dulu untuk mencapai kekuatan yang diinginkan, lalu perbaiki keseimbangan rasa lewat gilingan dan suhu — bukan sebaliknya."
+        ]
+      },
+      {
+        "heading": "Kesalahan Umum",
+        "body": [
+          "Berikut hal yang paling sering membuat rasio tidak akurat di dapur rumahan:"
+        ],
+        "bullets": [
+          "Menakar bubuk dengan sendok atau gelas takar — kepadatannya berbeda untuk setiap biji.",
+          "Melupakan es dalam perhitungan total air pada metode iced brew.",
+          "Mengubah rasio dan gilingan sekaligus sehingga tidak tahu variabel mana yang berpengaruh.",
+          "Memakai takaran volume untuk air — selalu gunakan timbangan atau gelas ukur bermililiter."
         ]
       }
     ],
@@ -33,26 +55,47 @@
     "slug": "grind-size",
     "title": "Ukuran Gilingan (Grind Size)",
     "category": "fundamentals",
-    "readTimeMin": 4,
+    "readTimeMin": 6,
     "summary": "Bagaimana kehalusan gilingan memengaruhi kecepatan aliran air dan tingkat ekstraksi kopi.",
     "sections": [
       {
         "heading": "Mengapa Ukuran Gilingan Penting?",
         "body": [
-          "Semakin halus gilingan kopi, semakin luas permukaan yang bersentuhan dengan air sehingga ekstraksi berlangsung lebih cepat. Sebaliknya, gilingan kasar memperlambat ekstraksi."
+          "Semakin halus gilingan kopi, semakin luas total permukaan bubuk yang bersentuhan dengan air, sehingga ekstraksi berlangsung lebih cepat dan lebih banyak senyawa terlarut per detik.",
+          "Sebaliknya, gilingan kasar memperlambat aliran air dan menunda ekstraksi — ideal untuk metode dengan waktu kontak panjang seperti French Press dan Cold Brew.",
+          "Yang sering diremehkan: gilingan harus SERAGAM. Campuran partikel halus dan kasar mengekstrak secara tidak merata — bagian halus over-extracted sementara bagian kasar under-extracted, menghasilkan rasa yang simultaneously tipis dan pahit. Inilah alasan burr grinder jauh lebih baik daripada blade grinder."
         ]
       },
       {
-        "heading": "Klasifikasi Umum",
+        "heading": "Klasifikasi Umum per Metode",
         "body": [
-          "Sesuaikan ukuran gilingan dengan metode dan waktu kontak air:"
+          "Sesuaikan ukuran gilingan dengan kecepatan aliran air dan durasi kontak pada metode seduhan:"
         ],
         "bullets": [
-          "Fine–Medium: Moka Pot dan AeroPress durasi singkat.",
-          "Medium–Fine: V60, Japanese Iced Coffee (aliran lebih cepat, butuh ekstraksi efisien).",
-          "Medium: Kalita Wave, dripper flat-bottom.",
-          "Medium–Coarse: Chemex dan Kopi Tubruk.",
-          "Coarse: French Press dan Cold Brew."
+          "Fine–Medium: Moka Pot dan AeroPress — kontak air sangat singkat sehingga butuh permukaan luas.",
+          "Medium–Fine: V60 dan Japanese Iced Coffee — filter tipis mengalirkan air cepat, butuh ekstraksi yang efisien.",
+          "Medium: Kalita Wave dan dripper flat-bottom — aliran lebih lambat dari V60, cukup dengan gilingan sedang.",
+          "Medium–Coarse: Chemex dan Kopi Tubruk — bedan tebal dan waktu kontak lebih panjang menahan partikel halus.",
+          "Coarse: French Press dan Cold Brew — imersi penuh dengan waktu kontak berjam-jam; gilingan halus akan menghasilkan sedimen dan rasa sepat."
+        ]
+      },
+      {
+        "heading": "Cara Menyesuaikan Gilingan",
+        "body": [
+          "Jika hasil seduhan terasa kurang pas, gilingan adalah variabel pertama yang sebaiknya diubah — lebih efektif daripada mengubah rasio atau suhu."
+        ],
+        "bullets": [
+          "Under-extracted (asam tajam, encer): haluskan satu hingga dua tingkat.",
+          "Over-extracted (pahit, sepat, kering): kasarkan satu hingga dua tingkat.",
+          "Air mengalir terlalu cepat menembus filter: gilingan terlalu kasar — haluskan sedikit.",
+          "Air menetes sangat lambat atau macet: gilingan terlalu halus — kasarkan sedikit."
+        ]
+      },
+      {
+        "heading": "Jenis Grinder",
+        "body": [
+          "Burr grinder menghancurkan biji di antara dua roda berputar sehingga partikel relatif seragam. Blade grinder hanya memotong-motong biji secara acak, menghasilkan campuran ukuran yang ekstrem.",
+          "Jika belum punya burr grinder, solusinya bukan membeli yang mahal — tetapi gunakan metode yang lebih pemaaf seperti French Press atau AeroPress, dan terima bahwa hasil pour-over akan kurang konsisten."
         ]
       }
     ],
@@ -63,25 +106,45 @@
     "slug": "water-temperature",
     "title": "Suhu Air Seduhan (Water Temperature)",
     "category": "fundamentals",
-    "readTimeMin": 3,
+    "readTimeMin": 5,
     "summary": "Menentukan suhu air ideal berdasarkan tingkat sangrai (roast level) biji kopi.",
     "sections": [
       {
         "heading": "Pengaruh Suhu terhadap Ekstraksi",
         "body": [
-          "Air yang terlalu panas dapat mengekstrak senyawa pahit secara berlebihan (over-extraction), sedangkan air yang terlalu dingin menghasilkan rasa asam tajam dan encer (under-extraction)."
+          "Suhu air mengendalikan kecepatan reaksi ekstraksi secara langsung: air panas melarutkan senyawa lebih cepat dan lebih dalam, air dingin melakukannya perlahan.",
+          "Air yang terlalu panas dapat mengekstrak senyawa pahit dan asam kuat secara berlebihan (over-extraction), sementara air yang terlalu dingin menghasilkan rasa asam tajam dan encer karena senyawa manis dan karamel belum sempat larut (under-extraction).",
+          "Sebagai aturan kasar, setiap penurunan 5°C memperlambat ekstraksi secara signifikan — cukup untuk mengubah karakter cangkir."
         ]
       },
       {
-        "heading": "Rekomendasi Suhu",
+        "heading": "Rekomendasi Suhu per Tingkat Sangrai",
         "body": [
-          "Gunakan acuan berikut sebagai titik awal:"
+          "Gunakan acuan berikut sebagai titik awal, lalu sesuaikan dengan hasil cicip:",
+          "Light roast membutuhkan energi panas lebih tinggi karena struktur sel biji yang lebih rapat dan kandungan asam yang tinggi.",
+          "Medium roast berada di titik aman untuk keseimbangan manis dan keasaman.",
+          "Dark roast lebih mudah terekstraksi karena sel biji yang sudah rapuh — suhu lebih rendah mencegah rasa gosong."
         ],
         "bullets": [
-          "Light Roast (93°C – 96°C): Membutuhkan energi panas lebih tinggi untuk mengekstrak rasa buah dan floral.",
-          "Medium Roast (90°C – 93°C): Titik aman untuk keseimbangan manis dan keasaman.",
-          "Dark Roast (85°C – 90°C): Lebih mudah terekstraksi; suhu lebih rendah mencegah rasa gosong.",
-          "Cold Brew (4°C – 22°C): Ekstraksi durasi panjang menghasilkan profil manis lembut."
+          "Light Roast (93°C – 96°C): mengekstrak karakter buah, floral, dan asam yang cerah.",
+          "Medium Roast (90°C – 93°C): keseimbangan manis-karamel dan keasaman yang harmonis.",
+          "Dark Roast (85°C – 90°C): mencegah ekstraksi senyawa gosong yang berlebihan.",
+          "Cold Brew (4°C – 22°C): ekstraksi dingin berjam-jam menghasilkan profil manis lembut dengan asam dan pahit yang minimal."
+        ]
+      },
+      {
+        "heading": "Praktik Mengukur Suhu Air",
+        "body": [
+          "Tanpa termometer, acuan umumnya adalah air yang baru mendidih lalu didiamkan 30–60 detik — menghasilkan kisaran 90–95°C tergantung volume ketel.",
+          "Air yang dididihkan ulang (reboiled) kehilangan oksigen terlarut dan cenderung menghasilkan rasa yang flat; gunakan air segar setiap seduhan.",
+          "Pra-panas keramik atau gelas seduh dengan air panas sebelum menuang bubuk — wadah dingin menyerap panas dan menurunkan suhu slurry secara signifikan."
+        ]
+      },
+      {
+        "heading": "Catatan untuk Metode Dingin",
+        "body": [
+          "Pada Japanese Iced Coffee dan Cold Brew, suhu dikendalikan oleh es dan air dingin — bukan air panas. Untuk JIC, air panas yang diseduhkan langsung mengenai es sehingga suhu ekstraksi efektif tetap tinggi sementara hasil akhir dingin.",
+          "Karena ekstraksi dingin berlangsung 12–24 jam, suhu ruang pendingin (sekitar 4°C) sudah cukup ideal tanpa perlu pengaturan khusus."
         ]
       }
     ],
@@ -92,14 +155,47 @@
     "slug": "blooming-technique",
     "title": "Teknik Blooming (Degassing)",
     "category": "technique",
-    "readTimeMin": 3,
+    "readTimeMin": 5,
     "summary": "Langkah awal menuang 2–3x berat kopi untuk melepaskan gas CO2 sebelum ekstraksi utama.",
     "sections": [
       {
         "heading": "Fungsi Blooming",
         "body": [
-          "Biji kopi yang baru disangrai menyimpan gas karbon dioksida (CO2). Jika langsung dituang air banyak, gelembung gas akan menolak air dan membuat ekstraksi tidak merata.",
-          "Menuang sekitar 2 hingga 3 kali berat kopi selama 30–45 detik membantu seluruh bubuk kopi basah merata sebelum tuangan berikutnya."
+          "Biji kopi yang baru disangrai menyimpan gas karbon dioksida (CO2) di dalam strukturnya. Gas ini terus dilepaskan selama beberapa hari hingga beberapa minggu setelah sangrai.",
+          "Jika air langsung dituang dalam jumlah banyak, gelembung CO2 akan membentuk lapisan di atas bubuk yang menolak air — hasilnya ekstraksi tidak merata, sebagian bubuk basah sempurna sementara sisanya nyaris kering.",
+          "Blooming memecahkan hambatan itu: menuang air secukupnya di awal membuat seluruh bubuk kopi basah merata sebelum ekstraksi utama dimulai."
+        ]
+      },
+      {
+        "heading": "Cara Melakukan Blooming",
+        "body": [
+          "Tuangkan air dengan suhu seduhan sebanyak 2 hingga 3 kali berat kopi — misalnya 40–60 ml untuk 20 gram bubuk.",
+          "Aduk perlahan atau goyangkan keranjang untuk memastikan semua bubuk basah; amati gelembung CO2 yang naik ke permukaan.",
+          "Biarkan selama 30–45 detik hingga gas utama terlepas dan bubuk terlihat mengembang merata, baru lanjutkan tuangan tahap berikutnya."
+        ],
+        "bullets": [
+          "Air blooming ikut terhitung dalam total volume seduhan — kurangi air tahap berikutnya.",
+          "Pada resep yang didukung timer, tahap blooming sudah terjadwal otomatis dengan volume dan durasi yang tepat.",
+          "Gelembung busa yang tebal menandakan kopi baru sangrai; busa tipis menandakan kopi sudah resting cukup lama."
+        ]
+      },
+      {
+        "heading": "Kapan Blooming Perlu atau Bisa Dilewati",
+        "body": [
+          "Blooming paling penting untuk kopi yang baru disangrai (kurang dari ~2 minggu) dan untuk metode pour-over di mana presisi sangat menentukan.",
+          "Kopi yang sudah resting 3–4 minggu memiliki CO2 yang jauh lebih sedikit; blooming tetap boleh dilakukan tetapi lebih singkat.",
+          "Metode imersi seperti French Press dan Kopi Tubruk umumnya tidak memerlukan blooming terpisah karena seluruh bubuk terendam sekaligus — cukup aduk awal untuk memastikan pembasahan merata."
+        ]
+      },
+      {
+        "heading": "Kesalahan Umum",
+        "body": [
+          "Berikut kesalahan yang paling sering terjadi saat blooming:"
+        ],
+        "bullets": [
+          "Menuang terlalu sedikit air sehingga hanya sebagian bubuk yang basah.",
+          "Menunggu terlalu lama — blooming di atas 60 detik mendinginkan slurry dan memperlambat tahap berikutnya.",
+          "Menuang air utama sebelum gas selesai terlepas, sehingga barrier CO2 masih mengganggu ekstraksi."
         ]
       }
     ],
@@ -110,19 +206,39 @@
     "slug": "pouring-technique",
     "title": "Teknik Pouring & Aliran Air",
     "category": "technique",
-    "readTimeMin": 4,
+    "readTimeMin": 6,
     "summary": "Mengontrol ketinggian, arah spiral, dan kecepatan tuangan agar ekstraksi pour-over tetap konsisten.",
     "sections": [
       {
         "heading": "Stabilitas Aliran",
         "body": [
-          "Gunakan gerakan melingkar perlahan dari tengah ke luar tanpa menyiram langsung ke dinding kertas filter. Menjaga jarak ceret dekat dengan permukaan air mengurangi gejolak berlebih (agitation) yang bisa menyumbat filter."
+          "Gunakan gerakan melingkar perlahan dari tengah ke luar tanpa menyiram langsung ke dinding kertas filter. Menjaga jarak ceret (gooseneck) tetap dekat dengan permukaan air mengurangi gejolak berlebih yang bisa menyumbat filter.",
+          "Jaga ketinggian permukaan air tetap stabil — air yang terlalu dalam menekan bubuk ke dasar dan mempercepat aliran tidak merata; air yang terlalu dangkal membuat jalur sempit dan channeling.",
+          "Tuang dengan aliran tipis dan terkendali, bukan siraman deras. Aliran deras meningkatkan agitation secara dramatis dan bisa membuat seduhan over-extract di area yang tersentuh langsung."
         ]
       },
       {
         "heading": "Pulse Pouring vs Single Pour",
         "body": [
-          "Membagi air menjadi beberapa tuangan (pulse pouring) menjaga suhu slurry tetap tinggi dan memudahkan kontrol total waktu seduh."
+          "Membagi air menjadi beberapa tuangan (pulse pouring) menjaga suhu slurry tetap tinggi dan memudahkan kontrol total waktu seduh — inilah pendekatan yang dipakai sebagian besar resep di Coffee Brewing Lab.",
+          "Single pour — menuang seluruh air sekaligus — lebih sederhana tetapi menurunkan suhu slurry dengan cepat dan mengurangi kendali atas distribusi ekstraksi.",
+          "Jika memakai pulse pouring, jaga jeda antar tuangan tetap konsisten; variasi jeda yang besar mengubah profil ekstraksi antar seduhan."
+        ]
+      },
+      {
+        "heading": "Agitation & Channeling",
+        "body": [
+          "Agitation adalah gejolak air yang membantu melarutkan kopi — berguna dalam dosis kecil, tetapi berlebihan dapat merusak struktur filter dan menyebabkan over-extraction lokal.",
+          "Channeling terjadi ketika air mencari jalur termudah menembus bubuk, melewati area yang seharusnya terekstrak. Tanda-tandanya: air menetes terlalu cepat, hasil terasa encer dan asam, atau terdapat bercak pucat di dasar filter.",
+          "Pencegah channeling: pembasahan merata saat blooming, tuangan spiral yang konsisten, dan gilingan yang seragam."
+        ]
+      },
+      {
+        "heading": "Waktu Total sebagai Diagnostik",
+        "body": [
+          "Durasi total seduhan adalah indikator paling mudah dibaca: target umum pour-over adalah air habis menetes 2:30–3:30 setelah tuangan dimulai.",
+          "Drawdown terlalu cepat (<2 menit) biasanya berarti gilingan terlalu kasar atau tuangan terlalu agresif.",
+          "Drawdown terlalu lambat (>4 menit) berarti gilingan terlalu halus, filter tersumbat, atau ada terlalu banyak fines."
         ]
       }
     ],
@@ -133,29 +249,48 @@
     "slug": "extraction-basics",
     "title": "Dasar Ekstraksi & Kalibrasi Rasa",
     "category": "technique",
-    "readTimeMin": 5,
+    "readTimeMin": 7,
     "summary": "Cara mendiagnosis rasa kopi (terlalu asam vs terlalu pahit) dan variabel mana yang harus diubah.",
     "sections": [
       {
+        "heading": "Membaca Rasa: Urutan Ekstraksi",
+        "body": [
+          "Senyawa dalam biji kopi terlarut tidak secara bersamaan — mereka mengikuti urutan yang konsisten. Memahami urutan ini adalah kunci mendiagnosis cangkir yang kurang pas.",
+          "Asam dan senyawa buah larut paling awal, diikuti gula karamel yang memberi rasa manis di tengah, dan terakhir senyawa pahit serta roast notes di akhir ekstraksi.",
+          "Karena itu, cangkir under-extracted cenderung terasa asam tajam, tipis, dan kurang manis — senyawa awal memang sudah larut tetapi yang tengah dan akhir belum. Cangkir over-extracted terasa pahit menempel, kering, dan sepat — semua senyawa sudah ikut terlarut termasuk yang seharusnya tertinggal."
+        ]
+      },
+      {
         "heading": "Mengatasi Under-Extraction (Asam Tajam / Encer)",
         "body": [
-          "Jika kopi terasa asam menusuk, asin, atau hambar, ekstraksi belum cukup."
+          "Jika kopi terasa asam menusuk, asin, atau hambar, ekstraksi belum cukup — bubuk tidak mendapat cukup waktu atau energi untuk melepaskan senyawa manis dan karamelnya."
         ],
         "bullets": [
-          "Haluskan ukuran gilingan satu hingga dua tingkat.",
-          "Naikkan suhu air 1–2°C.",
-          "Perpanjang waktu kontak atau perlambat tuangan."
+          "Haluskan ukuran gilingan satu hingga dua tingkat — cara paling efektif dan paling cepat.",
+          "Naikkan suhu air 1–2°C jika air terasa terlalu dingin.",
+          "Perpanjang waktu kontak atau perlambat kecepatan tuangan.",
+          "Kurangi jumlah air sedikit (perketat rasio) untuk meningkatkan konsentrasi rasa."
         ]
       },
       {
         "heading": "Mengatasi Over-Extraction (Pahit / Sepat / Kering)",
         "body": [
-          "Jika kopi terasa pahit menempel, kering di lidah, atau terlalu berat:"
+          "Jika kopi terasa pahit menempel, kering di lidah, atau terlalu berat, ekstraksi sudah melewati titik optimal dan menarik senyawa pahit yang seharusnya tertinggal."
         ],
         "bullets": [
-          "Kasarkan ukuran gilingan.",
-          "Turunkan suhu air sedikit.",
-          "Kurangi agitasi atau percepat waktu seduh."
+          "Kasarkan ukuran gilingan satu hingga dua tingkat.",
+          "Turunkan suhu air sedikit untuk memperlambat ekstraksi.",
+          "Kurangi agitasi atau percepat waktu seduh.",
+          "Perbesar rasio (lebih banyak air) untuk mengencerkan konsentrasi rasa."
+        ]
+      },
+      {
+        "heading": "Protokol Dialing-In",
+        "body": [
+          "Tujuan kalibrasi adalah menemukan titik manis yang reproducible — bukan mengejar satu cangkir sempurna secara kebetulan.",
+          "Mulai dari resep dan gilingan yang direkomendasikan, seduh satu batch sebagai baseline, lalu cicip dan evaluasi.",
+          "Setiap percobaan hanya mengubah SATU variabel: gilingan dulu (paling berpengaruh), baru rasio atau suhu jika perlu.",
+          "Catat hasil tiap percobaan — gilingan, rasio, suhu, waktu — agar perubahan yang berhasil bisa direplikasi. Setelah 3–5 iterasi, profil rasa biasanya sudah stabil."
         ]
       }
     ],
@@ -166,14 +301,39 @@
     "slug": "immersion-brewing",
     "title": "Prinsip Seduh Immersion & Cold Brew",
     "category": "technique",
-    "readTimeMin": 4,
+    "readTimeMin": 6,
     "summary": "Memahami perbedaan ekstraksi perendaman penuh dibanding metode tetes (percolation).",
     "sections": [
       {
-        "heading": "Perendaman Penuh",
+        "heading": "Prinsip Perendaman Penuh",
         "body": [
-          "Pada metode immersion seperti French Press, Kopi Tubruk, dan Cold Brew, seluruh bubuk kopi terendam bersama air dalam satu wadah. Metode ini sangat pemaaf bagi pemula dan menonjolkan body yang tebal.",
-          "Khusus Cold Brew, air dingin mengekstrak senyawa manis lebih dominan sementara senyawa asam dan pahit terekstrak jauh lebih lambat."
+          "Pada metode pour-over, air melewati bubuk hanya sesaat — ekstraksi terjadi sambil air mengalir. Pada metode immersion seperti French Press, Kopi Tubruk, dan Cold Brew, seluruh bubuk kopi terendam bersama air dalam satu wadah selama durasi tertentu.",
+          "Karena semua bubuk kontak dengan air dalam waktu yang sama, ekstraksi cenderung lebih merata — metode ini sangat pemaaf bagi pemula dan tidak menuntut teknik tuang yang presisi.",
+          "Konsekuensinya, metode immersion menonjolkan body yang tebal dan tekstur fuller karena koloid dan minyak kopi ikut terekstrak tanpa filter kertas yang menyaringnya."
+        ]
+      },
+      {
+        "heading": "French Press & Kopi Tubruk",
+        "body": [
+          "French Press menggunakan waktu seduh sekitar 4 menit diikuti pemisahan dengan plunger; Kopi Tubruk mengandalkan gravity dan penyaringan sederhana tanpa peralatan khusus.",
+          "Kunci keduanya adalah agitasi awal: aduk bubuk dengan air selama 10–15 detik untuk memastikan pembasahan merata, lalu biarkan tanpa diaduk berlebihan — agitasi berlebih mengekstrak partikel halus yang membuat hasil sepat.",
+          "Tekan plunger French Press secara perlahan dan stabil; menekan terlalu cepat memaksa bubuk halus melewati saringan dan menambah kepahitan."
+        ]
+      },
+      {
+        "heading": "Cold Brew",
+        "body": [
+          "Cold Brew mengekstrak kopi dalam air dingin (4–22°C) selama 12–24 jam di pendingin. Kecepatan ekstraksi yang sangat lambat berarti hanya senyawa manis dan halus yang sempat larut, sementara senyawa asam dan pahit yang butuh energi panas tertinggal.",
+          "Hasilnya adalah konsentrat yang lembut, manis alami, dan rendah asam — itulah mengapa rasio cold brew biasanya pekat (1:6–1:8) dan kemudian diencerkan dengan air atau es saat disajikan.",
+          "Gunakan gilingan coarse untuk cold brew; gilingan halus menghasilkan sedimen berlebih dan ekstraksi yang terlalu cepat."
+        ]
+      },
+      {
+        "heading": "Kapan Memilih Immersion vs Pour-Over",
+        "body": [
+          "Pilih immersion jika Anda mengutamakan body tebal, tekstur penuh, dan kemudahan — French Press dan Cold Brew hampir mustahil gagal.",
+          "Pilih pour-over jika Anda menginginkan kejelasan rasa, asal-usul varietas yang terdistingsi, dan cangkir yang lebih bersih di lidah.",
+          "Tidak ada yang superior secara absolut — keduanya adalah dua filosofi ekstraksi yang berbeda, dan selera Anda menentukan pilihan akhir."
         ]
       }
     ],
@@ -184,17 +344,91 @@
     "slug": "brewing-equipment",
     "title": "Peralatan Dasar Coffee Brewing",
     "category": "equipment",
-    "readTimeMin": 4,
+    "readTimeMin": 6,
     "summary": "Mengenal peran timbangan, grinder, ketel leher angsa, dan filter dalam menjaga konsistensi seduhan.",
     "sections": [
       {
-        "heading": "Investasi Paling Berdampak",
+        "heading": "Urutan Investasi yang Tepat",
         "body": [
           "Dari seluruh peralatan seduh, dua hal yang paling memengaruhi konsistensi adalah burr grinder (penggiling kopi yang merata) dan timbangan digital dengan timer.",
-          "Ketel gooseneck sangat membantu untuk metode pour-over, sementara French Press dan AeroPress dapat menggunakan ketel biasa."
+          "Alasan utamanya: tidak ada alat lain yang bisa mengoreksi gilingan yang tidak seragam. Metode secanggih apa pun tetap menghasilkan rasa tidak konsisten jika bubuk kopinya campur aduk antara halus dan kasar.",
+          "Jika budget terbatas, prioritaskan grinder dulu — sisanya bisa diganti bertahap. Ketel gooseneck sangat membantu untuk metode pour-over, sementara French Press dan AeroPress dapat menggunakan ketel biasa."
+        ]
+      },
+      {
+        "heading": "Burr Grinder",
+        "body": [
+          "Burr grinder menghancurkan biji di antara dua roda burr sehingga menghasilkan partikel yang relatif seragam — inilah fondasi konsistensi seduhan.",
+          "Yang perlu diperhatikan saat memilih: kemampuan mengatur kehalusan secara bertahap (stepless atau step kecil), stabilitas putaran, dan kemudahan membersihkan bagian dalam.",
+          "Blade grinder (prosesornya) memotong biji secara acak dan menghasilkan campuran ukuran ekstrem — hindari untuk seduhan manual jika memungkinkan."
+        ]
+      },
+      {
+        "heading": "Timbangan & Ketel",
+        "body": [
+          "Timbangan dengan ketelitian 0,1 gram dan fitur timer built-in mengubah proses seduhan menjadi pengukuran presisi — Coffee Brewing Lab dirancang untuk bekerja dengan input gram.",
+          "Ketel gooseneck memungkinkan kontrol aliran air yang presisi — essential untuk pour-over, opsional untuk metode lain.",
+          "Suhu air bisa diukur dengan termometer ketel atau termometer digital; tanpa keduanya, acuan air mendidih lalu didiamkan 30–60 detik sudah cukup untuk kebanyakan kebutuhan."
+        ]
+      },
+      {
+        "heading": "Filter & Perawatan Peralatan",
+        "body": [
+          "Kertas filter pour-over menghasilkan cangkir lebih jernih karena menyaring minyak dan partikel halus; filter metal (French Press, AeroPress metal) mempertahankan body lebih penuh.",
+          "Bilas kertas filter dengan air panas sebelum menyeduh untuk menghilangkan rasa kertas dan memanaskan wadah.",
+          "Bersihkan grinder secara berkala — sisa minyak kopi yang mengeras memengaruhi rasa seduhan berikutnya dan bisa menyumbat mekanisme."
         ]
       }
     ],
     "relatedRecipeSlugs": ["v60-classic", "aeropress-standard", "french-press"]
+  },
+  {
+    "id": "water-quality",
+    "slug": "water-quality",
+    "title": "Kualitas Air Seduhan (Water Quality)",
+    "category": "fundamentals",
+    "readTimeMin": 5,
+    "summary": "Mengapa air adalah 98% cangkir kopi Anda dan bagaimana memilih air yang tepat.",
+    "sections": [
+      {
+        "heading": "Peran Air dalam Seduhan",
+        "body": [
+          "Air menyusun lebih dari 98% dari cangkir kopi yang Anda minum — ia adalah pelarut universal yang mengekstrak seluruh senyawa rasa, aroma, dan mineral dari bubuk kopi.",
+          "Karena proporsi yang sangat dominan, kualitas air secara langsung menentukan seberapa manis, jernih, atau datar kopi Anda — terkadang lebih besar pengaruhnya daripada merek biji kopi itu sendiri.",
+          "Air yang baik untuk seduhan bukanlah air yang 'paling murni', melainkan air yang memiliki mineral terlarut dalam jumlah sedang — mineral inilah yang membantu mengekstrak senyawa rasa secara optimal."
+        ]
+      },
+      {
+        "heading": "Parameter Air yang Ideal",
+        "body": [
+          "Air ledeng yang baik umumnya memiliki total dissolved solids (TDS) sekitar 50–150 ppm — cukup mineral untuk mengekstraksi rasa tetapi tidak terlalu keras.",
+          "Air yang terlalu murni (distilasi, reverse osmosis tanpa remineralisasi) menghasilkan kopi yang flat dan hambar karena tidak ada mineral untuk membawa senyawa rasa.",
+          "Air yang terlalu keras atau mengandung kaporit berlebih menghasilkan rasa pahit, sepat, atau kimia — terutama terasa pada metode immersion di mana kontak air lebih lama."
+        ],
+        "bullets": [
+          "Hindari air dengan bau klorin kuat — gunakan filter atau biarkan air mengalir beberapa saat sebelum didihkan.",
+          "Air botolan spring water dengan mineral rendah-menengah biasanya aman dan konsisten.",
+          "pH air ideal untuk kopi berada di kisaran netral hingga sedikit basa (sekitar 7–8)."
+        ]
+      },
+      {
+        "heading": "Praktik Sederhana di Rumah",
+        "body": [
+          "Cicip air ledeng Anda — jika terasa enak dan tidak berbau, kemungkinan besar sudah cukup baik untuk seduhan.",
+          "Jika air ledeng terasa keras atau berkaporit, gunakan filter air keran atau air botolan mineral rendah sebagai pengganti.",
+          "Jangan gunakan air yang sudah dididihkan berulang kali — oksigen terlarutnya hilang dan rasa kopi menjadi flat.",
+          "Uji perbandingan sederhana: seduh resep yang sama dengan dua jenis air berbeda dan bandingkan — perbedaan akan langsung terasa."
+        ]
+      },
+      {
+        "heading": "Dampak ke Konsistensi Rasa",
+        "body": [
+          "Mengganti sumber air di tengah proses dialing-in akan mengacaukan evaluasi — kopi yang tadinya under-extracted bisa tiba-tiba terasa over-extracted bukan karena gilingan, tetapi karena air baru.",
+          "Karena itu, setelah menemukan profil rasa yang disukai, pertahankan sumber air yang sama selama mungkin agar hasil tetap reproducible.",
+          "Perubahan musiman pada air ledeng (misalnya setelah perawatan instalasi) bisa memengaruhi rasa — waspadai jika cangkir tiba-tiba terasa berbeda tanpa perubahan resep."
+        ]
+      }
+    ],
+    "relatedRecipeSlugs": ["v60-classic", "chemex-classic", "french-press"]
   }
 ]

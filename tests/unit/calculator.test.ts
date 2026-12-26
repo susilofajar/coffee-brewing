@@ -70,6 +70,43 @@ describe('Calculation Engine', () => {
     expect(servingIceStage?.iceAmountG).toBe(40);
   });
 
+  it('caps bloom at 50ml and adds extra pour stages for the surplus', () => {
+    // V60 at 30g: bloom factor 3 -> 90ml raw, capped to 50ml; surplus 40ml becomes an extra pour
+    const result = calculateBrew({
+      recipe: v60,
+      coffeeDoseG: 30,
+      mode: 'hot',
+    });
+
+    const bloom = result.stages.find((s) => s.type === 'bloom');
+    expect(bloom?.waterAmountMl).toBe(50);
+
+    // Original pours keep their proportional amounts; surplus becomes a new pour stage
+    const extraPour = result.stages.find((s) => s.id === 'extra-pour-1');
+    expect(extraPour?.waterAmountMl).toBe(40);
+    expect(extraPour?.type).toBe('pour');
+
+    const totalStageWater = result.stages.reduce((sum, st) => sum + st.waterAmountMl, 0);
+    expect(totalStageWater).toBeCloseTo(result.water.extractionWaterMl, 1);
+    expect(result.stages[result.stages.length - 1].remainingWaterMl).toBe(0);
+  });
+
+  it('scales bloom water proportionally with the ratio override', () => {
+    // V60 15g @ 1:14 -> extraction 210ml, bloom = 3/15 * 210 = 42ml (under the 50ml cap)
+    const result = calculateBrew({
+      recipe: v60,
+      coffeeDoseG: 15,
+      mode: 'hot',
+      ratioOverride: 14,
+    });
+
+    const bloom = result.stages.find((s) => s.type === 'bloom');
+    expect(bloom?.waterAmountMl).toBe(42);
+
+    const totalStageWater = result.stages.reduce((sum, st) => sum + st.waterAmountMl, 0);
+    expect(totalStageWater).toBeCloseTo(result.water.extractionWaterMl, 1);
+  });
+
   it('separates extraction water, dilution water, and serving ice for Cold Brew', () => {
     const result = calculateBrew({
       recipe: coldBrew,

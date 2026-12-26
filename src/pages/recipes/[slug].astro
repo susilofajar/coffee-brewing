@@ -8,6 +8,7 @@ import { calculateBrew } from '../../engine/calculator';
 import { formatAmount, formatDuration, formatDurationHuman } from '../../utils/formatting';
 import { resolveSupportedModes } from '../../utils/calculations';
 import { DRIPPER_PRESETS } from '../../config/drippers';
+import { GRINDER_PRESETS } from '../../config/grinders';
 import type { RecipeConfig } from '../../types/recipe';
 
 export function getStaticPaths() {
@@ -45,6 +46,14 @@ const quickDoses = Array.from(
 ).slice(0, 4);
 
 const isPourOver = recipe.category === 'pour-over';
+const hasOptionalIngredients = recipe.ingredients.some((i) => i.optional);
+const advancedDetailsLabel = [
+  'Grinder',
+  isPourOver ? 'Dripper & Rasio' : null,
+  hasOptionalIngredients ? 'Bahan Opsional' : null,
+]
+  .filter(Boolean)
+  .join(', ');
 const ratioOptions = [14, 15, 16, 17, 18];
 const defaultRatio =
   recipe.brewingModes?.hot?.targetWaterFactor ??
@@ -89,6 +98,7 @@ const recipeStructuredData = {
   description={recipe.description}
   canonicalPath={`/recipes/${recipe.slug}`}
   ogType="article"
+  ogImage={`/images/og/${recipe.slug}.png`}
   keywords={`${recipe.name}, ${recipe.method}, resep ${recipe.name}, kalkulator ${recipe.method}, rasio kopi`}
   structuredData={recipeStructuredData}
 >
@@ -213,7 +223,8 @@ const recipeStructuredData = {
           )}
         </div>
 
-        <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="p-5 sm:p-6 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           <!-- Input Panel -->
           <div class="md:col-span-5 space-y-5">
             <div>
@@ -258,66 +269,6 @@ const recipeStructuredData = {
               </div>
             </div>
 
-            {/* Dripper & Ratio Selector (pour-over only) */}
-            {isPourOver && (
-              <div class="pt-4 border-t border-[#efe9de] space-y-3">
-                <span class="block text-xs font-bold text-[#493426]">Dripper &amp; Rasio</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label for="dripper-select" class="block text-[11px] font-semibold text-[#766f66] mb-1">
-                      Dripper
-                    </label>
-                    <select
-                      id="dripper-select"
-                      class="w-full px-3 py-2.5 rounded-lg bg-[#faf7f1] border border-[#e5ded2] text-xs sm:text-sm text-[#29251f]"
-                    >
-                      <option value="">Ikuti Resep ({recipe.method})</option>
-                      {DRIPPER_PRESETS.map((d) => (
-                        <option value={d.id}>{d.name}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label for="ratio-select" class="block text-[11px] font-semibold text-[#766f66] mb-1">
-                      Rasio Kopi : Air
-                    </label>
-                    <select
-                      id="ratio-select"
-                      class="w-full px-3 py-2.5 rounded-lg bg-[#faf7f1] border border-[#e5ded2] text-xs sm:text-sm font-mono font-semibold text-[#29251f]"
-                    >
-                      {ratioOptions.map((r) => (
-                        <option value={r} selected={r === defaultRatio}>
-                          1:{r}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-                <p id="dripper-note" class="text-[11px] text-[#766f66] leading-relaxed"></p>
-              </div>
-            )}
-
-            <!-- Optional Ingredients -->
-            {recipe.ingredients.some((i) => i.optional) && (
-              <div class="pt-4 border-t border-[#efe9de] space-y-2">
-                <span class="block text-xs font-bold text-[#493426]">Bahan Opsional</span>
-                {recipe.ingredients
-                  .filter((i) => i.optional)
-                  .map((ing) => (
-                    <label class="touch-target flex items-center justify-between gap-3 p-3 rounded-lg bg-[#faf7f1] border border-[#e5ded2] cursor-pointer hover:border-[#cbb89e] transition-colors">
-                      <span class="text-xs font-medium text-[#493426]">
-                        {ing.name} ({ing.factor} {ing.unit}/g)
-                      </span>
-                      <input
-                        type="checkbox"
-                        class="optional-ing-checkbox w-4 h-4 rounded border-[#d6cbb8]"
-                        data-optional-id={ing.id}
-                        checked={Boolean(ing.defaultEnabled)}
-                      />
-                    </label>
-                  ))}
-              </div>
-            )}
           </div>
 
           <!-- Output / Breakdown Panel -->
@@ -337,6 +288,152 @@ const recipeStructuredData = {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+          </div>
+
+          <details id="advanced-settings" class="group rounded-xl border border-[#e5ded2] bg-[#faf7f1]/60">
+              <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 sm:px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#493426] list-none select-none [&::-webkit-details-marker]:hidden">
+                <span class="flex items-center gap-2.5">
+                  <Icon name="filter" class="w-4 h-4 text-[#b77945]" />
+                  <span>Pengaturan Lanjutan — {advancedDetailsLabel}</span>
+                </span>
+                <Icon name="arrow-right" class="w-4 h-4 text-[#b77945] transition-transform duration-200 group-open:rotate-90" />
+              </summary>
+              <div class="px-4 sm:px-5 pb-5 pt-1 space-y-5">
+                <div class="space-y-3">
+                  <span class="block text-xs font-bold text-[#493426]">Jenis Grinder</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label for="grinder-select" class="block text-[11px] font-semibold text-[#766f66] mb-1">
+                        Grinder
+                      </label>
+                      <select
+                        id="grinder-select"
+                        class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#e5ded2] text-xs sm:text-sm text-[#29251f]"
+                      >
+                        <option value="">Pilih Grinder</option>
+                        {GRINDER_PRESETS.map((g) => (
+                          <option value={g.id}>{g.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <span class="block text-[11px] font-semibold text-[#766f66] mb-1">
+                        Rekomendasi Posisi
+                      </span>
+                      <p id="grinder-click-note" class="text-sm font-mono font-bold text-[#493426] leading-6">
+                        —
+                      </p>
+                    </div>
+                  </div>
+                  <div id="grinder-cal-block" class="hidden items-end gap-2">
+                    <div class="flex-1">
+                      <label
+                        for="grinder-cal-input"
+                        class="block text-[11px] font-semibold text-[#766f66] mb-1"
+                      >
+                        Posisi aktual di grinder-mu
+                      </label>
+                      <input
+                        id="grinder-cal-input"
+                        type="number"
+                        min="0"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="mis. 22"
+                        class="w-full px-3 py-2 rounded-lg bg-white border border-[#e5ded2] text-xs sm:text-sm text-[#29251f]"
+                      />
+                    </div>
+                    <button
+                      id="grinder-cal-save"
+                      type="button"
+                      class="px-3 py-2 rounded-lg text-xs font-semibold text-white bg-[#b77945] hover:bg-[#9a6132] transition-colors"
+                    >
+                      Simpan
+                    </button>
+                    <button
+                      id="grinder-cal-reset"
+                      type="button"
+                      class="px-3 py-2 rounded-lg text-xs font-semibold text-[#766f66] border border-[#e5ded2] hover:border-[#cbb89e] hover:text-[#493426] transition-colors"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                  <p id="grinder-cal-status" class="hidden text-[11px] font-medium text-[#9a6132]"></p>
+                  <p id="grinder-note" class="text-[11px] text-[#766f66] leading-relaxed"></p>
+                </div>
+
+                {isPourOver && (
+                  <div class="space-y-3">
+                    <span class="block text-xs font-bold text-[#493426]">Dripper &amp; Rasio</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label for="dripper-select" class="block text-[11px] font-semibold text-[#766f66] mb-1">
+                          Dripper
+                        </label>
+                        <select
+                          id="dripper-select"
+                          class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#e5ded2] text-xs sm:text-sm text-[#29251f]"
+                        >
+                          <option value="">Ikuti Resep ({recipe.method})</option>
+                          {DRIPPER_PRESETS.map((d) => (
+                            <option value={d.id}>{d.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label for="ratio-select" class="block text-[11px] font-semibold text-[#766f66] mb-1">
+                          Rasio Kopi : Air
+                        </label>
+                        <select
+                          id="ratio-select"
+                          class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#e5ded2] text-xs sm:text-sm font-mono font-semibold text-[#29251f]"
+                        >
+                          {ratioOptions.map((r) => (
+                            <option value={r} selected={r === defaultRatio}>
+                              1:{r}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                    <p id="dripper-note" class="text-[11px] text-[#766f66] leading-relaxed"></p>
+                  </div>
+                )}
+
+                {hasOptionalIngredients && (
+                  <div class={isPourOver ? 'pt-4 border-t border-[#efe9de] space-y-2' : 'space-y-2'}>
+                    <span class="block text-xs font-bold text-[#493426]">Bahan Opsional</span>
+                    {recipe.ingredients
+                      .filter((i) => i.optional)
+                      .map((ing) => (
+                        <label class="touch-target flex items-center justify-between gap-3 p-3 rounded-lg bg-white border border-[#e5ded2] cursor-pointer hover:border-[#cbb89e] transition-colors">
+                          <span class="text-xs font-medium text-[#493426]">
+                            {ing.name} ({ing.factor} {ing.unit}/g)
+                          </span>
+                          <input
+                            type="checkbox"
+                            class="optional-ing-checkbox w-4 h-4 rounded border-[#d6cbb8]"
+                            data-optional-id={ing.id}
+                            checked={Boolean(ing.defaultEnabled)}
+                          />
+                        </label>
+                      ))}
+                  </div>
+                )}
+              </div>
+          </details>
+
+          <details id="water-details" class="group rounded-xl border border-[#e5ded2] bg-[#faf7f1]/60">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 sm:px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#493426] list-none select-none [&::-webkit-details-marker]:hidden">
+              <span class="flex items-center gap-2.5">
+                <Icon name="scale" class="w-4 h-4 text-[#b77945]" />
+                <span>Rincian Takaran Air &amp; Bahan</span>
+              </span>
+              <Icon name="arrow-right" class="w-4 h-4 text-[#b77945] transition-transform duration-200 group-open:rotate-90" />
+            </summary>
+            <div class="px-4 sm:px-5 pb-5 pt-1 space-y-5">
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="water-breakdown-grid">
                 <div class="p-3.5 rounded-xl bg-[#faf7f1] border border-[#efe9de]">
                   <span class="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#9a9184] mb-1">Air Ekstraksi</span>
@@ -375,7 +472,6 @@ const recipeStructuredData = {
                   </span>
                 </div>
               </div>
-            </div>
 
             <p id="ice-melt-note" class={`text-[11px] text-[#766f66] leading-relaxed ${initialCalc.water.iceMeltNote ? '' : 'hidden'}`}>
               {initialCalc.water.iceMeltNote ?? ''}
@@ -399,7 +495,8 @@ const recipeStructuredData = {
                 ))}
               </ul>
             </div>
-          </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -634,6 +731,9 @@ const recipeStructuredData = {
   import { favoriteService } from '../../services/favorite.service';
   import { historyService } from '../../services/history.service';
   import { getDripperPreset } from '../../config/drippers';
+  import { getGrinderPreset, normalizeGrindSize, formatClickRange } from '../../config/grinders';
+  import type { ClickRange, GrindBucket, GrinderPreset } from '../../config/grinders';
+  import { storageService } from '../../services/storage.service';
   import type { BrewingMode, RecipeConfig } from '../../types/recipe';
   import type { CalculationResult } from '../../types/brewing';
 
@@ -691,6 +791,10 @@ const recipeStructuredData = {
     let currentRatio: number | undefined = savedConfig?.ratioOverride;
     let currentDripperId: string | null = savedConfig?.dripperId ?? null;
     let currentTemperatureOverride: number | undefined = savedConfig?.temperatureOverride;
+    let currentGrinderId: string | null = storageService.getItem<string | null>('cbl_grinder_v1', null).value;
+    let grinderCalibration =
+      storageService.getItem<Record<string, Record<string, number>>>('cbl_grinder_cal_v1', {}).value ?? {};
+    let currentGrindBucket: GrindBucket = 'medium';
 
     const doseInput = document.getElementById('coffee-dose-input') as HTMLInputElement | null;
     const doseError = document.getElementById('dose-error');
@@ -698,12 +802,19 @@ const recipeStructuredData = {
     const optionalCheckboxes = document.querySelectorAll<HTMLInputElement>('[data-optional-id]');
     const dripperSelect = document.getElementById('dripper-select') as HTMLSelectElement | null;
     const ratioSelect = document.getElementById('ratio-select') as HTMLSelectElement | null;
+    const grinderSelect = document.getElementById('grinder-select') as HTMLSelectElement | null;
+    const grinderCalBlock = document.getElementById('grinder-cal-block');
+    const grinderCalInput = document.getElementById('grinder-cal-input') as HTMLInputElement | null;
+    const grinderCalSave = document.getElementById('grinder-cal-save');
+    const grinderCalReset = document.getElementById('grinder-cal-reset');
+    const grinderCalStatus = document.getElementById('grinder-cal-status');
     const dripperNote = document.getElementById('dripper-note');
     const grindBadge = document.getElementById('spec-grind');
 
     if (doseInput) doseInput.value = String(currentDose);
     if (ratioSelect) ratioSelect.value = String(currentRatio ?? defaultRatio);
     if (dripperSelect) dripperSelect.value = currentDripperId ?? '';
+    if (grinderSelect) grinderSelect.value = currentGrinderId ?? '';
     optionalCheckboxes.forEach((cb) => {
       const id = cb.dataset.optionalId!;
       if (savedConfig) {
@@ -838,17 +949,74 @@ const recipeStructuredData = {
       syncTimerUI();
     }
 
+    function getEffectiveGrindSize(): string {
+      return getDripperPreset(currentDripperId)?.grindSize ?? recipe.grindSize;
+    }
+
     function updateDripperNote() {
       const preset = getDripperPreset(currentDripperId);
       if (preset) {
-        if (grindBadge) grindBadge.textContent = `Gilingan: ${preset.grindSize}`;
         if (dripperNote) {
           dripperNote.textContent = `${preset.name}: ${preset.pourStyle} Rekomendasi gilingan ${preset.grindSize}, suhu ${preset.temperatureC}°C.`;
         }
-      } else {
-        if (grindBadge) grindBadge.textContent = `Gilingan: ${recipe.grindSize}`;
-        if (dripperNote) dripperNote.textContent = 'Menggunakan konfigurasi resep.';
+      } else if (dripperNote) {
+        dripperNote.textContent = 'Menggunakan konfigurasi resep.';
       }
+    }
+
+    function updateGrinderCalUI(
+      preset: GrinderPreset | undefined,
+      range: ClickRange | undefined,
+      offset: number
+    ) {
+      const show = Boolean(preset && range && preset.kind !== 'generic');
+      grinderCalBlock?.classList.toggle('hidden', !show);
+      grinderCalBlock?.classList.toggle('flex', show);
+      if (!show || !range || !grinderCalInput) return;
+
+      const mid = Math.round((range.min + range.max) / 2) + offset;
+      if (document.activeElement !== grinderCalInput) {
+        grinderCalInput.value = String(mid);
+      }
+      if (grinderCalStatus) {
+        grinderCalStatus.textContent =
+          offset !== 0 ? `Kalibrasi tersimpan (offset ${offset > 0 ? '+' : ''}${offset}).` : '';
+        grinderCalStatus.classList.toggle('hidden', offset === 0);
+      }
+    }
+
+    function updateGrinderNote() {
+      const grinderPreset = getGrinderPreset(currentGrinderId);
+      const grindSize = getEffectiveGrindSize();
+      currentGrindBucket = normalizeGrindSize(grindSize);
+      const range = grinderPreset?.clicks[currentGrindBucket];
+      const offset = grinderPreset
+        ? (grinderCalibration[grinderPreset.id]?.[currentGrindBucket] ?? 0)
+        : 0;
+      const recText =
+        grinderPreset && range ? formatClickRange(grinderPreset, range, offset) : undefined;
+
+      if (grindBadge) {
+        grindBadge.textContent = `Gilingan: ${grindSize}${recText ? ` • ${recText}` : ''}`;
+      }
+
+      const clickNote = document.getElementById('grinder-click-note');
+      const grinderNote = document.getElementById('grinder-note');
+      if (!grinderPreset) {
+        if (clickNote) clickNote.textContent = '—';
+        if (grinderNote) grinderNote.textContent = '';
+        updateGrinderCalUI(undefined, undefined, 0);
+        return;
+      }
+      if (clickNote) {
+        clickNote.textContent = recText ?? '—';
+      }
+      if (grinderNote) {
+        grinderNote.textContent =
+          grinderPreset.note ??
+          'Klik adalah perkiraan — kalibrasi tetap melalui rasa seduhan.';
+      }
+      updateGrinderCalUI(grinderPreset, range, offset);
     }
 
     function applyDripperPreset(dripperId: string | null) {
@@ -865,6 +1033,7 @@ const recipeStructuredData = {
       }
 
       updateDripperNote();
+      updateGrinderNote();
     }
 
     function recalculate() {
@@ -910,7 +1079,20 @@ const recipeStructuredData = {
 
     syncModeButtons();
     updateDripperNote();
+    updateGrinderNote();
     renderCalculation(currentResult);
+
+    const advancedDetails = document.getElementById('advanced-settings') as HTMLDetailsElement | null;
+    if (
+      advancedDetails &&
+      (currentGrinderId ||
+        (savedConfig &&
+          (savedConfig.dripperId ||
+            savedConfig.ratioOverride != null ||
+            savedConfig.temperatureOverride != null)))
+    ) {
+      advancedDetails.open = true;
+    }
 
     doseInput?.addEventListener('input', () => {
       const val = Number(doseInput.value);
@@ -956,6 +1138,51 @@ const recipeStructuredData = {
     ratioSelect?.addEventListener('change', () => {
       currentRatio = Number(ratioSelect.value);
       recalculate();
+    });
+
+    grinderSelect?.addEventListener('change', () => {
+      currentGrinderId = grinderSelect.value || null;
+      storageService.setItem('cbl_grinder_v1', currentGrinderId);
+      updateGrinderNote();
+    });
+
+    grinderCalSave?.addEventListener('click', () => {
+      const preset = getGrinderPreset(currentGrinderId);
+      const range = preset?.clicks[currentGrindBucket];
+      const val = Number(grinderCalInput?.value);
+      if (!preset || !range || !Number.isFinite(val) || val < 0) return;
+      const offset = Math.round(val - (range.min + range.max) / 2);
+      grinderCalibration = {
+        ...grinderCalibration,
+        [preset.id]: { ...(grinderCalibration[preset.id] ?? {}), [currentGrindBucket]: offset },
+      };
+      storageService.setItem('cbl_grinder_cal_v1', grinderCalibration);
+      updateGrinderNote();
+    });
+
+    grinderCalReset?.addEventListener('click', () => {
+      const preset = getGrinderPreset(currentGrinderId);
+      if (!preset) return;
+      const bucketMap = { ...(grinderCalibration[preset.id] ?? {}) };
+      delete bucketMap[currentGrindBucket];
+      grinderCalibration = { ...grinderCalibration };
+      if (Object.keys(bucketMap).length > 0) {
+        grinderCalibration[preset.id] = bucketMap;
+      } else {
+        delete grinderCalibration[preset.id];
+      }
+      storageService.setItem('cbl_grinder_cal_v1', grinderCalibration);
+      updateGrinderNote();
+    });
+
+    grinderCalInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') grinderCalSave?.click();
+    });
+
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('details').forEach((d) => {
+        (d as HTMLDetailsElement).open = true;
+      });
     });
 
     // Timer Audio Helpers

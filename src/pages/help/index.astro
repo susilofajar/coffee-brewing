@@ -1,0 +1,73 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import Icon from '../../components/common/Icon.astro';
+import { HELP_SECTIONS } from '../../data/help-sections';
+
+const guidesLink = { href: '/guides', icon: 'book-open' as const, label: 'Brewing Guides', desc: 'Ratios & Techniques' };
+const favoritesLink = { href: '/favorites', icon: 'heart' as const, label: 'Favorites', desc: 'Saved recipes' };
+const recipesLink = { href: '/recipes', icon: 'coffee' as const, label: 'Recipe Explorer', desc: 'All brewing methods' };
+---
+
+<AppLayout
+  title="Help & User Guide"
+  description="Panduan lengkap penggunaan Coffee Brewing Lab: kalkulator resep, pilihan dripper dan rasio, timeline seduh, timer audio, favorit, mode offline, dan tema."
+  canonicalPath="/help"
+>
+  <div class="mb-8 max-w-3xl">
+    <p class="eyebrow mb-3">Help</p>
+    <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#29251f] tracking-tight">
+      Panduan Pengguna
+    </h1>
+    <p class="mt-2 text-sm text-[#766f66]">
+      Cara memakai kalkulator, timer, dan fitur pendukung di Coffee Brewing Lab. Pilih topik di bawah untuk membaca panduan lengkapnya.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl">
+    {
+      HELP_SECTIONS.map((s, idx) => (
+        <a
+          href={`/help/${s.slug}`}
+          class="group card-surface p-5 flex flex-col gap-3 hover:border-[#cbb89e] hover:shadow-[var(--shadow-card)] transition-all"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <span class="w-10 h-10 rounded-lg bg-[#efe9de] text-[#765a43] flex items-center justify-center shrink-0 group-hover:bg-[#b77945]/15 group-hover:text-[#9a6132] transition-colors">
+              <Icon name={s.icon} class="w-5 h-5" />
+            </span>
+            <span class="font-mono text-[11px] text-[#b77945]">{String(idx + 1).padStart(2, '0')}</span>
+          </div>
+          <div>
+            <h2 class="font-display text-lg font-semibold text-[#29251f] group-hover:text-[#9a6132] transition-colors">
+              {s.title}
+            </h2>
+            <p class="text-xs text-[#766f66] leading-relaxed mt-1.5">{s.desc}</p>
+          </div>
+          <span class="mt-auto inline-flex items-center gap-1.5 text-xs font-semibold text-[#9a6132]">
+            <span>{s.steps.length} langkah</span>
+            <Icon name="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="card-surface p-6 sm:p-8 mt-10 max-w-5xl">
+    <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#493426] mb-4">
+      Lanjutkan ke Fitur Lain
+    </h2>
+    <div class="flex flex-wrap gap-2.5">
+      <a href={recipesLink.href} class="btn-secondary !py-2 !px-3.5 text-xs">
+        <Icon name={recipesLink.icon} class="w-3.5 h-3.5 text-[#b77945]" />
+        <span>{recipesLink.label}</span>
+      </a>
+      <a href={guidesLink.href} class="btn-secondary !py-2 !px-3.5 text-xs">
+        <Icon name={guidesLink.icon} class="w-3.5 h-3.5 text-[#b77945]" />
+        <span>{guidesLink.label}</span>
+      </a>
+      <a href={favoritesLink.href} class="btn-secondary !py-2 !px-3.5 text-xs">
+        <Icon name={favoritesLink.icon} class="w-3.5 h-3.5 text-[#b77945]" />
+        <span>{favoritesLink.label}</span>
+      </a>
+    </div>
+  </div>
+</AppLayout>
